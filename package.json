@@ -1,0 +1,14 @@
+{
+  "name": "meyyurai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meyyurai - AI-powered Legal Guidance, Rights Protection, and Emergency Assistance Platform",
+  "scripts": {
+    "dev": "node start-dev.js",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "python backend/app.py",
+    "build": "npm run build --prefix frontend",
+    "preview": "npm run preview --prefix frontend"
+  }
+}
+
