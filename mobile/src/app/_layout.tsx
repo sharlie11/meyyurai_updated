@@ -1,16 +1,22 @@
-import { Ionicons } from "@expo/vector-icons";
 import type { Session } from "@supabase/supabase-js";
-import { Tabs, usePathname, useRouter } from "expo-router";
+import { type Href, Stack, usePathname, useRouter } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
-import { I18nProvider, useI18n } from "@/lib/i18n";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { I18nProvider } from "@/lib/i18n";
 import { supabase, syncMobileUserProfile } from "@/lib/supabase";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-function TabsNavigator() {
-  const { t } = useI18n();
+export const unstable_settings = {
+  anchor: "(tabs)",
+};
+
+const STACK_SCREEN_OPTIONS = {
+  headerShown: false,
+};
+
+function RootNavigator() {
   const router = useRouter();
   const pathname = usePathname();
   const [session, setSession] = useState<Session | null>(null);
@@ -54,97 +60,40 @@ function TabsNavigator() {
     if (!session && !isPublicRoute) {
       router.replace("/login");
     } else if (session && pathname === "/login") {
-      router.replace("/");
+      router.replace("/" as Href);
     }
   }, [ready, session, pathname, router]);
 
-  if (!ready) {
-    return (
-      <View
-        style={{
-          flex: 1,
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "#0F172A",
-        }}
-      >
-        <ActivityIndicator size="large" color="#14B8A6" />
-      </View>
-    );
-  }
-
   return (
-    <Tabs
-      screenOptions={{
-        headerStyle: { backgroundColor: "#0F766E" },
-        headerTintColor: "#FFFFFF",
-        headerTitleStyle: { fontWeight: "700" },
-        tabBarActiveTintColor: "#0F766E",
-        tabBarInactiveTintColor: "#64748B",
-        tabBarStyle: pathname === "/login" ? { display: "none" } : undefined,
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: t("tab.home"),
-          headerTitle: "Meyyurai",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home-outline" size={size} color={String(color)} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="assistant"
-        options={{
-          title: t("tab.ai"),
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="sparkles-outline" size={size} color={String(color)} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="laws"
-        options={{
-          title: t("tab.laws"),
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="book-outline" size={size} color={String(color)} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="emergency"
-        options={{
-          title: t("tab.emergency"),
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="warning-outline" size={size} color="#DC2626" />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: t("tab.profile"),
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person-outline" size={size} color={String(color)} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="login"
-        options={{
-          href: null,
-          headerShown: false,
-        }}
-      />
-    </Tabs>
+    <View style={styles.root}>
+      <Stack screenOptions={STACK_SCREEN_OPTIONS}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="login" />
+      </Stack>
+      {!ready && (
+        <View style={[StyleSheet.absoluteFill, styles.loadingOverlay]}>
+          <ActivityIndicator size="large" color="#14B8A6" />
+        </View>
+      )}
+    </View>
   );
 }
 
 export default function RootLayout() {
   return (
     <I18nProvider>
-      <TabsNavigator />
+      <RootNavigator />
     </I18nProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+  loadingOverlay: {
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#0F172A",
+  },
+});

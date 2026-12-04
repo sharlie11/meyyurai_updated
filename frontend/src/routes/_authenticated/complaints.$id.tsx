@@ -1,10 +1,16 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
-import { FileText, ArrowLeft, Copy, Printer, Trash2, Save, Loader2, Paperclip, Plus } from "lucide-react";
+import { FileText, ArrowLeft, Copy, Printer, Trash2, Save, Loader2, Paperclip, Film, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { getAuthSessionContext } from "@/lib/auth-helper";
+import {
+  ComplaintEvidenceAttachments,
+  isVideoEvidenceFile,
+  uploadEvidenceItemsForComplaint,
+  type PendingComplaintEvidence,
+} from "@/components/ComplaintEvidenceAttachments";
 
 export const Route = createFileRoute("/_authenticated/complaints/$id")({
   component: ComplaintDetailScreen,
@@ -35,6 +41,8 @@ function ComplaintDetailScreen() {
   const [complaintText, setComplaintText] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [pendingEvidence, setPendingEvidence] = useState<PendingComplaintEvidence[]>([]);
+  const [uploadingEvidence, setUploadingEvidence] = useState(false);
 
   useEffect(() => {
     fetchComplaintDetails();
@@ -82,6 +90,29 @@ function ComplaintDetailScreen() {
       toast.error("Failed to update complaint.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleUploadSupportingEvidence = async () => {
+    if (pendingEvidence.length === 0) return;
+    setUploadingEvidence(true);
+    try {
+      const auth = await getAuthSessionContext();
+      if (!auth) {
+        toast.error("Session expired. Please sign in again.");
+        return;
+      }
+      const { uploaded, failed } = await uploadEvidenceItemsForComplaint(auth, id, pendingEvidence);
+      if (uploaded > 0) {
+        toast.success(`Uploaded ${uploaded} supporting file(s) to this complaint.`);
+        setPendingEvidence([]);
+        await fetchComplaintDetails();
+      }
+      if (failed > 0) {
+        toast.error(`${failed} file(s) failed to upload.`);
+      }
+    } finally {
+      setUploadingEvidence(false);
     }
   };
 
@@ -180,43 +211,79 @@ function ComplaintDetailScreen() {
         </div>
       </div>
 
-      {/* Associated Evidence Files */}
+      {/* Associated Supporting Evidence Files */}
       <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4">
         <div className="flex justify-between items-center">
           <h2 className="text-base font-bold font-display flex items-center gap-2">
-            <Paperclip className="w-4 h-4 text-primary" /> Associated Evidence & Documents
+            <Paperclip className="w-4 h-4 text-primary" /> Supporting Evidence Files (Optional)
           </h2>
-          <Link
-            to="/evidence"
-            className="text-xs text-primary font-medium hover:underline flex items-center gap-1"
-          >
-            <Plus className="w-3.5 h-3.5" /> Upload Evidence
-          </Link>
         </div>
 
         {evidence.length === 0 ? (
-          <p className="text-xs text-muted-foreground">No evidence files linked to this complaint yet.</p>
+          <p className="text-xs text-muted-foreground">No supporting evidence attached to this complaint yet (optional).</p>
         ) : (
-          <div className="space-y-2">
-            {evidence.map((file) => (
-              <div
-                key={file.id}
-                className="flex items-center justify-between p-3 rounded-xl border border-border bg-muted/30"
-              >
-                <div className="flex items-center gap-2">
-                  <Paperclip className="w-4 h-4 text-muted-foreground" />
-                  <span className="text-xs font-semibold text-foreground">{file.file_name}</span>
-                </div>
-                <a
-                  href={file.file_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs text-primary hover:underline font-medium"
+          <div className="space-y-3">
+            {evidence.map((file) => {
+              const isVideo = isVideoEvidenceFile({ name: file.file_name, type: file.file_type });
+              return (
+                <div
+                  key={file.id}
+                  className="space-y-2 p-3 rounded-xl border border-border bg-muted/30"
                 >
-                  View File
-                </a>
-              </div>
-            ))}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      {isVideo ? (
+                        <Film className="w-4 h-4 text-primary shrink-0" />
+                      ) : (
+                        <Paperclip className="w-4 h-4 text-muted-foreground shrink-0" />
+                      )}
+                      <span className="text-xs font-semibold text-foreground truncate">{file.file_name}</span>
+                    </div>
+                    <a
+                      href={file.file_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs text-primary hover:underline font-medium shrink-0"
+                    >
+                      View File
+                    </a>
+                  </div>
+                  {isVideo && file.file_url && (
+                    <video
+                      src={file.file_url}
+                      controls
+                      className="w-full max-h-56 rounded-lg border border-border bg-black"
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <ComplaintEvidenceAttachments
+          items={pendingEvidence}
+          onAddItem={(item) => setPendingEvidence((prev) => [...prev, item])}
+          onRemoveItem={(itemId) =>
+            setPendingEvidence((prev) => prev.filter((ev) => ev.id !== itemId))
+          }
+        />
+
+        {pendingEvidence.length > 0 && (
+          <div className="flex justify-end">
+            <Button
+              type="button"
+              onClick={handleUploadSupportingEvidence}
+              disabled={uploadingEvidence}
+              className="rounded-xl px-5"
+            >
+              {uploadingEvidence ? (
+                <Loader2 className="w-4 h-4 animate-spin mr-2" />
+              ) : (
+                <Upload className="w-4 h-4 mr-2" />
+              )}
+              Attach Selected Files ({pendingEvidence.length})
+            </Button>
           </div>
         )}
       </div>

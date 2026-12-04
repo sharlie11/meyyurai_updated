@@ -1,0 +1,146 @@
+name: Backend Security Review (SAST, SCA, Secrets & DAST)
+
+on:
+  push:
+    branches: ["main", "master", "develop"]
+  pull_request:
+    branches: ["main", "master", "develop"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: read
+
+jobs:
+  security-assessment:
+    name: Automated Security Assessment
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Detect Backend Stack Automatically
+        id: detect
+        shell: bash
+        run: |
+          STACK=""
+          [ -f "package.json" ] || [ -f "frontend/package.json" ] && STACK="${STACK}node,"
+          [ -f "requirements.txt" ] || [ -f "backend/requirements.txt" ] && STACK="${STACK}python,"
+          [ -f "pom.xml" ] || [ -f "build.gradle" ] || [ -f "build.gradle.kts" ] && STACK="${STACK}java,"
+          [ -f "go.mod" ] && STACK="${STACK}go,"
+          [ -f "Gemfile" ] && STACK="${STACK}ruby,"
+          [ -f "composer.json" ] && STACK="${STACK}php,"
+          [ -n "$(find . -maxdepth 3 -name '*.csproj' 2>/dev/null | head -n 1)" ] && STACK="${STACK}dotnet,"
+          echo "stack=${STACK%,}" >> "$GITHUB_OUTPUT"
+          echo "Detected stacks: ${STACK%,}"
+
+      - name: Install Frontend/Report Generator Dependencies
+        shell: bash
+        run: |
+          if [ -f "frontend/package.json" ]; then
+            npm ci --prefix frontend --ignore-scripts
+          fi
+
+      - name: Install Python Backend Audit Dependencies
+        if: contains(steps.detect.outputs.stack, 'python')
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip pip-audit
+          if [ -f "backend/requirements.txt" ]; then
+            pip-audit -r backend/requirements.txt || true
+          fi
+
+      - name: Run Semgrep SAST Scan
+        uses: semgrep/semgrep-action@v1
+        continue-on-error: true
+        with:
+          config: >-
+            p/security-audit
+            p/owasp-top-ten
+            p/secrets
+
+      - name: Run Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run Trivy Filesystem Vulnerability & Misconfig Scan
+        uses: aquasecurity/trivy-action@0.28.0
+        continue-on-error: true
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          format: "table"
+          ignore-unfixed: false
+          severity: "CRITICAL,HIGH,MEDIUM"
+
+      - name: Run GitHub Dependency Review (PRs)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4
+        continue-on-error: true
+        with:
+          fail-on-severity: critical
+
+      - name: Start Backend (Optional Non-Destructive DAST) & Run Unified Security Audit
+        shell: bash
+        run: |
+          mkdir -p "Vulnerability Test Results"
+          if [ -f "backend/app.py" ] && [ -f "backend/requirements.txt" ]; then
+            pip install -r backend/requirements.txt >/dev/null 2>&1 || true
+            nohup python backend/app.py >/tmp/flask-dast.log 2>&1 &
+            DAST_PID=$!
+            for i in $(seq 1 15); do
+              if curl -sf http://127.0.0.1:5000/api/rights >/dev/null 2>&1; then
+                break
+              fi
+              sleep 1
+            done
+          fi
+
+          node security-scripts/discover-and-scan.js
+
+          if [ -n "${DAST_PID:-}" ]; then
+            kill "$DAST_PID" || true
+          fi
+
+      - name: Generate Security Reports & Gate Only on Critical Findings
+        id: reports
+        shell: bash
+        run: |
+          set +e
+          node security-scripts/generate-reports.js --fail-on-critical
+          EXIT_CODE=$?
+          echo "gate_exit=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          exit $EXIT_CODE
+
+      - name: Publish GitHub Actions Step Summary
+        if: always()
+        shell: bash
+        run: |
+          if [ -f "Vulnerability Test Results/executive-summary.md" ]; then
+            cat "Vulnerability Test Results/executive-summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Security Assessment Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-assessment-reports
+          path: |
+            Vulnerability Test Results/
+          retention-days: 30

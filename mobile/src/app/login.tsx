@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
+import { type Href, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
   ActivityIndicator,
@@ -62,7 +62,7 @@ export default function MobileAuthScreen() {
       if (data.user) {
         await syncMobileUserProfile(data.user);
       }
-      router.replace("/");
+      router.replace("/" as Href);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Sign in failed.");
     } finally {
@@ -127,7 +127,7 @@ export default function MobileAuthScreen() {
       if (data.user) {
         await syncMobileUserProfile(data.user);
       }
-      router.replace("/");
+      router.replace("/" as Href);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Sign up failed.");
     } finally {
@@ -166,7 +166,7 @@ export default function MobileAuthScreen() {
         setErrorMsg(res.error || "Google sign-in failed.");
         return;
       }
-      router.replace("/");
+      router.replace("/" as Href);
     } finally {
       setGoogleLoading(false);
     }

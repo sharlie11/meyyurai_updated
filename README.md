@@ -51,21 +51,6 @@ npm run dev:backend
 
 ---
 
-## Repository Structure (Web vs. Mobile)
-
-### Web Application & Shared Backend
-- `frontend/` — Web application (**TanStack Start + React 19 + Vite**) including UI routes, i18n (`English`, `Tamil`, `Hindi`, `Telugu`, `Kannada`, `Malayalam`), Location-Based Emergency Helplines, Evidence Vault, Complaint Generator, and Nitro API routes (`/api/$`).
-- `backend/` — **Python / Flask** REST API backend (`app.py`, `db.py`, `sms_service.py`, `data/`).
-- `database/` — **Supabase** PostgreSQL migrations (`/database/supabase/migration`) and local **SQLite** database (`/database/sqlite/meyyurai.db`).
-- `scripts/` — Data ingestion, legal dataset builders, and verification scripts.
-- `package.json` & `start-dev.js` — Root orchestrator to start the web frontend and backend together (`npm run dev`).
-
-### Mobile Application
-- `mobile/` — **Expo / React Native** mobile application (run directly over LAN or USB via **Expo Go**, configured in `mobile/package.json` and `mobile/app.json`).
-- `android/` — **Native Android (Kotlin + Jetpack Compose)** project with USB run scripts (`android/usb-run.ps1`, `android/usb-run.bat`).
-
----
-
 ## Tiers & Responsibilities
 
 1. **Frontend (`/frontend`)**:

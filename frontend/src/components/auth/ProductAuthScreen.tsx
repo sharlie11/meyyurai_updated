@@ -451,10 +451,10 @@ export function ProductAuthScreen({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-200">
-                    Private Account &amp; Evidence Vault
+                    Private Account &amp; Complaint Evidence
                   </h4>
                   <p className="text-[11px] text-slate-400 leading-relaxed mt-0.5">
-                    Row-Level Security keeps your profile, complaints, and evidence accessible only to you.
+                    Row-Level Security keeps your profile, complaints, and supporting files accessible only to you.
                   </p>
                 </div>
               </div>

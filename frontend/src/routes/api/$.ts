@@ -815,12 +815,12 @@ async function handleEmergencyRoutes(
       return createResponse({ error: "Valid GPS coordinates (lat, lon) or manual location query (q) required." }, 400);
     }
 
-    if (!resolvedLocation) {
-      resolvedLocation = await reverseGeocodeCoords(lat, lon);
-    }
-
+    const [revLocation, nearby] = await Promise.all([
+      resolvedLocation ? Promise.resolve(resolvedLocation) : reverseGeocodeCoords(lat, lon),
+      fetchNearbyEmergencyServices(lat, lon, resolvedLocation?.city || "Your Area", radius),
+    ]);
+    resolvedLocation = revLocation;
     const cityHint = resolvedLocation?.city || "Your Area";
-    const nearby = await fetchNearbyEmergencyServices(lat, lon, cityHint, radius);
 
     return createResponse({
       status: "success",

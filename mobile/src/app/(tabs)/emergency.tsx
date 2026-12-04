@@ -15,6 +15,25 @@ import {
 import { getApiBaseUrl } from "@/lib/api";
 import { MOBILE_HELPLINES, WHAT_HAPPENED_OPTIONS } from "@/lib/helplines";
 import { useI18n } from "@/lib/i18n";
+import { MobilePermissionsPanel } from "@/components/MobilePermissionsPanel";
+
+function formatPlaceLabel(loc: {
+  city?: string;
+  district?: string;
+  state?: string;
+  postcode?: string;
+  displayName?: string;
+}): string {
+  const parts = Array.from(
+    new Set(
+      [loc.city, loc.district, loc.state]
+        .map((v) => (typeof v === "string" ? v.trim() : ""))
+        .filter(Boolean)
+    )
+  );
+  const base = parts.join(", ") || loc.displayName || "Current Location";
+  return loc.postcode ? `${base} — ${loc.postcode}` : base;
+}
 
 interface NearbyService {
   id: string;
@@ -48,11 +67,8 @@ export default function MobileEmergencyScreen() {
         const data = await res.json();
         setServices((data.services || []).slice(0, 12));
         if (data.location) {
-          setPlaceLabel(
-            [data.location.city, data.location.district, data.location.state]
-              .filter(Boolean)
-              .join(", ") || data.location.displayName
-          );
+          setPlaceLabel(formatPlaceLabel(data.location));
+          return;
         }
       }
     } catch {
@@ -60,19 +76,40 @@ export default function MobileEmergencyScreen() {
     } finally {
       setLoadingNearby(false);
     }
+
+    try {
+      const localGeo = await Location.reverseGeocodeAsync({
+        latitude: lat,
+        longitude: lon,
+      });
+      if (localGeo?.[0]) {
+        const g = localGeo[0];
+        setPlaceLabel(
+          formatPlaceLabel({
+            city: g.district || g.subregion || g.city || undefined,
+            district: g.subregion || g.city || undefined,
+            state: g.region || undefined,
+            postcode: g.postalCode || undefined,
+          })
+        );
+      }
+    } catch {
+      // Non-blocking fallback
+    }
   }, []);
 
   const requestGps = useCallback(async () => {
     setLoadingNearby(true);
+    setManualQuery("");
     try {
       const perm = await Location.requestForegroundPermissionsAsync();
       if (perm.status !== "granted") {
-        setPlaceLabel("GPS denied — enter city or pincode below");
+        setPlaceLabel("GPS denied — allow Location below or enter city/pincode");
         setLoadingNearby(false);
         return;
       }
       const pos = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
+        accuracy: Location.Accuracy.High,
       });
       setCoords({ lat: pos.coords.latitude, lon: pos.coords.longitude });
       setPlaceLabel(
@@ -103,11 +140,7 @@ export default function MobileEmergencyScreen() {
           lat: data.location.latitude,
           lon: data.location.longitude,
         });
-        setPlaceLabel(
-          [data.location.city, data.location.district, data.location.state]
-            .filter(Boolean)
-            .join(", ") || q
-        );
+        setPlaceLabel(formatPlaceLabel({ ...data.location, displayName: q }));
         setServices((data.services || []).slice(0, 12));
       }
     } finally {
@@ -210,6 +243,8 @@ export default function MobileEmergencyScreen() {
           </TouchableOpacity>
         </View>
       </View>
+
+      <MobilePermissionsPanel onLocationGranted={() => void requestGps()} />
 
       {/* What Happened? Smart Triage */}
       <Text style={styles.sectionTitle}>{t("emergency.whatHappened")}</Text>

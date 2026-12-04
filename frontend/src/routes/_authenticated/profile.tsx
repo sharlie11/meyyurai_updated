@@ -1,19 +1,16 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import {
+  Bell,
+  ChevronRight,
+  FolderOpen,
+  KeyRound,
+  Languages,
+  LogOut,
+  Moon,
+  ShieldCheck,
+  Trash2,
   UserRound,
   Users,
-  FolderOpen,
-  Bell,
-  ShieldCheck,
-  Moon,
-  ChevronRight,
-  Languages,
-  MapPin,
-  LogOut,
-  Trash2,
-  KeyRound,
-  Mic,
-  Camera,
   Loader2,
   Plus,
   X,
@@ -23,6 +20,7 @@ import {
   Pencil,
 } from "lucide-react";
 import { ScreenHeader } from "@/components/ScreenHeader";
+import { DevicePermissionsPanel } from "@/components/DevicePermissionsPanel";
 import { useCallback, useEffect, useState } from "react";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
@@ -55,12 +53,6 @@ import {
   type ActiveUser,
   type UserProfileRecord,
 } from "@/lib/auth-helper";
-import {
-  requestCamera,
-  requestLocation,
-  requestMicrophone,
-  requestNotifications,
-} from "@/lib/permissions";
 
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({ meta: [{ title: "Profile — Meyyurai" }] }),
@@ -479,48 +471,12 @@ function ProfileScreen() {
       </section>
 
       {/* Permissions */}
-      <Group title={t("profile.section.permissions")}>
-        <Row icon={MapPin} label={t("profile.location")} desc={t("profile.locationDesc")}>
-          <Button
-            size="sm"
-            variant="outline"
-            className="h-8 rounded-full"
-            onClick={() => requestLocation()}
-          >
-            {t("profile.allow")}
-          </Button>
-        </Row>
-        <Row icon={Mic} label={t("profile.microphone")} desc={t("profile.microphoneDesc")}>
-          <Button
-            size="sm"
-            variant="outline"
-            className="h-8 rounded-full"
-            onClick={() => requestMicrophone()}
-          >
-            {t("profile.allow")}
-          </Button>
-        </Row>
-        <Row icon={Camera} label={t("profile.camera")} desc={t("profile.cameraDesc")}>
-          <Button
-            size="sm"
-            variant="outline"
-            className="h-8 rounded-full"
-            onClick={() => requestCamera()}
-          >
-            {t("profile.allow")}
-          </Button>
-        </Row>
-        <Row icon={Bell} label={t("profile.notifications")} desc={t("profile.notificationsDesc")} last>
-          <Button
-            size="sm"
-            variant="outline"
-            className="h-8 rounded-full"
-            onClick={() => requestNotifications()}
-          >
-            {t("profile.allow")}
-          </Button>
-        </Row>
-      </Group>
+      <section className="mt-6 px-5">
+        <h2 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          {t("profile.section.permissions")}
+        </h2>
+        <DevicePermissionsPanel />
+      </section>
 
       {/* Preferences */}
       <Group title={t("profile.section.preferences")}>

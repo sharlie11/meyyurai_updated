@@ -19,7 +19,7 @@ export const Route = createFileRoute("/register")({
       { title: "Create Account — Meyyurai Legal & Safety Platform" },
       {
         name: "description",
-        content: "Register for Meyyurai to unlock AI legal assistant, emergency response, and tamper-proof evidence vault.",
+        content: "Register for Meyyurai to unlock AI legal assistant, emergency response, and complaint drafting with supporting evidence.",
       },
     ],
   }),

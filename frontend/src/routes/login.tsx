@@ -21,7 +21,7 @@ export const Route = createFileRoute("/login")({
       { title: "Sign In — Meyyurai Legal & Safety Platform" },
       {
         name: "description",
-        content: "Sign in to your Meyyurai account to access AI legal guidance, FIR drafting, and evidence vault.",
+        content: "Sign in to your Meyyurai account to access AI legal guidance, FIR drafting, and supporting complaint evidence.",
       },
     ],
   }),

@@ -10,16 +10,16 @@ export function getApiBaseUrl(): string {
   if (hostUri) {
     const host = hostUri.split(":")[0];
     if (host) {
-      return `http://${host}:8081`;
+      return `http://${host}:8080`;
     }
   }
 
   const pcIp = process.env.EXPO_PUBLIC_PC_IP?.trim();
   if (Platform.OS !== "web" && pcIp) {
-    return `http://${pcIp}:8081`;
+    return `http://${pcIp}:8080`;
   }
 
-  return "http://localhost:8081";
+  return "http://localhost:8080";
 }
 
 export async function getAuthHeaders(): Promise<Record<string, string>> {

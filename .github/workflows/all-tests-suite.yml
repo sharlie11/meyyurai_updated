@@ -1,0 +1,350 @@
+name: Meyyurai All 4 Test Suites & Excel Reports
+
+on:
+  push:
+    branches: ["main", "master", "develop"]
+  pull_request:
+    branches: ["main", "master", "develop"]
+  workflow_dispatch:
+    inputs:
+      load_vus:
+        description: "Baseline Load Test: Concurrent Virtual Users"
+        required: false
+        default: "100"
+      load_duration_sec:
+        description: "Baseline Load Test: Duration in Seconds"
+        required: false
+        default: "60"
+
+permissions:
+  contents: read
+  security-events: write
+  pull-requests: read
+
+env:
+  NODE_VERSION: "22"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  # =========================================================================
+  # 1. SELENIUM WEB FRONTEND E2E TESTS (300+ CASES -> EXCEL)
+  # =========================================================================
+  selenium-web-e2e:
+    name: 1. Selenium Web E2E Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Setup Google Chrome for Selenium
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install Frontend & Test Dependencies
+        run: npm ci --prefix frontend
+
+      - name: Start Meyyurai Web Frontend & Run Selenium Suite
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://fynfbbuxafzdqmitetfq.supabase.co' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_k0zGHSGxlVZw6v09hOZUeA_wKSfySTS' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://fynfbbuxafzdqmitetfq.supabase.co' }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_k0zGHSGxlVZw6v09hOZUeA_wKSfySTS' }}
+          ENCRYPTION_SECRET: ${{ secrets.ENCRYPTION_SECRET || 'ci-test-only-ephemeral-secret-key' }}
+          MEYYURAI_BASE_URL: "http://127.0.0.1:8080"
+          MEYYURAI_HEADLESS: "true"
+          MEYYURAI_STRICT_EXIT: "true"
+          MEYYURAI_TEST_EMAIL: ${{ secrets.MEYYURAI_TEST_EMAIL || '' }}
+          MEYYURAI_TEST_PASSWORD: ${{ secrets.MEYYURAI_TEST_PASSWORD || '' }}
+        run: |
+          nohup npm run dev --prefix frontend >/tmp/frontend-selenium.log 2>&1 &
+          FE_PID=$!
+          for i in $(seq 1 45); do
+            if curl -sf http://127.0.0.1:8080/login >/dev/null 2>&1; then
+              echo "Frontend ready on port 8080"
+              break
+            fi
+            sleep 1
+          done
+          sleep 2
+
+          set +e
+          node selenium-tests/tests/login-tests.js
+          TEST_EXIT=$?
+          set -e
+
+          kill "$FE_PID" || true
+          exit $TEST_EXIT
+
+      - name: Upload Selenium Excel & JSON Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 1-selenium-excel-report
+          path: selenium-tests/reports/
+          if-no-files-found: warn
+          retention-days: 30
+
+  # =========================================================================
+  # 2. APPIUM MOBILE APP E2E TESTS (300+ CASES -> EXCEL)
+  # =========================================================================
+  appium-mobile-e2e:
+    name: 2. Appium Mobile E2E Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install Test Dependencies
+        run: npm ci --prefix frontend
+
+      - name: Run Appium Mobile E2E Suite & Generate Excel Report
+        env:
+          APPIUM_HOST: ${{ vars.APPIUM_HOST || '127.0.0.1' }}
+          APPIUM_PORT: ${{ vars.APPIUM_PORT || '4723' }}
+          APPIUM_PLATFORM: ${{ vars.APPIUM_PLATFORM || 'Android' }}
+          APPIUM_APP_PACKAGE: ${{ vars.APPIUM_APP_PACKAGE || 'host.exp.exponent' }}
+          MEYYURAI_TEST_EMAIL: ${{ secrets.MEYYURAI_TEST_EMAIL || '' }}
+          MEYYURAI_TEST_PASSWORD: ${{ secrets.MEYYURAI_TEST_PASSWORD || '' }}
+        run: node appium-tests/tests/app-tests.js
+
+      - name: Upload Appium Excel & JSON Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 2-appium-excel-report
+          path: appium-tests/reports/
+          if-no-files-found: warn
+          retention-days: 30
+
+  # =========================================================================
+  # 3. BASELINE / LOAD TEST (100 VUs x 60s -> EXCEL)
+  # =========================================================================
+  baseline-load-test:
+    name: 3. Baseline Load Test (100 VUs x 60s)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Frontend & Backend Dependencies
+        run: |
+          npm ci --prefix frontend
+          if [ -f "backend/requirements.txt" ]; then
+            python -m pip install -r backend/requirements.txt
+          fi
+
+      - name: Start Servers & Execute 100-VU Baseline Load Test
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://fynfbbuxafzdqmitetfq.supabase.co' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_k0zGHSGxlVZw6v09hOZUeA_wKSfySTS' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://fynfbbuxafzdqmitetfq.supabase.co' }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_k0zGHSGxlVZw6v09hOZUeA_wKSfySTS' }}
+          ENCRYPTION_SECRET: ${{ secrets.ENCRYPTION_SECRET || 'ci-test-only-ephemeral-secret-key' }}
+          LOAD_BASE_URL: "http://127.0.0.1:8080"
+          LOAD_BACKEND_URL: "http://127.0.0.1:5000"
+          LOAD_VUS: ${{ github.event.inputs.load_vus || '100' }}
+          LOAD_DURATION_SEC: ${{ github.event.inputs.load_duration_sec || '60' }}
+          LOAD_THINK_MS: "50"
+        run: |
+          nohup npm run dev --prefix frontend >/tmp/frontend-load.log 2>&1 &
+          FE_PID=$!
+          if [ -f "backend/app.py" ]; then
+            nohup python backend/app.py >/tmp/backend-load.log 2>&1 &
+            BE_PID=$!
+          fi
+
+          for i in $(seq 1 45); do
+            if curl -sf http://127.0.0.1:8080/login >/dev/null 2>&1; then
+              echo "Frontend ready for load test"
+              break
+            fi
+            sleep 1
+          done
+          sleep 2
+
+          set +e
+          node load-tests/baseline-load-test.js
+          LOAD_EXIT=$?
+          set -e
+
+          kill "$FE_PID" || true
+          [ -n "${BE_PID:-}" ] && kill "$BE_PID" || true
+          exit $LOAD_EXIT
+
+      - name: Upload Load Test Excel & JSON Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 3-load-test-excel-report
+          path: load-tests/reports/
+          if-no-files-found: warn
+          retention-days: 30
+
+  # =========================================================================
+  # 4. BACKEND SECURITY ASSESSMENT (SAST, SCA, SECRETS, DAST -> EXCEL & MD)
+  # =========================================================================
+  security-assessment:
+    name: 4. Security Review (SAST, SCA & DAST)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js & Python
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Dependencies & Python Audit Tools
+        run: |
+          npm ci --prefix frontend
+          python -m pip install --upgrade pip pip-audit
+          if [ -f "backend/requirements.txt" ]; then
+            python -m pip install -r backend/requirements.txt
+            pip-audit -r backend/requirements.txt || true
+          fi
+
+      - name: Run Semgrep SAST Scan
+        uses: semgrep/semgrep-action@v1
+        continue-on-error: true
+        with:
+          config: >-
+            p/security-audit
+            p/owasp-top-ten
+            p/secrets
+
+      - name: Run Gitleaks Secret Scan
+        uses: gitleaks/gitleaks-action@v2
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run Trivy Vulnerability & Misconfig Scan
+        uses: aquasecurity/trivy-action@0.28.0
+        continue-on-error: true
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          format: "table"
+          severity: "CRITICAL,HIGH,MEDIUM"
+
+      - name: Start Servers & Run Unified Security Audit + Generate Excel Reports
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || 'https://fynfbbuxafzdqmitetfq.supabase.co' }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_k0zGHSGxlVZw6v09hOZUeA_wKSfySTS' }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://fynfbbuxafzdqmitetfq.supabase.co' }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_k0zGHSGxlVZw6v09hOZUeA_wKSfySTS' }}
+          ENCRYPTION_SECRET: ${{ secrets.ENCRYPTION_SECRET || 'ci-test-only-ephemeral-secret-key' }}
+          DAST_PRIMARY_URL: "http://127.0.0.1:8080"
+          DAST_BACKEND_URL: "http://127.0.0.1:5000"
+        run: |
+          nohup npm run dev --prefix frontend >/tmp/frontend-sec.log 2>&1 &
+          FE_PID=$!
+          if [ -f "backend/app.py" ]; then
+            nohup python backend/app.py >/tmp/backend-sec.log 2>&1 &
+            BE_PID=$!
+          fi
+
+          for i in $(seq 1 45); do
+            if curl -sf http://127.0.0.1:8080/api/ai/quota >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+
+          node security-scripts/discover-and-scan.js
+
+          kill "$FE_PID" || true
+          [ -n "${BE_PID:-}" ] && kill "$BE_PID" || true
+
+          node security-scripts/generate-reports.js
+
+      - name: Upload Security Excel & Markdown Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 4-security-excel-and-md-reports
+          path: Vulnerability Test Results/
+          if-no-files-found: warn
+          retention-days: 30
+
+  # =========================================================================
+  # 5. BUNDLE ALL TEST EXCEL REPORTS INTO A SINGLE DOWNLOADABLE ARTIFACT
+  # =========================================================================
+  bundle-all-excel-reports:
+    name: Collect & Upload All Excel Reports
+    needs:
+      - selenium-web-e2e
+      - appium-mobile-e2e
+      - baseline-load-test
+      - security-assessment
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download All Individual Job Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: collected-reports
+
+      - name: Consolidate All .xlsx Workbooks & Publish Action Summary
+        run: |
+          mkdir -p all-excel-reports
+          find collected-reports -type f -name "*.xlsx" -exec cp {} all-excel-reports/ \;
+
+          echo "## Meyyurai Automated Test & Excel Report Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Generated Excel Workbooks (\`all-test-excel-reports\`)" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Excel Report | Size (bytes) |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---:|" >> "$GITHUB_STEP_SUMMARY"
+          for f in all-excel-reports/*.xlsx; do
+            if [ -f "$f" ]; then
+              SIZE=$(wc -c < "$f")
+              echo "| \`$(basename "$f")\` | $SIZE |" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -f "collected-reports/4-security-excel-and-md-reports/executive-summary.md" ]; then
+            cat "collected-reports/4-security-excel-and-md-reports/executive-summary.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Consolidated All-Excel-Reports Bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-test-excel-reports
+          path: all-excel-reports/
+          if-no-files-found: warn
+          retention-days: 30

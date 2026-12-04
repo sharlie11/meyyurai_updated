@@ -1,5 +1,13 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { Platform } from "react-native";
 import { supabase } from "./supabase";
 
@@ -46,7 +54,7 @@ const translations: Record<Lang, Dict> = {
     "emergency.directions": "Map",
     "emergency.animalTitle": "Animal & Pet Emergencies (1962 / Rescue)",
     "emergency.shareSms": "Share Live Location via SMS",
-    "profile.title": "Account & Settings",
+    "profile.title": "Profile",
     "profile.language": "Preferred Language",
     "profile.edit": "Edit Profile",
     "profile.save": "Save Changes",
@@ -85,7 +93,7 @@ const translations: Record<Lang, Dict> = {
     "emergency.directions": "வரைபடம்",
     "emergency.animalTitle": "விலங்கு & செல்லப்பிராணி அவசரம் (1962)",
     "emergency.shareSms": "நேரடி இடத்தை SMS மூலம் பகிரவும்",
-    "profile.title": "கணக்கு & அமைப்புகள்",
+    "profile.title": "சுயவிவரம்",
     "profile.language": "விரும்பிய மொழி",
     "profile.edit": "சுயவிவரம் திருத்து",
     "profile.save": "மாற்றங்களைச் சேமி",
@@ -124,7 +132,7 @@ const translations: Record<Lang, Dict> = {
     "emergency.directions": "मानचित्र",
     "emergency.animalTitle": "पशु और पालतू आपातकाल (1962)",
     "emergency.shareSms": "SMS से लाइव लोकेशन भेजें",
-    "profile.title": "खाता और सेटिंग्स",
+    "profile.title": "प्रोफ़ाइल",
     "profile.language": "पसंदीदा भाषा",
     "profile.edit": "प्रोफ़ाइल संपादित करें",
     "profile.save": "परिवर्तन सहेजें",
@@ -163,7 +171,7 @@ const translations: Record<Lang, Dict> = {
     "emergency.directions": "మ్యాప్",
     "emergency.animalTitle": "జంతు & పెంపుడు జంతువుల అత్యవసరం (1962)",
     "emergency.shareSms": "SMS ద్వారా లైవ్ లొకేషన్ పంపండి",
-    "profile.title": "ఖాతా & సెట్టింగ్‌లు",
+    "profile.title": "ప్రొఫైల్",
     "profile.language": "ప్రాధాన్య భాష",
     "profile.edit": "ప్రొఫైల్ సవరించండి",
     "profile.save": "సేవ్ చేయండి",
@@ -202,7 +210,7 @@ const translations: Record<Lang, Dict> = {
     "emergency.directions": "ನಕ್ಷೆ",
     "emergency.animalTitle": "ಪ್ರಾಣಿ & ಸಾಕುಪ್ರಾಣಿ ತುರ್ತು (1962)",
     "emergency.shareSms": "SMS ಮೂಲಕ ಲೈವ್ ಸ್ಥಳ ಹಂಚಿ",
-    "profile.title": "ಖಾತೆ & ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+    "profile.title": "ಪ್ರೊಫೈಲ್",
     "profile.language": "ಆದ್ಯತೆಯ ಭಾಷೆ",
     "profile.edit": "ಪ್ರೊಫೈಲ್ ಸಂಪಾದಿಸಿ",
     "profile.save": "ಉಳಿಸಿ",
@@ -241,7 +249,7 @@ const translations: Record<Lang, Dict> = {
     "emergency.directions": "മാപ്പ്",
     "emergency.animalTitle": "മൃഗ & വളർത്തുമൃഗ അടിയന്തരം (1962)",
     "emergency.shareSms": "SMS വഴി തത്സമയ സ്ഥലം പങ്കിടുക",
-    "profile.title": "അക്കൗണ്ടും ക്രമീകരണങ്ങളും",
+    "profile.title": "പ്രൊഫൈൽ",
     "profile.language": "ഇഷ്ടഭാഷ",
     "profile.edit": "പ്രൊഫൈൽ എഡിറ്റ് ചെയ്യുക",
     "profile.save": "സംരക്ഷിക്കുക",
@@ -281,7 +289,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     void loadStored();
   }, []);
 
-  const setLang = (next: Lang) => {
+  const setLang = useCallback((next: Lang) => {
     setLangState(next);
     if (Platform.OS === "web") {
       try {
@@ -308,21 +316,24 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         // Non-blocking sync
       }
     })();
-  };
+  }, []);
 
-  const t = (key: string, vars?: Record<string, string | number>) => {
-    let text = translations[lang]?.[key] ?? translations.en[key] ?? key;
-    if (vars) {
-      for (const [k, v] of Object.entries(vars)) {
-        text = text.replaceAll(`{${k}}`, String(v));
+  const t = useCallback(
+    (key: string, vars?: Record<string, string | number>) => {
+      let text = translations[lang]?.[key] ?? translations.en[key] ?? key;
+      if (vars) {
+        for (const [k, v] of Object.entries(vars)) {
+          text = text.replaceAll(`{${k}}`, String(v));
+        }
       }
-    }
-    return text;
-  };
-
-  return (
-    <I18nCtx.Provider value={{ lang, setLang, t }}>{children}</I18nCtx.Provider>
+      return text;
+    },
+    [lang]
   );
+
+  const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);
+
+  return <I18nCtx.Provider value={value}>{children}</I18nCtx.Provider>;
 }
 
 export function useI18n() {

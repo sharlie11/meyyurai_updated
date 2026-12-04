@@ -41,6 +41,78 @@ const NOMINATIM_HEADERS = {
   "Accept-Language": "en",
 };
 
+interface KnownCityCentroid {
+  aliases: string[];
+  pincodes?: string[];
+  latitude: number;
+  longitude: number;
+  city: string;
+  district: string;
+  state: string;
+}
+
+const KNOWN_INDIA_CITIES: KnownCityCentroid[] = [
+  { aliases: ["chennai", "madras"], pincodes: ["600"], latitude: 13.0827, longitude: 80.2707, city: "Chennai", district: "Chennai", state: "Tamil Nadu" },
+  { aliases: ["coimbatore", "kovai"], pincodes: ["641"], latitude: 11.0168, longitude: 76.9558, city: "Coimbatore", district: "Coimbatore", state: "Tamil Nadu" },
+  { aliases: ["madurai"], pincodes: ["625"], latitude: 9.9252, longitude: 78.1198, city: "Madurai", district: "Madurai", state: "Tamil Nadu" },
+  { aliases: ["tiruchirappalli", "trichy"], pincodes: ["620"], latitude: 10.7905, longitude: 78.7047, city: "Tiruchirappalli", district: "Tiruchirappalli", state: "Tamil Nadu" },
+  { aliases: ["salem"], pincodes: ["636"], latitude: 11.6643, longitude: 78.146, city: "Salem", district: "Salem", state: "Tamil Nadu" },
+  { aliases: ["tirunelveli"], pincodes: ["627"], latitude: 8.7139, longitude: 77.7567, city: "Tirunelveli", district: "Tirunelveli", state: "Tamil Nadu" },
+  { aliases: ["erode"], pincodes: ["638"], latitude: 11.341, longitude: 77.7172, city: "Erode", district: "Erode", state: "Tamil Nadu" },
+  { aliases: ["vellore"], pincodes: ["632"], latitude: 12.9165, longitude: 79.1325, city: "Vellore", district: "Vellore", state: "Tamil Nadu" },
+  { aliases: ["thanjavur"], pincodes: ["613"], latitude: 10.787, longitude: 79.1378, city: "Thanjavur", district: "Thanjavur", state: "Tamil Nadu" },
+  { aliases: ["thoothukudi", "tuticorin"], pincodes: ["628"], latitude: 8.7642, longitude: 78.1348, city: "Thoothukudi", district: "Thoothukudi", state: "Tamil Nadu" },
+  { aliases: ["bengaluru", "bangalore"], pincodes: ["560"], latitude: 12.9716, longitude: 77.5946, city: "Bengaluru", district: "Bengaluru Urban", state: "Karnataka" },
+  { aliases: ["hyderabad"], pincodes: ["500"], latitude: 17.385, longitude: 78.4867, city: "Hyderabad", district: "Hyderabad", state: "Telangana" },
+  { aliases: ["kochi", "cochin", "ernakulam"], pincodes: ["682"], latitude: 9.9312, longitude: 76.2673, city: "Kochi", district: "Ernakulam", state: "Kerala" },
+  { aliases: ["mumbai", "bombay"], pincodes: ["400"], latitude: 19.076, longitude: 72.8777, city: "Mumbai", district: "Mumbai", state: "Maharashtra" },
+  { aliases: ["delhi", "new delhi"], pincodes: ["110"], latitude: 28.6139, longitude: 77.209, city: "New Delhi", district: "New Delhi", state: "Delhi" },
+  { aliases: ["pune"], pincodes: ["411"], latitude: 18.5204, longitude: 73.8567, city: "Pune", district: "Pune", state: "Maharashtra" },
+  { aliases: ["kolkata", "calcutta"], pincodes: ["700"], latitude: 22.5726, longitude: 88.3639, city: "Kolkata", district: "Kolkata", state: "West Bengal" },
+];
+
+function matchKnownCityFallback(query: string): ResolvedLocation | null {
+  const lower = query.trim().toLowerCase();
+  if (!lower) return null;
+  for (const c of KNOWN_INDIA_CITIES) {
+    if (
+      c.aliases.some((alias) => lower.includes(alias)) ||
+      (c.pincodes && c.pincodes.some((pin) => /^\d{6}$/.test(lower) && lower.startsWith(pin)))
+    ) {
+      return {
+        latitude: c.latitude,
+        longitude: c.longitude,
+        city: c.city,
+        district: c.district,
+        state: c.state,
+        displayName: `${c.city}, ${c.district}, ${c.state}`,
+        source: "manual_search",
+      };
+    }
+  }
+  return null;
+}
+
+function nearestKnownCityFallback(lat: number, lon: number): ResolvedLocation | null {
+  let best: { item: KnownCityCentroid; dist: number } | null = null;
+  for (const item of KNOWN_INDIA_CITIES) {
+    const dist = haversineDistanceKm(lat, lon, item.latitude, item.longitude);
+    if (dist <= 90 && (!best || dist < best.dist)) {
+      best = { item, dist };
+    }
+  }
+  if (!best) return null;
+  return {
+    latitude: lat,
+    longitude: lon,
+    city: best.item.city,
+    district: best.item.district,
+    state: best.item.state,
+    displayName: `${best.item.city}, ${best.item.district}, ${best.item.state}`,
+    source: "gps_reverse",
+  };
+}
+
 export function haversineDistanceKm(
   lat1: number,
   lon1: number,
@@ -60,44 +132,113 @@ export function haversineDistanceKm(
   return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 100) / 100;
 }
 
+function extractAddressParts(
+  addr: Record<string, any>,
+  fallbackCity: string,
+): { city: string; district: string; state: string } {
+  const localArea =
+    addr.suburb ||
+    addr.neighbourhood ||
+    addr.village ||
+    addr.town ||
+    addr.hamlet ||
+    addr.municipality;
+  const rawCity = addr.city || addr.town || addr.village || addr.municipality;
+  const isMetroUmbrella =
+    typeof rawCity === "string" && /metropolitan area/i.test(rawCity);
+  const city =
+    (isMetroUmbrella && localArea ? localArea : rawCity) ||
+    localArea ||
+    addr.county ||
+    fallbackCity;
+  const districtCandidate =
+    addr.state_district || addr.district || addr.county || "";
+  const district =
+    districtCandidate &&
+    districtCandidate.toLowerCase() !== String(city).toLowerCase()
+      ? districtCandidate
+      : "";
+  const state = addr.state || "India";
+  return { city, district, state };
+}
+
+async function fetchBigDataCloudReverse(
+  lat: number,
+  lon: number,
+  signal: AbortSignal,
+): Promise<any | null> {
+  try {
+    const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(
+      lat,
+    )}&longitude=${encodeURIComponent(lon)}&localityLanguage=en`;
+    const res = await fetch(url, { signal });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
 export async function reverseGeocodeCoords(
   lat: number,
   lon: number,
 ): Promise<ResolvedLocation | null> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 6000);
+  const timer = setTimeout(() => controller.abort(), 5000);
   try {
-    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(
+    const nomUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(
       lat,
     )}&lon=${encodeURIComponent(lon)}&addressdetails=1`;
-    const res = await fetch(url, {
-      headers: NOMINATIM_HEADERS,
-      signal: controller.signal,
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as any;
-    const addr = data?.address || {};
-    const city =
-      addr.city ||
-      addr.town ||
-      addr.village ||
-      addr.suburb ||
-      addr.county ||
-      "Current Area";
-    const district = addr.state_district || addr.county || city;
-    const state = addr.state || "India";
-    return {
-      latitude: lat,
-      longitude: lon,
-      city,
-      district,
-      state,
-      postcode: addr.postcode,
-      displayName: data?.display_name || `${city}, ${district}, ${state}`,
-      source: "gps_reverse",
-    };
+
+    // Query OSM Nominatim for street/suburb detail and BigDataCloud in parallel for accurate postal-boundary pincodes.
+    const [nomResult, bdcResult] = await Promise.allSettled([
+      fetch(nomUrl, { headers: NOMINATIM_HEADERS, signal: controller.signal }).then(
+        (res) => (res.ok ? res.json() : null),
+      ),
+      fetchBigDataCloudReverse(lat, lon, controller.signal),
+    ]);
+
+    const data = nomResult.status === "fulfilled" ? (nomResult.value as any) : null;
+    const bdc = bdcResult.status === "fulfilled" ? (bdcResult.value as any) : null;
+    const verifiedPostcode =
+      typeof bdc?.postcode === "string" && bdc.postcode.trim()
+        ? bdc.postcode.trim()
+        : undefined;
+
+    if (data?.address) {
+      const addr = data.address;
+      const { city, district, state } = extractAddressParts(addr, "Current Area");
+      return {
+        latitude: lat,
+        longitude: lon,
+        city,
+        district,
+        state,
+        postcode: verifiedPostcode || addr.postcode,
+        displayName:
+          data?.display_name || [city, district, state].filter(Boolean).join(", "),
+        source: "gps_reverse",
+      };
+    }
+
+    if (bdc && (bdc.locality || bdc.city || bdc.principalSubdivision)) {
+      const city = bdc.locality || bdc.city || "Current Area";
+      const state = bdc.principalSubdivision || "India";
+      return {
+        latitude: lat,
+        longitude: lon,
+        city,
+        district: "",
+        state,
+        postcode: verifiedPostcode,
+        displayName: [city, state, verifiedPostcode].filter(Boolean).join(", "),
+        source: "gps_reverse",
+      };
+    }
+
+    return nearestKnownCityFallback(lat, lon);
   } catch {
-    return null;
+    return nearestKnownCityFallback(lat, lon);
   } finally {
     clearTimeout(timer);
   }
@@ -109,7 +250,7 @@ export async function forwardGeocodeQuery(
   const clean = query.trim();
   if (!clean) return null;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 6000);
+  const timer = setTimeout(() => controller.abort(), 4500);
   try {
     const searchQ = clean.toLowerCase().includes("india") ? clean : `${clean}, India`;
     const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(
@@ -119,35 +260,35 @@ export async function forwardGeocodeQuery(
       headers: NOMINATIM_HEADERS,
       signal: controller.signal,
     });
-    if (!res.ok) return null;
+    if (!res.ok) return matchKnownCityFallback(clean);
     const items = (await res.json()) as any[];
-    if (!Array.isArray(items) || items.length === 0) return null;
+    if (!Array.isArray(items) || items.length === 0) return matchKnownCityFallback(clean);
     const first = items[0];
     const lat = parseFloat(first.lat);
     const lon = parseFloat(first.lon);
-    if (Number.isNaN(lat) || Number.isNaN(lon)) return null;
+    if (Number.isNaN(lat) || Number.isNaN(lon)) return matchKnownCityFallback(clean);
     const addr = first.address || {};
-    const city =
-      addr.city ||
-      addr.town ||
-      addr.village ||
-      addr.suburb ||
-      addr.state_district ||
-      clean;
-    const district = addr.state_district || addr.county || city;
-    const state = addr.state || "India";
+    const { city, district, state } = extractAddressParts(addr, clean);
+    const searchedPincode = /^\d{6}$/.test(clean) ? clean : undefined;
+    const bdc = searchedPincode
+      ? null
+      : await fetchBigDataCloudReverse(lat, lon, controller.signal);
+    const verifiedPostcode =
+      typeof bdc?.postcode === "string" && bdc.postcode.trim()
+        ? bdc.postcode.trim()
+        : undefined;
     return {
       latitude: lat,
       longitude: lon,
       city,
       district,
       state,
-      postcode: addr.postcode,
+      postcode: searchedPincode || verifiedPostcode || addr.postcode,
       displayName: first.display_name || `${city}, ${state}`,
       source: "manual_search",
     };
   } catch {
-    return null;
+    return matchKnownCityFallback(clean);
   } finally {
     clearTimeout(timer);
   }
@@ -268,19 +409,34 @@ out center 80;
   let liveMapStatus: "ok" | "unavailable" = "unavailable";
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 9500);
+  const timer = setTimeout(() => controller.abort(), 8500);
   try {
-    const res = await fetch("https://overpass-api.de/api/interpreter", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        "User-Agent": "MeyyuraiLegalAid/1.0",
-      },
-      body: `data=${encodeURIComponent(overpassQuery)}`,
-      signal: controller.signal,
-    });
+    const endpoints = [
+      "https://overpass-api.de/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter",
+    ];
+    let res: Response | null = null;
+    for (const endpoint of endpoints) {
+      try {
+        const candidate = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "User-Agent": "MeyyuraiLegalAid/1.0",
+          },
+          body: `data=${encodeURIComponent(overpassQuery)}`,
+          signal: controller.signal,
+        });
+        if (candidate.ok) {
+          res = candidate;
+          break;
+        }
+      } catch {
+        // try next Overpass mirror if controller hasn't aborted
+      }
+    }
 
-    if (res.ok) {
+    if (res && res.ok) {
       const json = (await res.json()) as { elements?: any[] };
       liveMapStatus = "ok";
       const seenNames = new Set<string>();

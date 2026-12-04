@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Siren, Sparkles, Scale, FileText, Search, ShieldAlert, User, Settings, FolderKanban } from "lucide-react";
+import { Siren, Sparkles, Scale, FileText, Search, ShieldAlert, User } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 
 export function BottomNav() {
@@ -33,10 +33,8 @@ export function BottomNav() {
     { to: "/legal", label: t("nav.legal"), icon: Scale },
     { to: "/search", label: t("nav.search"), icon: Search },
     { to: "/complaints", label: t("nav.complaints"), icon: FileText },
-    { to: "/evidence", label: t("nav.evidence"), icon: FolderKanban },
     { to: "/emergency", label: t("nav.emergency"), icon: ShieldAlert },
     { to: "/profile", label: t("nav.profile"), icon: User },
-    { to: "/settings", label: t("nav.settings"), icon: Settings },
   ];
 
   return (

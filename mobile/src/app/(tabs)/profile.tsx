@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { MobilePermissionsPanel } from "@/components/MobilePermissionsPanel";
 import { LANGUAGES, useI18n } from "@/lib/i18n";
 import {
   supabase,
@@ -170,6 +171,8 @@ export default function MobileProfileScreen() {
           </View>
         )}
       </View>
+
+      <MobilePermissionsPanel />
 
       {/* Language Switcher */}
       <View style={styles.card}>

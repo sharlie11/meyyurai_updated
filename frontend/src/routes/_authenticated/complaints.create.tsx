@@ -8,6 +8,11 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { getAuthSessionContext } from "@/lib/auth-helper";
 import { useI18n } from "@/lib/i18n";
+import {
+  ComplaintEvidenceAttachments,
+  uploadEvidenceItemsForComplaint,
+  type PendingComplaintEvidence,
+} from "@/components/ComplaintEvidenceAttachments";
 
 export const Route = createFileRoute("/_authenticated/complaints/create")({
   component: CreateComplaintScreen,
@@ -28,6 +33,7 @@ function CreateComplaintScreen() {
   const [incidentDescription, setIncidentDescription] = useState("");
   const [requestedAction, setRequestedAction] = useState("");
   const [contactDetails, setContactDetails] = useState("");
+  const [pendingEvidence, setPendingEvidence] = useState<PendingComplaintEvidence[]>([]);
 
   // Generated Result
   const [generatedDraft, setGeneratedDraft] = useState("");
@@ -71,6 +77,20 @@ function CreateComplaintScreen() {
     const reqStr = requestedAction.trim() || "Take appropriate legal action and grant immediate relief.";
     const contactStr = contactDetails.trim() || "[Phone / Email Contact]";
 
+    const evidenceSectionText =
+      pendingEvidence.length > 0
+        ? `I attach the following supporting documentary/media evidence substantiating the facts of this incident:\n${pendingEvidence
+            .map(
+              (ev, idx) =>
+                `${idx + 1}. ${ev.file.name}${
+                  typeof ev.durationSeconds === "number"
+                    ? ` (Video clip: ${Math.round(ev.durationSeconds)}s)`
+                    : ""
+                }${ev.description ? ` — ${ev.description}` : ""}`
+            )
+            .join("\n")}`
+        : `I maintain supporting documentary evidence (including relevant records, correspondence, and notices) substantiating the facts of this incident.`;
+
     const draftText = `TO:
 ${recipient}
 ${locStr}
@@ -93,7 +113,7 @@ ${incidentDescription.trim()}
 
 2. SUPPORTING INFORMATION & EVIDENCE
 -----------------------------------
-I maintain supporting documentary evidence (including relevant records, correspondence, and notices) substantiating the facts of this incident.
+${evidenceSectionText}
 
 3. REQUESTED ACTION
 -------------------
@@ -150,7 +170,27 @@ Contact: ${contactStr}`;
 
       if (!res.ok) throw new Error("Failed to save complaint");
 
-      toast.success("Complaint draft saved successfully!");
+      const savedData = await res.json().catch(() => ({}));
+      const savedComplaintId = savedData?.complaint?.id;
+
+      if (pendingEvidence.length > 0 && savedComplaintId) {
+        const { uploaded, failed } = await uploadEvidenceItemsForComplaint(
+          auth,
+          savedComplaintId,
+          pendingEvidence
+        );
+        if (failed > 0) {
+          toast.warning(
+            `Complaint saved. ${uploaded} supporting file(s) uploaded, ${failed} failed.`
+          );
+        } else {
+          toast.success(
+            `Complaint draft and ${uploaded} supporting file(s) saved successfully!`
+          );
+        }
+      } else {
+        toast.success("Complaint draft saved successfully!");
+      }
       navigate({ to: "/complaints" });
     } catch (err) {
       console.error(err);
@@ -329,6 +369,16 @@ Contact: ${contactStr}`;
                 placeholder="+91 9876543210 | user@example.com"
                 value={contactDetails}
                 onChange={(e) => setContactDetails(e.target.value)}
+              />
+            </div>
+
+            <div className="sm:col-span-2 pt-2">
+              <ComplaintEvidenceAttachments
+                items={pendingEvidence}
+                onAddItem={(item) => setPendingEvidence((prev) => [...prev, item])}
+                onRemoveItem={(id) =>
+                  setPendingEvidence((prev) => prev.filter((ev) => ev.id !== id))
+                }
               />
             </div>
           </div>

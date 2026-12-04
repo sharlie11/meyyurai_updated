@@ -18,14 +18,12 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthCallbackRouteImport } from './routes/auth_.callback'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
-import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedSearchRouteImport } from './routes/_authenticated/search'
 import { Route as AuthenticatedRightsRouteImport } from './routes/_authenticated/rights'
 import { Route as AuthenticatedResourcesRouteImport } from './routes/_authenticated/resources'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedLegalRouteImport } from './routes/_authenticated/legal'
-import { Route as AuthenticatedEvidenceRouteImport } from './routes/_authenticated/evidence'
 import { Route as AuthenticatedEmergencyRouteImport } from './routes/_authenticated/emergency'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedComplaintsRouteImport } from './routes/_authenticated/complaints'
@@ -82,11 +80,6 @@ const ApiSplatRoute = ApiSplatRouteImport.update({
   path: '/api/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedSearchRoute = AuthenticatedSearchRouteImport.update({
   id: '/search',
   path: '/search',
@@ -115,11 +108,6 @@ const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
 const AuthenticatedLegalRoute = AuthenticatedLegalRouteImport.update({
   id: '/legal',
   path: '/legal',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedEvidenceRoute = AuthenticatedEvidenceRouteImport.update({
-  id: '/evidence',
-  path: '/evidence',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedEmergencyRoute = AuthenticatedEmergencyRouteImport.update({
@@ -194,14 +182,12 @@ export interface FileRoutesByFullPath {
   '/complaints': typeof AuthenticatedComplaintsRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/emergency': typeof AuthenticatedEmergencyRoute
-  '/evidence': typeof AuthenticatedEvidenceRoute
   '/legal': typeof AuthenticatedLegalRouteWithChildren
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/resources': typeof AuthenticatedResourcesRoute
   '/rights': typeof AuthenticatedRightsRouteWithChildren
   '/search': typeof AuthenticatedSearchRoute
-  '/settings': typeof AuthenticatedSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/complaints/$id': typeof AuthenticatedComplaintsIdRoute
@@ -222,14 +208,12 @@ export interface FileRoutesByTo {
   '/assistant': typeof AuthenticatedAssistantRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/emergency': typeof AuthenticatedEmergencyRoute
-  '/evidence': typeof AuthenticatedEvidenceRoute
   '/legal': typeof AuthenticatedLegalRouteWithChildren
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/resources': typeof AuthenticatedResourcesRoute
   '/rights': typeof AuthenticatedRightsRouteWithChildren
   '/search': typeof AuthenticatedSearchRoute
-  '/settings': typeof AuthenticatedSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/auth/callback': typeof AuthCallbackRoute
   '/complaints/$id': typeof AuthenticatedComplaintsIdRoute
@@ -253,14 +237,12 @@ export interface FileRoutesById {
   '/_authenticated/complaints': typeof AuthenticatedComplaintsRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/emergency': typeof AuthenticatedEmergencyRoute
-  '/_authenticated/evidence': typeof AuthenticatedEvidenceRoute
   '/_authenticated/legal': typeof AuthenticatedLegalRouteWithChildren
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/resources': typeof AuthenticatedResourcesRoute
   '/_authenticated/rights': typeof AuthenticatedRightsRouteWithChildren
   '/_authenticated/search': typeof AuthenticatedSearchRoute
-  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/api/$': typeof ApiSplatRoute
   '/auth_/callback': typeof AuthCallbackRoute
   '/_authenticated/complaints/$id': typeof AuthenticatedComplaintsIdRoute
@@ -284,14 +266,12 @@ export interface FileRouteTypes {
     | '/complaints'
     | '/dashboard'
     | '/emergency'
-    | '/evidence'
     | '/legal'
     | '/onboarding'
     | '/profile'
     | '/resources'
     | '/rights'
     | '/search'
-    | '/settings'
     | '/api/$'
     | '/auth/callback'
     | '/complaints/$id'
@@ -312,14 +292,12 @@ export interface FileRouteTypes {
     | '/assistant'
     | '/dashboard'
     | '/emergency'
-    | '/evidence'
     | '/legal'
     | '/onboarding'
     | '/profile'
     | '/resources'
     | '/rights'
     | '/search'
-    | '/settings'
     | '/api/$'
     | '/auth/callback'
     | '/complaints/$id'
@@ -342,14 +320,12 @@ export interface FileRouteTypes {
     | '/_authenticated/complaints'
     | '/_authenticated/dashboard'
     | '/_authenticated/emergency'
-    | '/_authenticated/evidence'
     | '/_authenticated/legal'
     | '/_authenticated/onboarding'
     | '/_authenticated/profile'
     | '/_authenticated/resources'
     | '/_authenticated/rights'
     | '/_authenticated/search'
-    | '/_authenticated/settings'
     | '/api/$'
     | '/auth_/callback'
     | '/_authenticated/complaints/$id'
@@ -437,13 +413,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/settings': {
-      id: '/_authenticated/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/search': {
       id: '/_authenticated/search'
       path: '/search'
@@ -484,13 +453,6 @@ declare module '@tanstack/react-router' {
       path: '/legal'
       fullPath: '/legal'
       preLoaderRoute: typeof AuthenticatedLegalRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/evidence': {
-      id: '/_authenticated/evidence'
-      path: '/evidence'
-      fullPath: '/evidence'
-      preLoaderRoute: typeof AuthenticatedEvidenceRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/emergency': {
@@ -619,14 +581,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedComplaintsRoute: typeof AuthenticatedComplaintsRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedEmergencyRoute: typeof AuthenticatedEmergencyRoute
-  AuthenticatedEvidenceRoute: typeof AuthenticatedEvidenceRoute
   AuthenticatedLegalRoute: typeof AuthenticatedLegalRouteWithChildren
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedResourcesRoute: typeof AuthenticatedResourcesRoute
   AuthenticatedRightsRoute: typeof AuthenticatedRightsRouteWithChildren
   AuthenticatedSearchRoute: typeof AuthenticatedSearchRoute
-  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedLawsIdRoute: typeof AuthenticatedLawsIdRoute
 }
 
@@ -636,14 +596,12 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedComplaintsRoute: AuthenticatedComplaintsRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedEmergencyRoute: AuthenticatedEmergencyRoute,
-  AuthenticatedEvidenceRoute: AuthenticatedEvidenceRoute,
   AuthenticatedLegalRoute: AuthenticatedLegalRouteWithChildren,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedResourcesRoute: AuthenticatedResourcesRoute,
   AuthenticatedRightsRoute: AuthenticatedRightsRouteWithChildren,
   AuthenticatedSearchRoute: AuthenticatedSearchRoute,
-  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedLawsIdRoute: AuthenticatedLawsIdRoute,
 }
 

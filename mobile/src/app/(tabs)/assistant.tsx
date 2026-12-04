@@ -62,7 +62,7 @@ export default function MobileAiScreen() {
           {
             id: `${Date.now()}_err`,
             role: "assistant",
-            text: data.error || `Server error (${res.status}). Ensure Meyyurai server is running on port 8081.`,
+            text: data.error || `Server error (${res.status}). Ensure Meyyurai server is running at ${getApiBaseUrl()}.`,
           },
         ]);
         return;

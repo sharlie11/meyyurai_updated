@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { getAuthSessionContext } from "@/lib/auth-helper";
+import { getReliableCurrentPosition, subscribeDevicePermissions } from "@/lib/permissions";
 import { useI18n } from "@/lib/i18n";
 import { EmergencyMap } from "@/components/EmergencyMap";
 import {
@@ -286,8 +287,24 @@ export function EmergencyScreen() {
   const [customAlertNote, setCustomAlertNote] = useState("");
 
   const fetchNearbyByCoords = useCallback(async (lat: number, lon: number) => {
+    setManualQuery("");
     setLocationLoading(true);
     setLocationError(null);
+    setLocation((prev) =>
+      prev &&
+      Math.abs(prev.latitude - lat) < 0.0005 &&
+      Math.abs(prev.longitude - lon) < 0.0005
+        ? prev
+        : {
+            latitude: lat,
+            longitude: lon,
+            city: "Detected GPS Coordinates",
+            district: "",
+            state: "India",
+            displayName: `${lat.toFixed(4)}, ${lon.toFixed(4)}`,
+            source: "gps_reverse",
+          }
+    );
     try {
       const res = await fetch(
         `/api/emergency/nearby?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`
@@ -296,7 +313,9 @@ export function EmergencyScreen() {
       if (!res.ok) {
         throw new Error(data.error || "Unable to load nearby services.");
       }
-      setLocation(data.location);
+      if (data.location) {
+        setLocation(data.location);
+      }
       setServices(data.services || []);
       setLiveMapStatus(data.live_map_status || "ok");
       if (data.services?.[0]) {
@@ -314,6 +333,7 @@ export function EmergencyScreen() {
   const fetchNearbyByQuery = useCallback(async (queryText: string) => {
     const trimmed = queryText.trim();
     if (!trimmed) return;
+    setManualQuery("");
     setLocationLoading(true);
     setLocationError(null);
     try {
@@ -340,33 +360,31 @@ export function EmergencyScreen() {
     }
   }, []);
 
-  const requestGpsLocation = useCallback(() => {
+  const requestGpsLocation = useCallback(async () => {
     if (typeof navigator === "undefined" || !navigator.geolocation) {
       setLocationError(
         "Browser GPS is unavailable. Enter your city, district, or pincode below."
       );
       return;
     }
+    setManualQuery("");
     setLocationLoading(true);
     setLocationError(null);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        void fetchNearbyByCoords(pos.coords.latitude, pos.coords.longitude);
-      },
-      (geoErr) => {
-        setLocationLoading(false);
-        if (geoErr.code === geoErr.PERMISSION_DENIED) {
-          setLocationError(
-            "Location permission was denied. Enter your city, district, or pincode manually below."
-          );
-        } else {
-          setLocationError(
-            "Could not get GPS signal right now. Enter your city or pincode below, or retry GPS."
-          );
-        }
-      },
-      { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 }
-    );
+    const { position, errorCode, errorMessage } = await getReliableCurrentPosition();
+    if (position) {
+      void fetchNearbyByCoords(position.coords.latitude, position.coords.longitude);
+      return;
+    }
+    setLocationLoading(false);
+    if (errorCode === 1) {
+      setLocationError(
+        "Location permission was denied. Allow Location in browser site settings or enter your city below."
+      );
+    } else {
+      setLocationError(
+        `${errorMessage || "Could not get GPS signal right now."} Select a Quick City or enter your city/pincode below.`
+      );
+    }
   }, [fetchNearbyByCoords]);
 
   const loadContacts = useCallback(async () => {
@@ -406,8 +424,21 @@ export function EmergencyScreen() {
   }, []);
 
   useEffect(() => {
-    requestGpsLocation();
+    void requestGpsLocation();
     void loadContacts();
+    const unsub = subscribeDevicePermissions(() => {
+      if (navigator.permissions?.query) {
+        navigator.permissions
+          .query({ name: "geolocation" })
+          .then((st) => {
+            if (st.state === "granted") {
+              void requestGpsLocation();
+            }
+          })
+          .catch(() => {});
+      }
+    });
+    return () => unsub();
   }, [requestGpsLocation, loadContacts]);
 
   const handleAddContact = async (e: React.FormEvent) => {
@@ -632,19 +663,26 @@ export function EmergencyScreen() {
               <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 {t("emergency.detectedLocation")}
               </p>
-              {locationLoading ? (
-                <div className="flex items-center gap-2 text-sm font-medium text-foreground mt-1">
-                  <Loader2 className="w-4 h-4 animate-spin text-primary" />
-                  Locating city, district, state and nearby services...
-                </div>
-              ) : location ? (
+              {location ? (
                 <div className="mt-0.5">
-                  <p className="text-base font-bold text-foreground">
-                    {[location.city, location.district, location.state]
-                      .filter(Boolean)
-                      .join(", ") || location.displayName}
-                    {location.postcode ? ` — ${location.postcode}` : ""}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-base font-bold text-foreground">
+                      {Array.from(
+                        new Set(
+                          [location.city, location.district, location.state]
+                            .map((s) => s?.trim())
+                            .filter(Boolean)
+                        )
+                      ).join(", ") || location.displayName}
+                      {location.postcode ? ` — ${location.postcode}` : ""}
+                    </p>
+                    {locationLoading && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary">
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                        Updating nearby services...
+                      </span>
+                    )}
+                  </div>
                   <p className="text-xs text-muted-foreground">
                     Source:{" "}
                     {location.source === "gps_reverse"
@@ -653,6 +691,11 @@ export function EmergencyScreen() {
                     ({location.latitude.toFixed(4)},{" "}
                     {location.longitude.toFixed(4)})
                   </p>
+                </div>
+              ) : locationLoading ? (
+                <div className="flex items-center gap-2 text-sm font-medium text-foreground mt-1">
+                  <Loader2 className="w-4 h-4 animate-spin text-primary" />
+                  Locating city, district, state and nearby services...
                 </div>
               ) : (
                 <p className="text-sm text-muted-foreground mt-1">

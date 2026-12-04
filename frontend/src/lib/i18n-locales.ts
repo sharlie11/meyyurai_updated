@@ -28,7 +28,6 @@ const en: Dict = {
   "nav.rights": "Rights",
   "nav.resources": "Resources",
   "nav.profile": "Profile",
-  "nav.settings": "Settings",
 
   // Auth
   "auth.welcome": "Welcome Back",
@@ -49,20 +48,6 @@ const en: Dict = {
   "auth.haveAccount": "Already have an account? Sign In",
   "auth.noAccount": "New to Meyyurai? Create Account",
   "auth.forgot": "Forgot password?",
-
-  // Settings
-  "settings.title": "Application Settings",
-  "settings.subtitle": "Manage language preferences, security options, and account sessions.",
-  "settings.preferredLanguage": "Preferred Language",
-  "settings.languageUpdated": "Language updated to {lang}",
-  "settings.notificationsTitle": "Notifications & Alerts",
-  "settings.emergencyAlertsTitle": "Emergency & Safety Alerts",
-  "settings.emergencyAlertsDesc": "Receive critical SOS alerts and status updates.",
-  "settings.sessionTitle": "Account Session",
-  "settings.sessionDesc": "Sign out of your Meyyurai session across this device.",
-  "settings.signOutBtn": "Sign Out of Account",
-  "settings.signedOut": "Signed out successfully.",
-  "settings.logoutFailed": "Logout failed.",
 
   // Dashboard
   "dashboard.disclaimerLabel": "MEYYURAI Disclaimer:",
@@ -293,7 +278,6 @@ const ta: Dict = {
   "nav.rights": "உரிமைகள்",
   "nav.resources": "வளங்கள்",
   "nav.profile": "சுயவிவரம்",
-  "nav.settings": "அமைப்புகள்",
 
   "auth.welcome": "மீண்டும் வரவேற்கிறோம்",
   "auth.createAccountTitle": "உங்கள் கணக்கை உருவாக்கவும்",
@@ -313,19 +297,6 @@ const ta: Dict = {
   "auth.haveAccount": "ஏற்கனவே கணக்கு உள்ளதா? உள்நுழைய",
   "auth.noAccount": "புதிய பயனரா? கணக்கை உருவாக்கு",
   "auth.forgot": "கடவுச்சொல் மறந்துவிட்டதா?",
-
-  "settings.title": "செயலி அமைப்புகள்",
-  "settings.subtitle": "மொழி விருப்பங்கள், பாதுகாப்பு மற்றும் கணக்கு அமர்வுகளை நிர்வகிக்கவும்.",
-  "settings.preferredLanguage": "விரும்பிய மொழி",
-  "settings.languageUpdated": "மொழி {lang} ஆக மாற்றப்பட்டது",
-  "settings.notificationsTitle": "அறிவிப்புகள் & எச்சரிக்கைகள்",
-  "settings.emergencyAlertsTitle": "அவசர & பாதுகாப்பு எச்சரிக்கைகள்",
-  "settings.emergencyAlertsDesc": "முக்கிய SOS எச்சரிக்கைகள் மற்றும் நிலைத் தகவல்களைப் பெறவும்.",
-  "settings.sessionTitle": "கணக்கு அமர்வு",
-  "settings.sessionDesc": "இந்தச் சாதனத்தில் உள்ள உங்கள் மெய்யுரை அமர்விலிருந்து வெளியேறவும்.",
-  "settings.signOutBtn": "கணக்கிலிருந்து வெளியேறு",
-  "settings.signedOut": "வெற்றிகரமாக வெளியேறப்பட்டது.",
-  "settings.logoutFailed": "வெளியேறுதல் தோல்வியடைந்தது.",
 
   "dashboard.disclaimerLabel": "மெய்யுரை பொறுப்புத் துறப்பு:",
   "dashboard.disclaimerText":
@@ -545,7 +516,6 @@ const hi: Dict = {
   "nav.rights": "अधिकार",
   "nav.resources": "संसाधन",
   "nav.profile": "प्रोफ़ाइल",
-  "nav.settings": "सेटिंग्स",
 
   "auth.welcome": "वापसी पर स्वागत है",
   "auth.createAccountTitle": "अपना खाता बनाएँ",
@@ -565,19 +535,6 @@ const hi: Dict = {
   "auth.haveAccount": "पहले से खाता है? साइन इन करें",
   "auth.noAccount": "नए उपयोगकर्ता हैं? खाता बनाएँ",
   "auth.forgot": "पासवर्ड भूल गए?",
-
-  "settings.title": "एप्लिकेशन सेटिंग्स",
-  "settings.subtitle": "भाषा वरीयताएँ, सुरक्षा विकल्प और खाता सत्र प्रबंधित करें।",
-  "settings.preferredLanguage": "पसंदीदा भाषा",
-  "settings.languageUpdated": "भाषा {lang} में अपडेट की गई",
-  "settings.notificationsTitle": "सूचनाएं और अलर्ट",
-  "settings.emergencyAlertsTitle": "आपातकालीन और सुरक्षा अलर्ट",
-  "settings.emergencyAlertsDesc": "महत्वपूर्ण SOS अलर्ट और स्थिति अपडेट प्राप्त करें।",
-  "settings.sessionTitle": "खाता सत्र",
-  "settings.sessionDesc": "इस डिवाइस पर अपने मेय्युराई सत्र से साइन आउट करें।",
-  "settings.signOutBtn": "खाते से साइन आउट करें",
-  "settings.signedOut": "सफलतापूर्वक साइन आउट हो गया।",
-  "settings.logoutFailed": "लॉगआउट विफल रहा।",
 
   "dashboard.disclaimerLabel": "मेय्युराई अस्वीकरण:",
   "dashboard.disclaimerText":
@@ -797,7 +754,6 @@ const te: Dict = {
   "nav.rights": "హక్కులు",
   "nav.resources": "వనరులు",
   "nav.profile": "ప్రొఫైల్",
-  "nav.settings": "సెట్టింగ్‌లు",
 
   "auth.welcome": "తిరిగి స్వాగతం",
   "auth.createAccountTitle": "మీ ఖాతాను సృష్టించండి",
@@ -817,19 +773,6 @@ const te: Dict = {
   "auth.haveAccount": "ఇప్పటికే ఖాతా ఉందా? సైన్ ఇన్",
   "auth.noAccount": "కొత్తవారా? ఖాతా సృష్టించండి",
   "auth.forgot": "పాస్‌వర్డ్ మర్చిపోయారా?",
-
-  "settings.title": "అప్లికేషన్ సెట్టింగ్‌లు",
-  "settings.subtitle": "భాషా ప్రాధాన్యతలు, భద్రతా ఎంపికలు మరియు ఖాతా సెషన్‌లను నిర్వహించండి.",
-  "settings.preferredLanguage": "ప్రాధాన్య భాష",
-  "settings.languageUpdated": "భాష {lang} కు మార్చబడింది",
-  "settings.notificationsTitle": "నోటిఫికేషన్‌లు & అలర్ట్‌లు",
-  "settings.emergencyAlertsTitle": "అత్యవసర & భద్రతా హెచ్చరికలు",
-  "settings.emergencyAlertsDesc": "కీలకమైన SOS అలర్ట్‌లు మరియు స్థితి సమాచారాన్ని పొందండి.",
-  "settings.sessionTitle": "ఖాతా సెషన్",
-  "settings.sessionDesc": "ఈ పరికరంలో మీ మెయ్యురై సెషన్ నుండి సైన్ అవుట్ చేయండి.",
-  "settings.signOutBtn": "ఖాతా నుండి సైన్ అవుట్ చేయండి",
-  "settings.signedOut": "విజయవంతంగా సైన్ అవుట్ అయింది.",
-  "settings.logoutFailed": "లాగ్అవుట్ విఫలమైంది.",
 
   "dashboard.disclaimerLabel": "మెయ్యురై నిరాకరణ:",
   "dashboard.disclaimerText":
@@ -1046,7 +989,6 @@ const kn: Dict = {
   "nav.rights": "ಹಕ್ಕುಗಳು",
   "nav.resources": "ಸಂಪನ್ಮೂಲಗಳು",
   "nav.profile": "ಪ್ರೊಫೈಲ್",
-  "nav.settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
 
   "auth.welcome": "ಮತ್ತೆ ಸ್ವಾಗತ",
   "auth.createAccountTitle": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಚಿಸಿ",
@@ -1066,19 +1008,6 @@ const kn: Dict = {
   "auth.haveAccount": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಸೈನ್ ಇನ್",
   "auth.noAccount": "ಹೊಸಬರೆ? ಖಾತೆ ರಚಿಸಿ",
   "auth.forgot": "ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?",
-
-  "settings.title": "ಅಪ್ಲಿಕೇಶನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
-  "settings.subtitle": "ಭಾಷಾ ಆದ್ಯತೆಗಳು, ಭದ್ರತಾ ಆಯ್ಕೆಗಳು ಮತ್ತು ಖಾತೆ ಸೆಷನ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ.",
-  "settings.preferredLanguage": "ಆದ್ಯತೆಯ ಭಾಷೆ",
-  "settings.languageUpdated": "ಭಾಷೆಯನ್ನು {lang} ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ",
-  "settings.notificationsTitle": "ಅಧಿಸೂಚನೆಗಳು & ಎಚ್ಚರಿಕೆಗಳು",
-  "settings.emergencyAlertsTitle": "ತುರ್ತು & ಸುರಕ್ಷತಾ ಎಚ್ಚರಿಕೆಗಳು",
-  "settings.emergencyAlertsDesc": "ಪ್ರಮುಖ SOS ಎಚ್ಚರಿಕೆಗಳು ಮತ್ತು ಸ್ಥಿತಿ ನವೀಕರಣಗಳನ್ನು ಪಡೆಯಿರಿ.",
-  "settings.sessionTitle": "ಖಾತೆ ಸೆಷನ್",
-  "settings.sessionDesc": "ಈ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಮೆಯ್ಯುರೈ ಸೆಷನ್‌ನಿಂದ ಸೈನ್ ಔಟ್ ಮಾಡಿ.",
-  "settings.signOutBtn": "ಖಾತೆಯಿಂದ ಸೈನ್ ಔಟ್ ಮಾಡಿ",
-  "settings.signedOut": "ಯಶಸ್ವಿಯಾಗಿ ಸೈನ್ ಔಟ್ ಆಗಿದೆ.",
-  "settings.logoutFailed": "ಲಾಗ್ಔಟ್ ವಿಫಲವಾಗಿದೆ.",
 
   "dashboard.disclaimerLabel": "ಮೆಯ್ಯುರೈ ಹಕ್ಕುತ್ಯಾಗ:",
   "dashboard.disclaimerText":
@@ -1295,7 +1224,6 @@ const ml: Dict = {
   "nav.rights": "അവകാശങ്ങൾ",
   "nav.resources": "വിഭവങ്ങൾ",
   "nav.profile": "പ്രൊഫൈൽ",
-  "nav.settings": "ക്രമീകരണങ്ങൾ",
 
   "auth.welcome": "വീണ്ടും സ്വാഗതം",
   "auth.createAccountTitle": "നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കുക",
@@ -1315,19 +1243,6 @@ const ml: Dict = {
   "auth.haveAccount": "ഇതിനകം അക്കൗണ്ടുണ്ടോ? സൈൻ ഇൻ",
   "auth.noAccount": "പുതിയ ഉപയോക്താവാണോ? അക്കൗണ്ട് സൃഷ്ടിക്കുക",
   "auth.forgot": "പാസ്‌വേഡ് മറന്നോ?",
-
-  "settings.title": "ആപ്പ് ക്രമീകരണങ്ങൾ",
-  "settings.subtitle": "ഭാഷാ മുൻഗണനകൾ, സുരക്ഷാ ഓപ്ഷനുകൾ, അക്കൗണ്ട് സെഷനുകൾ എന്നിവ നിയന്ത്രിക്കുക.",
-  "settings.preferredLanguage": "ഇഷ്ടഭാഷ",
-  "settings.languageUpdated": "ഭാഷ {lang} ലേക്ക് മാറ്റി",
-  "settings.notificationsTitle": "അറിയിപ്പുകളും മുന്നറിയിപ്പുകളും",
-  "settings.emergencyAlertsTitle": "അടിയന്തര & സുരക്ഷാ മുന്നറിയിപ്പുകൾ",
-  "settings.emergencyAlertsDesc": "പ്രധാന SOS അറിയിപ്പുകളും സ്റ്റാറ്റസ് വിവരങ്ങളും സ്വീകരിക്കുക.",
-  "settings.sessionTitle": "അക്കൗണ്ട് സെഷൻ",
-  "settings.sessionDesc": "ഈ ഉപകരണത്തിലെ മെയ്യുരൈ സെഷനിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യുക.",
-  "settings.signOutBtn": "അക്കൗണ്ടിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യുക",
-  "settings.signedOut": "വിജയകരമായി സൈൻ ഔട്ട് ചെയ്തു.",
-  "settings.logoutFailed": "ലോഗൗട്ട് പരാജയപ്പെട്ടു.",
 
   "dashboard.disclaimerLabel": "മെയ്യുരൈ അറിയിപ്പ്:",
   "dashboard.disclaimerText":
