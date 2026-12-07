@@ -2587,11 +2587,11 @@ async function handleAdminRoutes(
   subAction: string,
   method: string,
 ): Promise<Response> {
-  const { userId, userEmail, supabaseClient, error } = await authenticateRequest(request);
+  const { userId, userEmail, userEmailConfirmed, supabaseClient, error } = await authenticateRequest(request);
   if (error) return error;
 
-  // Enforce admin check across admin_users, profiles.role, and ADMIN_EMAILS allowlist
-  const isAdmin = await checkAdminPrivilege(userId!, userEmail, supabaseClient);
+  // Enforce admin check across admin_users, profiles.role, ADMIN_EMAILS, and verified ADMIN_DOMAINS
+  const isAdmin = await checkAdminPrivilege(userId!, userEmail, supabaseClient, userEmailConfirmed);
   if (!isAdmin) {
     return createResponse(
       {

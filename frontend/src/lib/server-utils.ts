@@ -140,6 +140,7 @@ export async function authenticateRequest(
     return {
       userId: null,
       userEmail: null,
+      userEmailConfirmed: false,
       supabaseClient: null,
       isLocalSession: false,
       error: new Response(
@@ -163,6 +164,9 @@ export async function authenticateRequest(
           return {
             userId: data.user.id,
             userEmail: data.user.email,
+            userEmailConfirmed: Boolean(
+              data.user.email_confirmed_at || data.user.confirmed_at,
+            ),
             supabaseClient: userClient,
             isLocalSession: false,
             error: null,
@@ -180,6 +184,7 @@ export async function authenticateRequest(
       return {
         userId: localUserId,
         userEmail: null,
+        userEmailConfirmed: false,
         supabaseClient: null,
         isLocalSession: true,
         error: null,
@@ -192,6 +197,7 @@ export async function authenticateRequest(
     return {
       userId: null,
       userEmail: null,
+      userEmailConfirmed: false,
       supabaseClient: serviceClient,
       isLocalSession: false,
       error: null,
@@ -201,6 +207,7 @@ export async function authenticateRequest(
   return {
     userId: null,
     userEmail: null,
+    userEmailConfirmed: false,
     supabaseClient: null,
     isLocalSession: false,
     error: new Response(
@@ -211,21 +218,38 @@ export async function authenticateRequest(
 }
 
 /**
- * Checks if the user is an admin via public.admin_users, public.profiles.role, or ADMIN_EMAILS allowlist.
+ * Checks if the user is an admin via public.admin_users, public.profiles.role,
+ * ADMIN_EMAILS, or verified ADMIN_DOMAINS allowlist.
  */
 export async function checkAdminPrivilege(
   userId: string,
   userEmail?: string | null,
   authenticatedClient?: ReturnType<typeof createClient<Database>> | null,
+  userEmailConfirmed = true,
 ): Promise<boolean> {
-  const allowlistRaw = readServerEnvFallback("ADMIN_EMAILS");
-  if (allowlistRaw && userEmail) {
-    const allowed = allowlistRaw
-      .split(",")
-      .map((s) => s.trim().toLowerCase())
-      .filter(Boolean);
-    if (allowed.includes(userEmail.trim().toLowerCase())) {
-      return true;
+  if (userEmail && userEmailConfirmed) {
+    const cleanEmail = userEmail.trim().toLowerCase();
+    const allowlistRaw = readServerEnvFallback("ADMIN_EMAILS");
+    if (allowlistRaw) {
+      const allowed = allowlistRaw
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean);
+      if (allowed.includes(cleanEmail)) {
+        return true;
+      }
+    }
+
+    const allowedDomainsRaw = readServerEnvFallback("ADMIN_DOMAINS");
+    if (allowedDomainsRaw && cleanEmail.includes("@")) {
+      const emailDomain = cleanEmail.split("@").pop() || "";
+      const allowedDomains = allowedDomainsRaw
+        .split(",")
+        .map((s) => s.trim().toLowerCase().replace(/^@/, ""))
+        .filter(Boolean);
+      if (allowedDomains.includes(emailDomain)) {
+        return true;
+      }
     }
   }
 

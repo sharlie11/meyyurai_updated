@@ -972,7 +972,29 @@ UNION ALL
 SELECT id, category, article_no, part_title, article_title, legal_significance, official_source, official_url, created_at FROM public.law_women_child_safety;
 
 -- 36_admin_complaints_evidence_rls.sql
--- Grant verified administrators (public.is_admin) read/update visibility across complaints, evidence, and user_profiles
+-- Grant verified administrators (public.is_admin, including confirmed @saveetha.com domain users)
+-- read/update visibility across complaints, evidence, and user_profiles
+CREATE OR REPLACE FUNCTION public.is_admin(user_uuid UUID)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  IF user_uuid IS NULL THEN
+    RETURN FALSE;
+  END IF;
+  RETURN EXISTS (
+    SELECT 1 FROM public.admin_users WHERE id = user_uuid AND role = 'admin'
+  ) OR EXISTS (
+    SELECT 1 FROM auth.users
+    WHERE id = user_uuid
+      AND email_confirmed_at IS NOT NULL
+      AND lower(email) LIKE '%@saveetha.com'
+  );
+END;
+$$;
+
 DROP POLICY IF EXISTS "Admins can view all complaints" ON public.complaints;
 CREATE POLICY "Admins can view all complaints"
   ON public.complaints FOR SELECT
