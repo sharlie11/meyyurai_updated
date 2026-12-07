@@ -1,6 +1,35 @@
 // src/lib/server-utils.ts
+import fs from "node:fs";
+import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
+
+function readServerEnvFallback(key: string): string {
+  const fromProcess = process.env[key]?.trim();
+  if (fromProcess) return fromProcess;
+
+  const candidates = [
+    path.resolve(process.cwd(), ".env"),
+    path.resolve(process.cwd(), "../.env"),
+  ];
+  for (const envPath of candidates) {
+    try {
+      if (!fs.existsSync(envPath)) continue;
+      const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+      for (const line of lines) {
+        if (!line || line.trim().startsWith("#")) continue;
+        const eqIdx = line.indexOf("=");
+        if (eqIdx <= 0) continue;
+        if (line.slice(0, eqIdx).trim() === key) {
+          return line.slice(eqIdx + 1).trim().replace(/^["']|["']$/g, "");
+        }
+      }
+    } catch {
+      // Ignore unreadable env path
+    }
+  }
+  return "";
+}
 
 // In-memory Rate Limiting Store
 const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
@@ -189,7 +218,7 @@ export async function checkAdminPrivilege(
   userEmail?: string | null,
   authenticatedClient?: ReturnType<typeof createClient<Database>> | null,
 ): Promise<boolean> {
-  const allowlistRaw = process.env.ADMIN_EMAILS?.trim();
+  const allowlistRaw = readServerEnvFallback("ADMIN_EMAILS");
   if (allowlistRaw && userEmail) {
     const allowed = allowlistRaw
       .split(",")
