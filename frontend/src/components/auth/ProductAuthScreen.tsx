@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
+import { checkSupabaseAuthReachability, supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -362,9 +362,21 @@ export function ProductAuthScreen({
     setGoogleLoading(true);
     setOauthAlert(null);
     try {
+      const reachability = await checkSupabaseAuthReachability();
+      if (!reachability.ok) {
+        const msg =
+          reachability.reason ||
+          "Google authentication is blocked or unreachable from this network. Please use Email & Password.";
+        setOauthAlert(msg);
+        toast.error(msg);
+        setGoogleLoading(false);
+        return;
+      }
+
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
+          skipBrowserRedirect: true,
           redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeRedirect)}`,
           queryParams: {
             prompt: "select_account",
@@ -380,7 +392,12 @@ export function ProductAuthScreen({
       }
       if (!data?.url) {
         setGoogleLoading(false);
+        const msg = "Could not generate Google sign-in redirect URL. Please use Email & Password.";
+        setOauthAlert(msg);
+        toast.error(msg);
+        return;
       }
+      window.location.assign(data.url);
     } catch (err) {
       setGoogleLoading(false);
       const msg =
@@ -1034,6 +1051,16 @@ export function ProductAuthScreen({
                 )}
               </>
             )}
+
+            <div className="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
+              <span>Meyyurai Citizen Access</span>
+              <Link
+                to="/admin/login"
+                className="text-teal-400 hover:text-teal-300 font-semibold hover:underline"
+              >
+                Admin Portal →
+              </Link>
+            </div>
           </div>
         </div>
       </div>

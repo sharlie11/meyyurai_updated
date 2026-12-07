@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   authenticateRequest,
   getServiceRoleClient,
+  hasConfiguredServiceRoleKey,
   isRateLimited,
   getClientIp,
   createAuditLog,
@@ -58,6 +59,9 @@ import {
   createLocalContact,
   updateLocalContact,
   deleteLocalContact,
+  listAllLocalComplaints,
+  listAllLocalEvidence,
+  adminUpdateLocalComplaint,
 } from "@/lib/local-records-store";
 import {
   reverseGeocodeCoords,
@@ -132,7 +136,7 @@ async function handleApiRequest(
       case "notifications":
         return await handleNotificationsRoutes(request, action, subAction, method);
       case "admin":
-        return await handleAdminRoutes(request, action, method);
+        return await handleAdminRoutes(request, action, subAction, method);
       case "settings":
         return await handleSettingsRoutes(request, action, method);
       case "complaints":
@@ -2580,36 +2584,60 @@ async function handleNotificationsRoutes(
 async function handleAdminRoutes(
   request: Request,
   action: string,
+  subAction: string,
   method: string,
 ): Promise<Response> {
-  const { userId, error } = await authenticateRequest(request);
+  const { userId, userEmail, supabaseClient, error } = await authenticateRequest(request);
   if (error) return error;
 
-  // Enforce admin check
-  const isAdmin = await checkAdminPrivilege(userId!);
+  // Enforce admin check across admin_users, profiles.role, and ADMIN_EMAILS allowlist
+  const isAdmin = await checkAdminPrivilege(userId!, userEmail, supabaseClient);
   if (!isAdmin) {
-    return createResponse({ error: "Forbidden: Administrative access required." }, 403);
+    return createResponse(
+      {
+        error: "Forbidden: Administrative access required.",
+        isAdmin: false,
+        userId,
+        email: userEmail,
+      },
+      403,
+    );
   }
 
-  const serviceClient = getServiceRoleClient();
+  const adminClient =
+    hasConfiguredServiceRoleKey() || !supabaseClient
+      ? getServiceRoleClient()
+      : supabaseClient;
+
+  if (action === "verify" && method === "GET") {
+    return createResponse({
+      isAdmin: true,
+      user: { id: userId, email: userEmail },
+    });
+  }
 
   if (action === "metrics" && method === "GET") {
-    // Collect counts across tables
+    const localComplaints = listAllLocalComplaints();
+    const localEvidence = listAllLocalEvidence();
+
     const [
       { count: totalUsers },
       { count: emergencies },
       { count: aiRequests },
       { count: fileUploads },
+      { count: dbComplaints },
+      { count: dbEvidence },
     ] = await Promise.all([
-      serviceClient.from("profiles").select("*", { count: "exact", head: true }),
-      serviceClient.from("emergency_events").select("*", { count: "exact", head: true }),
-      serviceClient.from("ai_conversations").select("*", { count: "exact", head: true }),
-      serviceClient.from("uploaded_files").select("*", { count: "exact", head: true }),
+      adminClient.from("profiles").select("*", { count: "exact", head: true }),
+      adminClient.from("emergency_events").select("*", { count: "exact", head: true }),
+      adminClient.from("ai_conversations").select("*", { count: "exact", head: true }),
+      adminClient.from("uploaded_files").select("*", { count: "exact", head: true }),
+      adminClient.from("complaints").select("*", { count: "exact", head: true }),
+      adminClient.from("evidence").select("*", { count: "exact", head: true }),
     ]);
 
-    // Simple heuristic for active users (active in the last 24h)
     const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-    const { count: activeUsers } = await serviceClient
+    const { count: activeUsers } = await adminClient
       .from("profiles")
       .select("*", { count: "exact", head: true })
       .gt("updated_at", yesterday);
@@ -2621,27 +2649,198 @@ async function handleAdminRoutes(
         emergency_events: emergencies || 0,
         ai_requests: aiRequests || 0,
         file_uploads: fileUploads || 0,
+        total_complaints: (dbComplaints || 0) + localComplaints.length,
+        total_evidence: (dbEvidence || 0) + localEvidence.length,
       },
     });
   }
 
-  if (action === "users" && method === "GET") {
-    const { data, error: dbError } = await serviceClient
-      .from("profiles")
-      .select("*, users(email, phone_number, last_active_at)");
+  if (action === "complaints" && method === "GET") {
+    const [
+      { data: dbComplaints },
+      { data: dbEvidence },
+      { data: dbUserProfiles },
+      { data: dbProfiles },
+    ] = await Promise.all([
+      adminClient
+        .from("complaints")
+        .select("*")
+        .order("created_at", { ascending: false }),
+      adminClient
+        .from("evidence")
+        .select("*")
+        .order("created_at", { ascending: false }),
+      adminClient
+        .from("user_profiles")
+        .select("id, full_name, email, phone_number, auth_provider"),
+      adminClient
+        .from("profiles")
+        .select("id, full_name, email, phone_number"),
+    ]);
 
-    if (dbError) return createResponse({ error: dbError.message }, 400);
-    return createResponse({ users: data });
+    const userMap = new Map<
+      string,
+      { full_name?: string | null; email?: string | null; phone_number?: string | null }
+    >();
+    for (const p of dbProfiles || []) {
+      if (p?.id) userMap.set(p.id, p);
+    }
+    for (const up of dbUserProfiles || []) {
+      if (up?.id) {
+        const prev = userMap.get(up.id) || {};
+        userMap.set(up.id, {
+          full_name: up.full_name || prev.full_name || null,
+          email: up.email || prev.email || null,
+          phone_number: up.phone_number || prev.phone_number || null,
+        });
+      }
+    }
+
+    const combinedEvidence = [
+      ...(dbEvidence || []).map((e) => ({ ...e, source: "supabase" as const })),
+      ...listAllLocalEvidence().map((e) => ({ ...e, source: "local" as const })),
+    ];
+
+    const evidenceByComplaint = new Map<string, any[]>();
+    const unlinkedEvidence: any[] = [];
+    for (const ev of combinedEvidence) {
+      if (ev.complaint_id) {
+        const list = evidenceByComplaint.get(ev.complaint_id) || [];
+        list.push(ev);
+        evidenceByComplaint.set(ev.complaint_id, list);
+      } else {
+        unlinkedEvidence.push(ev);
+      }
+    }
+
+    const rawComplaints = [
+      ...(dbComplaints || []).map((c) => ({ ...c, source: "supabase" as const })),
+      ...listAllLocalComplaints().map((c) => ({ ...c, source: "local" as const })),
+    ];
+
+    const seenIds = new Set<string>();
+    const complaints = rawComplaints
+      .filter((c) => {
+        if (seenIds.has(c.id)) return false;
+        seenIds.add(c.id);
+        return true;
+      })
+      .map((c) => {
+        const userInfo = userMap.get(c.user_id) || {};
+        return {
+          ...c,
+          user_full_name: userInfo.full_name || c.complainant_name || null,
+          user_email: userInfo.email || null,
+          user_phone: userInfo.phone_number || c.contact_details || null,
+          evidence: evidenceByComplaint.get(c.id) || [],
+        };
+      })
+      .sort(
+        (a, b) =>
+          new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+      );
+
+    return createResponse({
+      complaints,
+      evidence: combinedEvidence,
+      unlinked_evidence: unlinkedEvidence,
+    });
+  }
+
+  if (action === "complaints" && subAction && (method === "PUT" || method === "POST")) {
+    const body = await request.json().catch(() => ({}));
+    const nextStatus = typeof body.status === "string" ? body.status.trim().toLowerCase() : "";
+    const allowedStatuses = new Set([
+      "draft",
+      "submitted",
+      "under_review",
+      "resolved",
+      "rejected",
+    ]);
+    if (!allowedStatuses.has(nextStatus)) {
+      return createResponse(
+        { error: "Invalid status. Allowed: draft, submitted, under_review, resolved, rejected" },
+        400,
+      );
+    }
+
+    const updatedLocal = adminUpdateLocalComplaint(subAction, { status: nextStatus });
+    const { data: dbUpdated, error: dbErr } = await adminClient
+      .from("complaints")
+      .update({ status: nextStatus, updated_at: new Date().toISOString() })
+      .eq("id", subAction)
+      .select("id")
+      .maybeSingle();
+
+    if (!updatedLocal && dbErr && !dbUpdated) {
+      return createResponse({ error: dbErr.message || "Complaint not found" }, 400);
+    }
+
+    await createAuditLog({
+      userId,
+      action: `ADMIN_COMPLAINT_STATUS_${nextStatus.toUpperCase()}`,
+      request,
+      deviceInfo: { complaint_id: subAction, status: nextStatus },
+    });
+
+    return createResponse({
+      message: "Complaint status updated successfully",
+      complaint_id: subAction,
+      status: nextStatus,
+    });
+  }
+
+  if (action === "evidence" && method === "GET") {
+    const { data: dbEvidence } = await adminClient
+      .from("evidence")
+      .select("*")
+      .order("created_at", { ascending: false });
+    const evidence = [
+      ...(dbEvidence || []).map((e) => ({ ...e, source: "supabase" as const })),
+      ...listAllLocalEvidence().map((e) => ({ ...e, source: "local" as const })),
+    ];
+    return createResponse({ evidence });
+  }
+
+  if (action === "users" && method === "GET") {
+    const [{ data: userProfiles }, { data: profiles, error: dbError }] =
+      await Promise.all([
+        adminClient
+          .from("user_profiles")
+          .select("*")
+          .order("created_at", { ascending: false }),
+        adminClient
+          .from("profiles")
+          .select("*")
+          .order("created_at", { ascending: false }),
+      ]);
+
+    const merged = userProfiles && userProfiles.length > 0 ? userProfiles : profiles || [];
+    if (!merged.length && dbError) {
+      return createResponse({ error: dbError.message }, 400);
+    }
+    return createResponse({ users: merged });
   }
 
   if (action === "emergencies" && method === "GET") {
-    const { data, error: dbError } = await serviceClient
+    const { data, error: dbError } = await adminClient
       .from("emergency_events")
-      .select("*, profiles(full_name)")
+      .select("*")
       .order("time", { ascending: false });
 
     if (dbError) return createResponse({ error: dbError.message }, 400);
-    return createResponse({ emergencies: data });
+    return createResponse({ emergencies: data || [] });
+  }
+
+  if (action === "logs" && method === "GET") {
+    const { data, error: dbError } = await adminClient
+      .from("activity_logs")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(100);
+
+    if (dbError) return createResponse({ error: dbError.message }, 400);
+    return createResponse({ logs: data || [] });
   }
 
   if (action === "ingest" && method === "POST") {

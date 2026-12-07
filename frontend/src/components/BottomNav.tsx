@@ -12,7 +12,9 @@ export function BottomNav() {
     pathname === "/auth" ||
     pathname.startsWith("/auth/") ||
     pathname === "/forgot-password" ||
-    pathname === "/reset_password";
+    pathname === "/reset_password" ||
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/");
 
   if (isAuthPage) {
     return null;

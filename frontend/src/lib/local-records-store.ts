@@ -276,3 +276,34 @@ export function deleteLocalContact(userId: string, id: string): boolean {
   writeStore(store);
   return true;
 }
+
+// Admin read/update helpers across all users in local fallback store
+export function listAllLocalComplaints(): LocalComplaintRecord[] {
+  return readStore().complaints.sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+  );
+}
+
+export function listAllLocalEvidence(): LocalEvidenceRecord[] {
+  return readStore().evidence.sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+  );
+}
+
+export function adminUpdateLocalComplaint(
+  id: string,
+  updates: Partial<LocalComplaintRecord>,
+): boolean {
+  const store = readStore();
+  const idx = store.complaints.findIndex((c) => c.id === id);
+  if (idx < 0) return false;
+  store.complaints[idx] = {
+    ...store.complaints[idx],
+    ...updates,
+    id: store.complaints[idx].id,
+    user_id: store.complaints[idx].user_id,
+    updated_at: new Date().toISOString(),
+  };
+  writeStore(store);
+  return true;
+}

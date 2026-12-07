@@ -60,28 +60,34 @@ export function isRateLimited(ip: string, limit = 60, windowMs = 60000): boolean
   return false;
 }
 
+export function hasConfiguredServiceRoleKey(): boolean {
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || "";
+  return Boolean(
+    key &&
+      !/your[-_]?supabase|placeholder|changeme/i.test(key) &&
+      key.length > 32,
+  );
+}
+
 /**
- * Instantiates the Supabase client using the Service Role Key.
- * Used for administrative and system tasks that bypass Row Level Security.
+ * Instantiates the Supabase client using the Service Role Key when configured,
+ * falling back to the publishable key when local placeholder values are present.
  */
 export function getServiceRoleClient() {
   const url =
     process.env.SUPABASE_URL ||
     process.env.VITE_SUPABASE_URL ||
     "https://fynfbbuxafzdqmitetfq.supabase.co";
-  let serviceRoleKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_PUBLISHABLE_KEY ||
-    process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  let serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
 
-  if (!serviceRoleKey || serviceRoleKey === "your_supabase_service_role_key") {
+  if (!hasConfiguredServiceRoleKey()) {
     serviceRoleKey =
       process.env.SUPABASE_PUBLISHABLE_KEY ||
       process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
       "sb_publishable_k0zGHSGxlVZw6v09hOZUeA_wKSfySTS";
   }
 
-  return createClient<Database>(url, serviceRoleKey, {
+  return createClient<Database>(url, serviceRoleKey!, {
     auth: {
       persistSession: false,
       autoRefreshToken: false,
@@ -176,20 +182,46 @@ export async function authenticateRequest(
 }
 
 /**
- * Checks if the user is an admin by querying public.admin_users
+ * Checks if the user is an admin via public.admin_users, public.profiles.role, or ADMIN_EMAILS allowlist.
  */
-export async function checkAdminPrivilege(userId: string): Promise<boolean> {
-  const serviceClient = getServiceRoleClient();
-  const { data, error } = await serviceClient
+export async function checkAdminPrivilege(
+  userId: string,
+  userEmail?: string | null,
+  authenticatedClient?: ReturnType<typeof createClient<Database>> | null,
+): Promise<boolean> {
+  const allowlistRaw = process.env.ADMIN_EMAILS?.trim();
+  if (allowlistRaw && userEmail) {
+    const allowed = allowlistRaw
+      .split(",")
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    if (allowed.includes(userEmail.trim().toLowerCase())) {
+      return true;
+    }
+  }
+
+  const client =
+    hasConfiguredServiceRoleKey() || !authenticatedClient
+      ? getServiceRoleClient()
+      : authenticatedClient;
+
+  const { data: adminRow, error: adminErr } = await client
     .from("admin_users")
     .select("role")
     .eq("id", userId)
     .maybeSingle();
 
-  if (error || !data) {
-    return false;
+  if (!adminErr && adminRow?.role === "admin") {
+    return true;
   }
-  return data.role === "admin";
+
+  const { data: profileRow } = await client
+    .from("profiles")
+    .select("role")
+    .eq("id", userId)
+    .maybeSingle();
+
+  return profileRow?.role === "admin";
 }
 
 /**

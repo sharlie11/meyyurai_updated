@@ -15,6 +15,7 @@ const SUPABASE_ANON_KEY =
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
+    flowType: "pkce",
     storage: Platform.OS === "web" ? undefined : AsyncStorage,
     autoRefreshToken: true,
     persistSession: true,
@@ -155,6 +156,31 @@ export async function signInWithGoogleMobile(): Promise<{
   error?: string;
 }> {
   try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4500);
+    try {
+      const probe = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+        headers: { apikey: SUPABASE_ANON_KEY },
+        signal: controller.signal,
+      });
+      const ct = probe.headers.get("content-type") || "";
+      if (probe.status === 403 || !ct.includes("application/json")) {
+        return {
+          ok: false,
+          error:
+            "Access to supabase.co is blocked on this network/ISP (Cloudflare filter). Switch Wi-Fi/mobile data or use Email & Password.",
+        };
+      }
+    } catch {
+      return {
+        ok: false,
+        error:
+          "Cannot reach supabase.co from this network to start Google Sign-In. Check connectivity, switch networks, or use Email & Password.",
+      };
+    } finally {
+      clearTimeout(timer);
+    }
+
     const redirectTo = Linking.createURL("auth/callback");
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
