@@ -24,11 +24,29 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
   },
 });
 
+export function getLocalhostUrlIfLinkLocal(): string | null {
+  if (typeof window === "undefined") return null;
+  if (!/^169\.254\.\d+\.\d+$/.test(window.location.hostname)) return null;
+  const port = window.location.port ? `:${window.location.port}` : "";
+  return `${window.location.protocol}//localhost${port}${window.location.pathname}${window.location.search}${window.location.hash}`;
+}
+
 export async function checkSupabaseAuthReachability(): Promise<{
   ok: boolean;
   googleEnabled?: boolean;
   reason?: string;
 }> {
+  if (
+    typeof window !== "undefined" &&
+    /^169\.254\.\d+\.\d+$/.test(window.location.hostname)
+  ) {
+    return {
+      ok: false,
+      reason:
+        "You opened Meyyurai on a Windows link-local address (169.254.x.x), which Cloudflare blocks in OAuth redirects. Open http://localhost:8080 instead.",
+    };
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 4500);
   try {

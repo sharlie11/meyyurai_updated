@@ -182,6 +182,13 @@ export async function signInWithGoogleMobile(): Promise<{
     }
 
     const redirectTo = Linking.createURL("auth/callback");
+    if (/169\.254\.\d+\.\d+/.test(redirectTo)) {
+      return {
+        ok: false,
+        error:
+          "Expo generated a link-local 169.254.x.x redirect URL, which Cloudflare blocks. Ensure your phone and PC share the active Wi-Fi IP or use Email & Password.",
+      };
+    }
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {

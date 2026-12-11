@@ -22,6 +22,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import {
   checkSupabaseAuthReachability,
+  getLocalhostUrlIfLinkLocal,
   supabase,
 } from "@/integrations/supabase/client";
 import { signOutUser } from "@/lib/auth-helper";
@@ -75,6 +76,12 @@ function AdminLoginPage() {
   };
 
   useEffect(() => {
+    const safeHostUrl = getLocalhostUrlIfLinkLocal();
+    if (safeHostUrl) {
+      window.location.replace(safeHostUrl);
+      return;
+    }
+
     let active = true;
     supabase.auth
       .getSession()
