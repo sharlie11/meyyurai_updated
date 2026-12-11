@@ -52,7 +52,8 @@ jobs:
         shell: bash
         run: |
           if [ -f "frontend/package.json" ]; then
-            npm ci --prefix frontend --ignore-scripts
+            npm ci --prefix frontend --ignore-scripts --legacy-peer-deps
+            npm rebuild --prefix frontend esbuild
           fi
 
       - name: Install Python Backend Audit Dependencies

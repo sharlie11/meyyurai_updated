@@ -48,7 +48,7 @@ jobs:
 
       - name: Install Frontend & Test Dependencies
         run: |
-          npm ci --prefix frontend --ignore-scripts
+          npm ci --prefix frontend --ignore-scripts --legacy-peer-deps
           npm rebuild --prefix frontend esbuild
 
       - name: Start Meyyurai Web Frontend & Run Selenium Suite
@@ -111,7 +111,7 @@ jobs:
 
       - name: Install Test Dependencies
         run: |
-          npm ci --prefix frontend --ignore-scripts
+          npm ci --prefix frontend --ignore-scripts --legacy-peer-deps
           npm rebuild --prefix frontend esbuild
 
       - name: Run Appium Mobile E2E Suite & Generate Excel Report
@@ -156,7 +156,7 @@ jobs:
 
       - name: Install Frontend & Backend Dependencies
         run: |
-          npm ci --prefix frontend --ignore-scripts
+          npm ci --prefix frontend --ignore-scripts --legacy-peer-deps
           npm rebuild --prefix frontend esbuild
           if [ -f "backend/requirements.txt" ]; then
             python -m pip install -r backend/requirements.txt
@@ -234,7 +234,7 @@ jobs:
 
       - name: Install Dependencies & Python Audit Tools
         run: |
-          npm ci --prefix frontend --ignore-scripts
+          npm ci --prefix frontend --ignore-scripts --legacy-peer-deps
           npm rebuild --prefix frontend esbuild
           python -m pip install --upgrade pip pip-audit
           if [ -f "backend/requirements.txt" ]; then
