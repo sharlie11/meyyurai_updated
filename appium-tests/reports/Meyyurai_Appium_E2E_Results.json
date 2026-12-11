@@ -12,8 +12,8 @@
     },
     "blockReason": "Not executed live: Appium server not running on http://127.0.0.1:4723 (ECONNREFUSED); Android Debug Bridge (adb) not found in PATH"
   },
-  "startedAt": "2026-12-04T04:47:30.434Z",
-  "completedAt": "2026-12-04T04:47:30.493Z",
+  "startedAt": "2026-12-11T06:27:24.015Z",
+  "completedAt": "2026-12-11T06:27:24.097Z",
   "summary": {
     "total": 345,
     "passed": 0,
@@ -95,7 +95,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "host.exp.exponent",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.089Z"
     },
     {
       "testId": "APP-002",
@@ -111,7 +111,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "SplashScreen",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.089Z"
     },
     {
       "testId": "APP-003",
@@ -127,7 +127,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android.widget.ProgressBar",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.089Z"
     },
     {
       "testId": "APP-004",
@@ -143,7 +143,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Meyyurai Mobile\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.089Z"
     },
     {
       "testId": "APP-005",
@@ -159,7 +159,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "tabBarStyle",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.089Z"
     },
     {
       "testId": "APP-006",
@@ -175,7 +175,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Emergency SOS (112)\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.089Z"
     },
     {
       "testId": "APP-007",
@@ -191,7 +191,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Meyyurai Mobile\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.089Z"
     },
     {
       "testId": "APP-008",
@@ -207,7 +207,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Meyyurai Mobile\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.089Z"
     },
     {
       "testId": "APP-009",
@@ -223,7 +223,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Meyyurai Mobile\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.089Z"
     },
     {
       "testId": "APP-010",
@@ -239,7 +239,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Meyyurai Mobile\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.089Z"
     },
     {
       "testId": "APP-011",
@@ -255,7 +255,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "SafeAreaView",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-012",
@@ -271,7 +271,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "driver.back()",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-013",
@@ -287,7 +287,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "driver.background(3)",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-014",
@@ -303,7 +303,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "setOrientation(LANDSCAPE)",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-015",
@@ -319,7 +319,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "setOrientation(PORTRAIT)",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-016",
@@ -335,7 +335,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "meyyurai-mobile://emergency",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-017",
@@ -351,7 +351,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "meyyurai-mobile://login",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-018",
@@ -367,7 +367,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "terminateApp + activateApp",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-019",
@@ -383,7 +383,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "AsyncStorage supabase.auth",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-020",
@@ -399,7 +399,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "KeyboardAvoidingView",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-021",
@@ -415,7 +415,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "hideKeyboard()",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-022",
@@ -431,7 +431,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Meyyurai",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-023",
@@ -447,7 +447,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "LinearProgressIndicator",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-024",
@@ -463,7 +463,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "EmergencyQuickSheet",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-025",
@@ -479,7 +479,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "tel:112",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-026",
@@ -495,7 +495,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "sms:",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-027",
@@ -511,7 +511,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ACCESS_FINE_LOCATION",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-028",
@@ -527,7 +527,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "fileChooserLauncher",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-029",
@@ -543,7 +543,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "BackHandler",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-030",
@@ -559,7 +559,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "driver.getPerformanceData",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-031",
@@ -575,7 +575,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Meyyurai Mobile",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-032",
@@ -591,7 +591,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Safety",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-033",
@@ -607,7 +607,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Sign In",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-034",
@@ -623,7 +623,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-035",
@@ -639,7 +639,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-036",
@@ -655,7 +655,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "OR",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-037",
@@ -671,7 +671,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ABSENT:Apple",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-038",
@@ -687,7 +687,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ABSENT:Apple",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-039",
@@ -703,7 +703,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Forgot Password?",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-040",
@@ -719,7 +719,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "e.g. Anandha Krishnan",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-041",
@@ -735,7 +735,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Phone Number (Optional)",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-042",
@@ -751,7 +751,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Send Reset Link",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-043",
@@ -767,7 +767,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-044",
@@ -783,7 +783,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-045",
@@ -799,7 +799,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-046",
@@ -815,7 +815,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-047",
@@ -831,7 +831,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-048",
@@ -847,7 +847,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-049",
@@ -863,7 +863,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-050",
@@ -879,7 +879,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-051",
@@ -895,7 +895,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-052",
@@ -911,7 +911,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-053",
@@ -927,7 +927,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-054",
@@ -943,7 +943,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-055",
@@ -959,7 +959,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-056",
@@ -975,7 +975,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-057",
@@ -991,7 +991,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-058",
@@ -1007,7 +1007,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-059",
@@ -1023,7 +1023,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-060",
@@ -1039,7 +1039,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"citizen@example.com\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-061",
@@ -1055,7 +1055,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"••••\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-062",
@@ -1071,7 +1071,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"••••\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-063",
@@ -1087,7 +1087,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"••••\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-064",
@@ -1103,7 +1103,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"••••\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-065",
@@ -1119,7 +1119,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"••••\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-066",
@@ -1135,7 +1135,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"••••\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-067",
@@ -1151,7 +1151,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"••••\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-068",
@@ -1167,7 +1167,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"••••\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-069",
@@ -1183,7 +1183,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"••••\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-070",
@@ -1199,7 +1199,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"••••\")",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-071",
@@ -1215,7 +1215,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-072",
@@ -1231,7 +1231,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-073",
@@ -1247,7 +1247,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-074",
@@ -1263,7 +1263,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-075",
@@ -1279,7 +1279,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-076",
@@ -1295,7 +1295,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-077",
@@ -1311,7 +1311,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-078",
@@ -1327,7 +1327,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-079",
@@ -1343,7 +1343,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-080",
@@ -1359,7 +1359,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-081",
@@ -1375,7 +1375,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.491Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-082",
@@ -1391,7 +1391,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-083",
@@ -1407,7 +1407,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-084",
@@ -1423,7 +1423,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-085",
@@ -1439,7 +1439,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-086",
@@ -1455,7 +1455,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-087",
@@ -1471,7 +1471,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-088",
@@ -1487,7 +1487,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-089",
@@ -1503,7 +1503,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-090",
@@ -1519,7 +1519,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-091",
@@ -1535,7 +1535,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-092",
@@ -1551,7 +1551,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Create Account",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-093",
@@ -1567,7 +1567,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Send Reset Link",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-094",
@@ -1583,7 +1583,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Send Reset Link",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-095",
@@ -1599,7 +1599,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Send Reset Link",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-096",
@@ -1615,7 +1615,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-097",
@@ -1631,7 +1631,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-098",
@@ -1647,7 +1647,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-099",
@@ -1663,7 +1663,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-100",
@@ -1679,7 +1679,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-101",
@@ -1695,7 +1695,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-102",
@@ -1711,7 +1711,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-103",
@@ -1727,7 +1727,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-104",
@@ -1743,7 +1743,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-105",
@@ -1759,7 +1759,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "Continue with Google",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-106",
@@ -1775,7 +1775,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Home\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-107",
@@ -1791,7 +1791,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().descriptionContains(\"Home\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-108",
@@ -1807,7 +1807,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"AI Help\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-109",
@@ -1823,7 +1823,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().descriptionContains(\"AI Help\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-110",
@@ -1839,7 +1839,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Laws\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-111",
@@ -1855,7 +1855,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().descriptionContains(\"Laws\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-112",
@@ -1871,7 +1871,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Emergency\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-113",
@@ -1887,7 +1887,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().descriptionContains(\"Emergency\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-114",
@@ -1903,7 +1903,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Profile\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-115",
@@ -1919,7 +1919,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().descriptionContains(\"Profile\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-116",
@@ -1935,7 +1935,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-117",
@@ -1951,7 +1951,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-118",
@@ -1967,7 +1967,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-119",
@@ -1983,7 +1983,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-120",
@@ -1999,7 +1999,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-121",
@@ -2015,7 +2015,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-122",
@@ -2031,7 +2031,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-123",
@@ -2047,7 +2047,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-124",
@@ -2063,7 +2063,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-125",
@@ -2079,7 +2079,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-126",
@@ -2095,7 +2095,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-127",
@@ -2111,7 +2111,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-128",
@@ -2127,7 +2127,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-129",
@@ -2143,7 +2143,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileHomeScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-130",
@@ -2159,7 +2159,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Women & Child\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-131",
@@ -2175,7 +2175,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Women & Child\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-132",
@@ -2191,7 +2191,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Labour Rights\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-133",
@@ -2207,7 +2207,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Labour Rights\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-134",
@@ -2223,7 +2223,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Consumer\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-135",
@@ -2239,7 +2239,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Consumer\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-136",
@@ -2255,7 +2255,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Cyber Crime\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-137",
@@ -2271,7 +2271,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Cyber Crime\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-138",
@@ -2287,7 +2287,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Domestic Violence\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-139",
@@ -2303,7 +2303,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Domestic Violence\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-140",
@@ -2319,7 +2319,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Property\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-141",
@@ -2335,7 +2335,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Property\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-142",
@@ -2351,7 +2351,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Criminal Law\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-143",
@@ -2367,7 +2367,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Criminal Law\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-144",
@@ -2383,7 +2383,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Civil Matters\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-145",
@@ -2399,7 +2399,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Civil Matters\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-146",
@@ -2415,7 +2415,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-147",
@@ -2431,7 +2431,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-148",
@@ -2447,7 +2447,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-149",
@@ -2463,7 +2463,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-150",
@@ -2479,7 +2479,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-151",
@@ -2495,7 +2495,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-152",
@@ -2511,7 +2511,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.090Z"
     },
     {
       "testId": "APP-153",
@@ -2527,7 +2527,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-154",
@@ -2543,7 +2543,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-155",
@@ -2559,7 +2559,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-156",
@@ -2575,7 +2575,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-157",
@@ -2591,7 +2591,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-158",
@@ -2607,7 +2607,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-159",
@@ -2623,7 +2623,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-160",
@@ -2639,7 +2639,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-161",
@@ -2655,7 +2655,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-162",
@@ -2671,7 +2671,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-163",
@@ -2687,7 +2687,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-164",
@@ -2703,7 +2703,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-165",
@@ -2719,7 +2719,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-166",
@@ -2735,7 +2735,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-167",
@@ -2751,7 +2751,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-168",
@@ -2767,7 +2767,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-169",
@@ -2783,7 +2783,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-170",
@@ -2799,7 +2799,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-171",
@@ -2815,7 +2815,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-172",
@@ -2831,7 +2831,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-173",
@@ -2847,7 +2847,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-174",
@@ -2863,7 +2863,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-175",
@@ -2879,7 +2879,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-176",
@@ -2895,7 +2895,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-177",
@@ -2911,7 +2911,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-178",
@@ -2927,7 +2927,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-179",
@@ -2943,7 +2943,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-180",
@@ -2959,7 +2959,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Describe your legal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-181",
@@ -2975,7 +2975,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"All\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-182",
@@ -2991,7 +2991,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Civil\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-183",
@@ -3007,7 +3007,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Criminal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-184",
@@ -3023,7 +3023,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Women & Child\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-185",
@@ -3039,7 +3039,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Consumer\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-186",
@@ -3055,7 +3055,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Labour\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-187",
@@ -3071,7 +3071,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Cyber\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-188",
@@ -3087,7 +3087,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Domestic Violence\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-189",
@@ -3103,7 +3103,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Property\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-190",
@@ -3119,7 +3119,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Traffic\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-191",
@@ -3135,7 +3135,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-192",
@@ -3151,7 +3151,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-193",
@@ -3167,7 +3167,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-194",
@@ -3183,7 +3183,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-195",
@@ -3199,7 +3199,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-196",
@@ -3215,7 +3215,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-197",
@@ -3231,7 +3231,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-198",
@@ -3247,7 +3247,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-199",
@@ -3263,7 +3263,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-200",
@@ -3279,7 +3279,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-201",
@@ -3295,7 +3295,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-202",
@@ -3311,7 +3311,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-203",
@@ -3327,7 +3327,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-204",
@@ -3343,7 +3343,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-205",
@@ -3359,7 +3359,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-206",
@@ -3375,7 +3375,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-207",
@@ -3391,7 +3391,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-208",
@@ -3407,7 +3407,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-209",
@@ -3423,7 +3423,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-210",
@@ -3439,7 +3439,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"Search e.g.\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-211",
@@ -3455,7 +3455,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-212",
@@ -3471,7 +3471,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-213",
@@ -3487,7 +3487,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-214",
@@ -3503,7 +3503,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-215",
@@ -3519,7 +3519,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-216",
@@ -3535,7 +3535,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-217",
@@ -3551,7 +3551,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-218",
@@ -3567,7 +3567,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-219",
@@ -3583,7 +3583,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-220",
@@ -3599,7 +3599,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-221",
@@ -3615,7 +3615,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-222",
@@ -3631,7 +3631,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-223",
@@ -3647,7 +3647,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-224",
@@ -3663,7 +3663,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-225",
@@ -3679,7 +3679,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileLawsScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-226",
@@ -3695,7 +3695,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"112\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-227",
@@ -3711,7 +3711,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"112\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-228",
@@ -3727,7 +3727,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"181\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-229",
@@ -3743,7 +3743,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"181\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-230",
@@ -3759,7 +3759,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"1091\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-231",
@@ -3775,7 +3775,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"1091\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-232",
@@ -3791,7 +3791,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"1098\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-233",
@@ -3807,7 +3807,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"1098\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-234",
@@ -3823,7 +3823,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"14567\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-235",
@@ -3839,7 +3839,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"14567\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-236",
@@ -3855,7 +3855,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"108\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-237",
@@ -3871,7 +3871,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"108\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-238",
@@ -3887,7 +3887,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"104\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-239",
@@ -3903,7 +3903,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"104\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-240",
@@ -3919,7 +3919,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"101\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-241",
@@ -3935,7 +3935,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"101\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-242",
@@ -3951,7 +3951,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"139\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-243",
@@ -3967,7 +3967,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"139\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-244",
@@ -3983,7 +3983,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"1930\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-245",
@@ -3999,7 +3999,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"1930\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-246",
@@ -4015,7 +4015,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"15100\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-247",
@@ -4031,7 +4031,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"15100\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-248",
@@ -4047,7 +4047,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"1962\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-249",
@@ -4063,7 +4063,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"1962\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-250",
@@ -4079,7 +4079,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Immediate Danger / Assault\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-251",
@@ -4095,7 +4095,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Domestic Abuse / Stalking\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-252",
@@ -4111,7 +4111,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Medical Emergency / Accident\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-253",
@@ -4127,7 +4127,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Cyber Fraud / UPI Scam\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-254",
@@ -4143,7 +4143,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Child in Distress\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-255",
@@ -4159,7 +4159,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"Injured / Stranded Animal\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-256",
@@ -4175,7 +4175,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"City or pincode\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-257",
@@ -4191,7 +4191,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"City or pincode\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-258",
@@ -4207,7 +4207,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"City or pincode\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-259",
@@ -4223,7 +4223,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"City or pincode\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-260",
@@ -4239,7 +4239,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"City or pincode\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-261",
@@ -4255,7 +4255,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().className(\"android.widget.EditText\").textContains(\"City or pincode\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-262",
@@ -4271,7 +4271,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-263",
@@ -4287,7 +4287,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-264",
@@ -4303,7 +4303,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-265",
@@ -4319,7 +4319,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-266",
@@ -4335,7 +4335,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-267",
@@ -4351,7 +4351,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-268",
@@ -4367,7 +4367,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-269",
@@ -4383,7 +4383,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-270",
@@ -4399,7 +4399,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-271",
@@ -4415,7 +4415,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-272",
@@ -4431,7 +4431,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-273",
@@ -4447,7 +4447,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-274",
@@ -4463,7 +4463,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-275",
@@ -4479,7 +4479,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-276",
@@ -4495,7 +4495,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-277",
@@ -4511,7 +4511,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-278",
@@ -4527,7 +4527,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-279",
@@ -4543,7 +4543,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-280",
@@ -4559,7 +4559,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-281",
@@ -4575,7 +4575,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-282",
@@ -4591,7 +4591,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-283",
@@ -4607,7 +4607,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-284",
@@ -4623,7 +4623,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-285",
@@ -4639,7 +4639,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-286",
@@ -4655,7 +4655,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-287",
@@ -4671,7 +4671,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-288",
@@ -4687,7 +4687,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-289",
@@ -4703,7 +4703,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-290",
@@ -4719,23 +4719,23 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileEmergencyScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-291",
       "suite": "Suite 7 - Profile, 6-Lang i18n & Gestures",
       "screen": "Profile / profile.tsx",
       "priority": "P1 - High",
-      "title": "Mobile Profile: Profile header displays localized 'Account & Settings'",
+      "title": "Mobile Profile: Profile header displays localized 'Profile'",
       "preconditions": "Appium 2.x + Android/iOS device running Meyyurai app",
       "steps": "Open Profile tab -> Exercise profile view, editing, validation & sign out",
       "testData": "N/A",
-      "expectedResult": "Profile header displays localized 'Account & Settings'",
+      "expectedResult": "Profile header displays localized 'Profile'",
       "actualResult": "Not executed live: Appium server not running on http://127.0.0.1:4723 (ECONNREFUSED); Android Debug Bridge (adb) not found in PATH",
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-292",
@@ -4751,7 +4751,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-293",
@@ -4767,7 +4767,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-294",
@@ -4783,7 +4783,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-295",
@@ -4799,7 +4799,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-296",
@@ -4815,7 +4815,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-297",
@@ -4831,7 +4831,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-298",
@@ -4847,7 +4847,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-299",
@@ -4863,7 +4863,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-300",
@@ -4879,7 +4879,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-301",
@@ -4895,23 +4895,23 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-302",
       "suite": "Suite 7 - Profile, 6-Lang i18n & Gestures",
       "screen": "Profile / profile.tsx",
       "priority": "P1 - High",
-      "title": "Mobile Profile: Account & Settings ScrollView supports smooth vertical swipe gesture up/down",
+      "title": "Mobile Profile: Profile ScrollView supports smooth vertical swipe gesture up/down",
       "preconditions": "Appium 2.x + Android/iOS device running Meyyurai app",
       "steps": "Open Profile tab -> Exercise profile view, editing, validation & sign out",
       "testData": "N/A",
-      "expectedResult": "Account & Settings ScrollView supports smooth vertical swipe gesture up/down",
+      "expectedResult": "Profile ScrollView supports smooth vertical swipe gesture up/down",
       "actualResult": "Not executed live: Appium server not running on http://127.0.0.1:4723 (ECONNREFUSED); Android Debug Bridge (adb) not found in PATH",
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-303",
@@ -4927,7 +4927,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-304",
@@ -4943,7 +4943,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-305",
@@ -4959,7 +4959,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "MobileProfileScreen",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-306",
@@ -4975,7 +4975,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"English\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-307",
@@ -4991,7 +4991,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "en",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-308",
@@ -5007,7 +5007,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "en",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-309",
@@ -5023,7 +5023,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "en",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-310",
@@ -5039,7 +5039,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "en",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-311",
@@ -5055,7 +5055,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "en",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-312",
@@ -5071,7 +5071,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"தமிழ்\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-313",
@@ -5087,7 +5087,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ta",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-314",
@@ -5103,7 +5103,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ta",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-315",
@@ -5119,7 +5119,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ta",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-316",
@@ -5135,7 +5135,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ta",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-317",
@@ -5151,7 +5151,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ta",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-318",
@@ -5167,7 +5167,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"हिन्दी\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-319",
@@ -5183,7 +5183,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "hi",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-320",
@@ -5199,7 +5199,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "hi",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-321",
@@ -5215,7 +5215,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "hi",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-322",
@@ -5231,7 +5231,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "hi",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-323",
@@ -5247,7 +5247,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "hi",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-324",
@@ -5263,7 +5263,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"తెలుగు\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-325",
@@ -5279,7 +5279,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "te",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-326",
@@ -5295,7 +5295,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "te",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-327",
@@ -5311,7 +5311,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "te",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-328",
@@ -5327,7 +5327,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "te",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-329",
@@ -5343,7 +5343,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "te",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-330",
@@ -5359,7 +5359,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"ಕನ್ನಡ\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-331",
@@ -5375,7 +5375,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "kn",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-332",
@@ -5391,7 +5391,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "kn",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-333",
@@ -5407,7 +5407,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "kn",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-334",
@@ -5423,7 +5423,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "kn",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-335",
@@ -5439,7 +5439,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "kn",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-336",
@@ -5455,7 +5455,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "android=new UiSelector().textContains(\"മലയാളം\")",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-337",
@@ -5471,7 +5471,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ml",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-338",
@@ -5487,7 +5487,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ml",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-339",
@@ -5503,7 +5503,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ml",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-340",
@@ -5519,7 +5519,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ml",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-341",
@@ -5535,7 +5535,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "ml",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-342",
@@ -5551,7 +5551,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "W3C Pointer Touch",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-343",
@@ -5567,7 +5567,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "W3C Pointer Touch",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-344",
@@ -5583,7 +5583,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "W3C Pointer Touch",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     },
     {
       "testId": "APP-345",
@@ -5599,7 +5599,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "locator": "W3C Pointer Touch",
-      "executedAt": "2026-12-04T04:47:30.492Z"
+      "executedAt": "2026-12-11T06:27:24.096Z"
     }
   ]
 }

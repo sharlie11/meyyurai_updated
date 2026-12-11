@@ -1,25 +1,25 @@
 {
-  "baseUrl": "http://localhost:8080",
-  "chromeVersion": "158.0.8127.89",
-  "startedAt": "2026-12-04T04:03:51.540Z",
-  "completedAt": "2026-12-04T04:06:49.534Z",
-  "totalElapsedMs": 177994,
+  "baseUrl": "http://127.0.0.1:8080",
+  "chromeVersion": "158.0.8127.108",
+  "startedAt": "2026-12-11T06:24:33.992Z",
+  "completedAt": "2026-12-11T06:26:57.263Z",
+  "totalElapsedMs": 143271,
   "summary": {
-    "total": 339,
-    "passed": 304,
+    "total": 335,
+    "passed": 303,
     "failed": 0,
-    "blocked": 35,
-    "passRateAll": "89.68%",
+    "blocked": 32,
+    "passRateAll": "90.45%",
     "passRateExecuted": "100.00%"
   },
   "suites": [
     {
       "suite": "Suite 1 - Routing & Auth Guards",
-      "total": 31,
-      "passed": 31,
+      "total": 30,
+      "passed": 30,
       "failed": 0,
       "blocked": 0,
-      "durationMs": 20739
+      "durationMs": 15345
     },
     {
       "suite": "Suite 2 - Branding & OAuth",
@@ -27,7 +27,7 @@
       "passed": 24,
       "failed": 0,
       "blocked": 0,
-      "durationMs": 9935
+      "durationMs": 9041
     },
     {
       "suite": "Suite 3 - Sign In E2E",
@@ -35,7 +35,7 @@
       "passed": 45,
       "failed": 0,
       "blocked": 0,
-      "durationMs": 40285
+      "durationMs": 31171
     },
     {
       "suite": "Suite 4 - Sign Up & Recovery",
@@ -43,7 +43,7 @@
       "passed": 74,
       "failed": 0,
       "blocked": 0,
-      "durationMs": 64199
+      "durationMs": 47228
     },
     {
       "suite": "Suite 5 - 6-Language i18n",
@@ -51,7 +51,7 @@
       "passed": 60,
       "failed": 0,
       "blocked": 0,
-      "durationMs": 8531
+      "durationMs": 7502
     },
     {
       "suite": "Suite 6 - Security, API & Responsive",
@@ -59,14 +59,14 @@
       "passed": 70,
       "failed": 0,
       "blocked": 0,
-      "durationMs": 18877
+      "durationMs": 17023
     },
     {
       "suite": "Suite 7 - Authenticated E2E",
-      "total": 35,
+      "total": 32,
       "passed": 0,
       "failed": 0,
-      "blocked": 35,
+      "blocked": 32,
       "durationMs": 0
     }
   ],
@@ -83,9 +83,9 @@
       "expectedResult": "Browser redirects automatically to /login",
       "actualResult": "Redirected cleanly to /login",
       "status": "PASS",
-      "durationMs": 1878,
+      "durationMs": 960,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:03:52.483Z"
+      "executedAt": "2026-12-11T06:24:36.103Z"
     },
     {
       "testId": "TC-002",
@@ -99,9 +99,9 @@
       "expectedResult": "Title includes 'Sign In' and 'Meyyurai'",
       "actualResult": "Title verified: \"Sign In — Meyyurai Legal & Safety Platform\"",
       "status": "PASS",
-      "durationMs": 1032,
+      "durationMs": 977,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:03:54.361Z"
+      "executedAt": "2026-12-11T06:24:37.064Z"
     },
     {
       "testId": "TC-003",
@@ -115,9 +115,9 @@
       "expectedResult": "Create Account form visible and title reflects Create Account",
       "actualResult": "Register mode active with title \"Create Account — Meyyurai Legal & Safety Platform\"",
       "status": "PASS",
-      "durationMs": 1040,
+      "durationMs": 948,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:03:55.393Z"
+      "executedAt": "2026-12-11T06:24:38.041Z"
     },
     {
       "testId": "TC-004",
@@ -131,9 +131,9 @@
       "expectedResult": "Login email and password fields appear by default",
       "actualResult": "/auth defaulted to Sign In form",
       "status": "PASS",
-      "durationMs": 1412,
+      "durationMs": 956,
       "routeUrl": "/auth",
-      "executedAt": "2026-12-04T04:03:56.433Z"
+      "executedAt": "2026-12-11T06:24:38.989Z"
     },
     {
       "testId": "TC-005",
@@ -147,9 +147,9 @@
       "expectedResult": "Sign Up inputs render immediately",
       "actualResult": "Mode \"signup\" rendered registration inputs",
       "status": "PASS",
-      "durationMs": 1444,
+      "durationMs": 962,
       "routeUrl": "/auth?mode=signup",
-      "executedAt": "2026-12-04T04:03:57.845Z"
+      "executedAt": "2026-12-11T06:24:39.945Z"
     },
     {
       "testId": "TC-006",
@@ -163,9 +163,9 @@
       "expectedResult": "Sign Up inputs render immediately",
       "actualResult": "Mode \"register\" rendered registration inputs",
       "status": "PASS",
-      "durationMs": 1203,
+      "durationMs": 953,
       "routeUrl": "/auth?mode=register",
-      "executedAt": "2026-12-04T04:03:59.289Z"
+      "executedAt": "2026-12-11T06:24:40.907Z"
     },
     {
       "testId": "TC-007",
@@ -179,9 +179,9 @@
       "expectedResult": "Reset Account Password page loads with #email field",
       "actualResult": "Forgot password page loaded properly",
       "status": "PASS",
-      "durationMs": 466,
+      "durationMs": 444,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:04:00.492Z"
+      "executedAt": "2026-12-11T06:24:41.860Z"
     },
     {
       "testId": "TC-008",
@@ -195,9 +195,9 @@
       "expectedResult": "Missing recovery session message and recovery link buttons appear",
       "actualResult": "Displayed missing recovery session guard UI",
       "status": "PASS",
-      "durationMs": 1053,
+      "durationMs": 917,
       "routeUrl": "/reset_password",
-      "executedAt": "2026-12-04T04:04:00.958Z"
+      "executedAt": "2026-12-11T06:24:42.304Z"
     },
     {
       "testId": "TC-009",
@@ -211,9 +211,9 @@
       "expectedResult": "Page displays \"Recovery link has expired\"",
       "actualResult": "Error description displayed: \"Recovery link has expired\"",
       "status": "PASS",
-      "durationMs": 1009,
+      "durationMs": 963,
       "routeUrl": "/reset_password?error=access_denied&error_description=Recovery+link+has+expired",
-      "executedAt": "2026-12-04T04:04:02.011Z"
+      "executedAt": "2026-12-11T06:24:43.221Z"
     },
     {
       "testId": "TC-010",
@@ -227,9 +227,9 @@
       "expectedResult": "Page displays \"Invalid OTP token\"",
       "actualResult": "Error description displayed: \"Invalid OTP token\"",
       "status": "PASS",
-      "durationMs": 1041,
+      "durationMs": 934,
       "routeUrl": "/reset_password?error=invalid_request&error_description=Invalid+OTP+token",
-      "executedAt": "2026-12-04T04:04:03.020Z"
+      "executedAt": "2026-12-11T06:24:44.184Z"
     },
     {
       "testId": "TC-011",
@@ -243,9 +243,9 @@
       "expectedResult": "Page displays \"Email link is invalid or has expired\"",
       "actualResult": "Error description displayed: \"Email link is invalid or has expired\"",
       "status": "PASS",
-      "durationMs": 1000,
+      "durationMs": 938,
       "routeUrl": "/reset_password#error_description=Email+link+is+invalid+or+has+expired",
-      "executedAt": "2026-12-04T04:04:04.061Z"
+      "executedAt": "2026-12-11T06:24:45.118Z"
     },
     {
       "testId": "TC-012",
@@ -259,9 +259,9 @@
       "expectedResult": "Redirected to /login preserving redirect=/dashboard",
       "actualResult": "Guarded cleanly -> /login?redirect=/dashboard",
       "status": "PASS",
-      "durationMs": 432,
+      "durationMs": 299,
       "routeUrl": "/login?redirect=%2Fdashboard",
-      "executedAt": "2026-12-04T04:04:05.061Z"
+      "executedAt": "2026-12-11T06:24:46.056Z"
     },
     {
       "testId": "TC-013",
@@ -275,9 +275,9 @@
       "expectedResult": "Redirected to /login preserving redirect=/assistant",
       "actualResult": "Guarded cleanly -> /login?redirect=/assistant",
       "status": "PASS",
-      "durationMs": 388,
+      "durationMs": 273,
       "routeUrl": "/login?redirect=%2Fassistant",
-      "executedAt": "2026-12-04T04:04:05.493Z"
+      "executedAt": "2026-12-11T06:24:46.355Z"
     },
     {
       "testId": "TC-014",
@@ -291,9 +291,9 @@
       "expectedResult": "Redirected to /login preserving redirect=/ai",
       "actualResult": "Guarded cleanly -> /login?redirect=/ai",
       "status": "PASS",
-      "durationMs": 412,
+      "durationMs": 299,
       "routeUrl": "/login?redirect=%2Fai",
-      "executedAt": "2026-12-04T04:04:05.881Z"
+      "executedAt": "2026-12-11T06:24:46.628Z"
     },
     {
       "testId": "TC-015",
@@ -307,9 +307,9 @@
       "expectedResult": "Redirected to /login preserving redirect=/legal",
       "actualResult": "Guarded cleanly -> /login?redirect=/legal",
       "status": "PASS",
-      "durationMs": 418,
+      "durationMs": 309,
       "routeUrl": "/login?redirect=%2Flegal",
-      "executedAt": "2026-12-04T04:04:06.293Z"
+      "executedAt": "2026-12-11T06:24:46.927Z"
     },
     {
       "testId": "TC-016",
@@ -323,9 +323,9 @@
       "expectedResult": "Redirected to /login preserving redirect=/rights",
       "actualResult": "Guarded cleanly -> /login?redirect=/rights",
       "status": "PASS",
-      "durationMs": 433,
+      "durationMs": 314,
       "routeUrl": "/login?redirect=%2Frights",
-      "executedAt": "2026-12-04T04:04:06.711Z"
+      "executedAt": "2026-12-11T06:24:47.236Z"
     },
     {
       "testId": "TC-017",
@@ -339,9 +339,9 @@
       "expectedResult": "Redirected to /login preserving redirect=/rights/women",
       "actualResult": "Guarded cleanly -> /login?redirect=/rights/women",
       "status": "PASS",
-      "durationMs": 408,
+      "durationMs": 292,
       "routeUrl": "/login?redirect=%2Frights%2Fwomen",
-      "executedAt": "2026-12-04T04:04:07.144Z"
+      "executedAt": "2026-12-11T06:24:47.550Z"
     },
     {
       "testId": "TC-018",
@@ -355,9 +355,9 @@
       "expectedResult": "Redirected to /login preserving redirect=/search",
       "actualResult": "Guarded cleanly -> /login?redirect=/search",
       "status": "PASS",
-      "durationMs": 418,
+      "durationMs": 319,
       "routeUrl": "/login?redirect=%2Fsearch",
-      "executedAt": "2026-12-04T04:04:07.552Z"
+      "executedAt": "2026-12-11T06:24:47.842Z"
     },
     {
       "testId": "TC-019",
@@ -371,9 +371,9 @@
       "expectedResult": "Redirected to /login preserving redirect=/complaints",
       "actualResult": "Guarded cleanly -> /login?redirect=/complaints",
       "status": "PASS",
-      "durationMs": 412,
+      "durationMs": 280,
       "routeUrl": "/login?redirect=%2Fcomplaints",
-      "executedAt": "2026-12-04T04:04:07.970Z"
+      "executedAt": "2026-12-11T06:24:48.161Z"
     },
     {
       "testId": "TC-020",
@@ -387,9 +387,9 @@
       "expectedResult": "Redirected to /login preserving redirect=/complaints/create",
       "actualResult": "Guarded cleanly -> /login?redirect=/complaints/create",
       "status": "PASS",
-      "durationMs": 736,
+      "durationMs": 351,
       "routeUrl": "/login?redirect=%2Fcomplaints%2Fcreate",
-      "executedAt": "2026-12-04T04:04:08.382Z"
+      "executedAt": "2026-12-11T06:24:48.441Z"
     },
     {
       "testId": "TC-021",
@@ -403,25 +403,25 @@
       "expectedResult": "Redirected to /login preserving redirect=/complaints/sample-id-101",
       "actualResult": "Guarded cleanly -> /login?redirect=/complaints/sample-id-101",
       "status": "PASS",
-      "durationMs": 716,
+      "durationMs": 337,
       "routeUrl": "/login?redirect=%2Fcomplaints%2Fsample-id-101",
-      "executedAt": "2026-12-04T04:04:09.118Z"
+      "executedAt": "2026-12-11T06:24:48.792Z"
     },
     {
       "testId": "TC-022",
       "suite": "Suite 1 - Routing & Auth Guards",
       "subFeature": "Protected Route Guard",
       "priority": "P0 - Critical",
-      "title": "Unauthenticated access to /evidence redirects to /login with return target",
+      "title": "Unauthenticated access to /rights/civil redirects to /login with return target",
       "preconditions": "Web frontend running and reachable",
-      "steps": "Clear session -> Navigate to /evidence -> Verify redirect to /login?redirect=...",
-      "testData": "/evidence",
-      "expectedResult": "Redirected to /login preserving redirect=/evidence",
-      "actualResult": "Guarded cleanly -> /login?redirect=/evidence",
+      "steps": "Clear session -> Navigate to /rights/civil -> Verify redirect to /login?redirect=...",
+      "testData": "/rights/civil",
+      "expectedResult": "Redirected to /login preserving redirect=/rights/civil",
+      "actualResult": "Guarded cleanly -> /login?redirect=/rights/civil",
       "status": "PASS",
-      "durationMs": 493,
-      "routeUrl": "/login?redirect=%2Fevidence",
-      "executedAt": "2026-12-04T04:04:09.834Z"
+      "durationMs": 297,
+      "routeUrl": "/login?redirect=%2Frights%2Fcivil",
+      "executedAt": "2026-12-11T06:24:49.129Z"
     },
     {
       "testId": "TC-023",
@@ -435,9 +435,9 @@
       "expectedResult": "Redirected to /login preserving redirect=/emergency",
       "actualResult": "Guarded cleanly -> /login?redirect=/emergency",
       "status": "PASS",
-      "durationMs": 433,
+      "durationMs": 281,
       "routeUrl": "/login?redirect=%2Femergency",
-      "executedAt": "2026-12-04T04:04:10.328Z"
+      "executedAt": "2026-12-11T06:24:49.426Z"
     },
     {
       "testId": "TC-024",
@@ -451,28 +451,12 @@
       "expectedResult": "Redirected to /login preserving redirect=/profile",
       "actualResult": "Guarded cleanly -> /login?redirect=/profile",
       "status": "PASS",
-      "durationMs": 384,
+      "durationMs": 287,
       "routeUrl": "/login?redirect=%2Fprofile",
-      "executedAt": "2026-12-04T04:04:10.761Z"
+      "executedAt": "2026-12-11T06:24:49.707Z"
     },
     {
       "testId": "TC-025",
-      "suite": "Suite 1 - Routing & Auth Guards",
-      "subFeature": "Protected Route Guard",
-      "priority": "P0 - Critical",
-      "title": "Unauthenticated access to /settings redirects to /login with return target",
-      "preconditions": "Web frontend running and reachable",
-      "steps": "Clear session -> Navigate to /settings -> Verify redirect to /login?redirect=...",
-      "testData": "/settings",
-      "expectedResult": "Redirected to /login preserving redirect=/settings",
-      "actualResult": "Guarded cleanly -> /login?redirect=/settings",
-      "status": "PASS",
-      "durationMs": 365,
-      "routeUrl": "/login?redirect=%2Fsettings",
-      "executedAt": "2026-12-04T04:04:11.145Z"
-    },
-    {
-      "testId": "TC-026",
       "suite": "Suite 1 - Routing & Auth Guards",
       "subFeature": "Protected Route Guard",
       "priority": "P0 - Critical",
@@ -483,12 +467,12 @@
       "expectedResult": "Redirected to /login preserving redirect=/resources",
       "actualResult": "Guarded cleanly -> /login?redirect=/resources",
       "status": "PASS",
-      "durationMs": 376,
+      "durationMs": 367,
       "routeUrl": "/login?redirect=%2Fresources",
-      "executedAt": "2026-12-04T04:04:11.510Z"
+      "executedAt": "2026-12-11T06:24:49.994Z"
     },
     {
-      "testId": "TC-027",
+      "testId": "TC-026",
       "suite": "Suite 1 - Routing & Auth Guards",
       "subFeature": "Protected Route Guard",
       "priority": "P0 - Critical",
@@ -499,12 +483,12 @@
       "expectedResult": "Redirected to /login preserving redirect=/onboarding",
       "actualResult": "Guarded cleanly -> /login?redirect=/onboarding",
       "status": "PASS",
-      "durationMs": 385,
+      "durationMs": 307,
       "routeUrl": "/login?redirect=%2Fonboarding",
-      "executedAt": "2026-12-04T04:04:11.886Z"
+      "executedAt": "2026-12-11T06:24:50.361Z"
     },
     {
-      "testId": "TC-028",
+      "testId": "TC-027",
       "suite": "Suite 1 - Routing & Auth Guards",
       "subFeature": "Protected Route Guard",
       "priority": "P0 - Critical",
@@ -515,12 +499,12 @@
       "expectedResult": "Redirected to /login preserving redirect=/laws/bns-103",
       "actualResult": "Guarded cleanly -> /login?redirect=/laws/bns-103",
       "status": "PASS",
-      "durationMs": 400,
+      "durationMs": 328,
       "routeUrl": "/login?redirect=%2Flaws%2Fbns-103",
-      "executedAt": "2026-12-04T04:04:12.271Z"
+      "executedAt": "2026-12-11T06:24:50.668Z"
     },
     {
-      "testId": "TC-029",
+      "testId": "TC-028",
       "suite": "Suite 1 - Routing & Auth Guards",
       "subFeature": "Not Found Handling",
       "priority": "P2 - Medium",
@@ -531,12 +515,12 @@
       "expectedResult": "Custom 404 page displayed",
       "actualResult": "404 heading & copy verified",
       "status": "PASS",
-      "durationMs": 381,
+      "durationMs": 284,
       "routeUrl": "/unknown-selenium-route-404",
-      "executedAt": "2026-12-04T04:04:12.671Z"
+      "executedAt": "2026-12-11T06:24:50.996Z"
     },
     {
-      "testId": "TC-030",
+      "testId": "TC-029",
       "suite": "Suite 1 - Routing & Auth Guards",
       "subFeature": "Not Found Handling",
       "priority": "P2 - Medium",
@@ -545,14 +529,14 @@
       "steps": "On 404 page -> Locate link with text 'Back to safety'",
       "testData": "N/A",
       "expectedResult": "'Back to safety' anchor visible and href=/",
-      "actualResult": "'Back to safety' link verified (href=http://localhost:8080/)",
+      "actualResult": "'Back to safety' link verified (href=http://127.0.0.1:8080/)",
       "status": "PASS",
-      "durationMs": 31,
+      "durationMs": 29,
       "routeUrl": "/unknown-selenium-route-404",
-      "executedAt": "2026-12-04T04:04:13.052Z"
+      "executedAt": "2026-12-11T06:24:51.280Z"
     },
     {
-      "testId": "TC-031",
+      "testId": "TC-030",
       "suite": "Suite 1 - Routing & Auth Guards",
       "subFeature": "Not Found Handling",
       "priority": "P2 - Medium",
@@ -565,10 +549,10 @@
       "status": "PASS",
       "durationMs": 140,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:13.083Z"
+      "executedAt": "2026-12-11T06:24:51.309Z"
     },
     {
-      "testId": "TC-032",
+      "testId": "TC-031",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Authority Hero Column",
       "priority": "P2 - Medium",
@@ -579,12 +563,12 @@
       "expectedResult": "Element containing \"Meyyurai\" is rendered",
       "actualResult": "Verified visible text: \"Meyyurai\"",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 14,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:14.170Z"
+      "executedAt": "2026-12-11T06:24:52.353Z"
     },
     {
-      "testId": "TC-033",
+      "testId": "TC-032",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Authority Hero Column",
       "priority": "P2 - Medium",
@@ -595,12 +579,12 @@
       "expectedResult": "Element containing \"Safety\" is rendered",
       "actualResult": "Verified visible text: \"Safety\"",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 18,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:14.183Z"
+      "executedAt": "2026-12-11T06:24:52.367Z"
     },
     {
-      "testId": "TC-034",
+      "testId": "TC-033",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Authority Hero Column",
       "priority": "P2 - Medium",
@@ -611,12 +595,12 @@
       "expectedResult": "Element containing \"Citizen Legal & Safety Platform\" is rendered",
       "actualResult": "Verified visible text: \"Citizen Legal & Safety Platform\"",
       "status": "PASS",
-      "durationMs": 14,
+      "durationMs": 17,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:14.196Z"
+      "executedAt": "2026-12-11T06:24:52.385Z"
     },
     {
-      "testId": "TC-035",
+      "testId": "TC-034",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Authority Hero Column",
       "priority": "P2 - Medium",
@@ -627,12 +611,12 @@
       "expectedResult": "Element containing \"Your Constitutional Rights. Instant Legal Clarity.\" is rendered",
       "actualResult": "Verified visible text: \"Your Constitutional Rights. Instant Legal Clarity.\"",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:14.210Z"
+      "executedAt": "2026-12-11T06:24:52.402Z"
     },
     {
-      "testId": "TC-036",
+      "testId": "TC-035",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Authority Hero Column",
       "priority": "P2 - Medium",
@@ -643,28 +627,28 @@
       "expectedResult": "Element containing \"Constitution & Statutory Knowledge Base\" is rendered",
       "actualResult": "Verified visible text: \"Constitution & Statutory Knowledge Base\"",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:14.219Z"
+      "executedAt": "2026-12-11T06:24:52.410Z"
     },
     {
-      "testId": "TC-037",
+      "testId": "TC-036",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Authority Hero Column",
       "priority": "P2 - Medium",
-      "title": "Auth page displays \"Private Account & Evidence Vault\" (Feature Card 2)",
+      "title": "Auth page displays \"Private Account & Complaint Evidence\" (Feature Card 2)",
       "preconditions": "Web frontend running and reachable",
       "steps": "Navigate to /login -> Inspect visible text on left authority column",
       "testData": "N/A",
-      "expectedResult": "Element containing \"Private Account & Evidence Vault\" is rendered",
-      "actualResult": "Verified visible text: \"Private Account & Evidence Vault\"",
+      "expectedResult": "Element containing \"Private Account & Complaint Evidence\" is rendered",
+      "actualResult": "Verified visible text: \"Private Account & Complaint Evidence\"",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:14.228Z"
+      "executedAt": "2026-12-11T06:24:52.416Z"
     },
     {
-      "testId": "TC-038",
+      "testId": "TC-037",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Authority Hero Column",
       "priority": "P2 - Medium",
@@ -675,12 +659,12 @@
       "expectedResult": "Element containing \"Location-Based Emergency & Helpline Directory\" is rendered",
       "actualResult": "Verified visible text: \"Location-Based Emergency & Helpline Directory\"",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:14.237Z"
+      "executedAt": "2026-12-11T06:24:52.423Z"
     },
     {
-      "testId": "TC-039",
+      "testId": "TC-038",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Authority Hero Column",
       "priority": "P2 - Medium",
@@ -691,12 +675,12 @@
       "expectedResult": "Element containing \"Supabase Auth Protected\" is rendered",
       "actualResult": "Verified visible text: \"Supabase Auth Protected\"",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 4,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:14.246Z"
+      "executedAt": "2026-12-11T06:24:52.429Z"
     },
     {
-      "testId": "TC-040",
+      "testId": "TC-039",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Authority Hero Column",
       "priority": "P2 - Medium",
@@ -707,12 +691,12 @@
       "expectedResult": "Element containing \"Private RLS Profile\" is rendered",
       "actualResult": "Verified visible text: \"Private RLS Profile\"",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:14.259Z"
+      "executedAt": "2026-12-11T06:24:52.433Z"
     },
     {
-      "testId": "TC-041",
+      "testId": "TC-040",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Apple Login Removal",
       "priority": "P0 - Critical",
@@ -723,12 +707,12 @@
       "expectedResult": "Zero references to Apple Sign-In or Apple icons exist",
       "actualResult": "Verified 0 Apple UI elements on /login",
       "status": "PASS",
-      "durationMs": 1014,
+      "durationMs": 905,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:14.270Z"
+      "executedAt": "2026-12-11T06:24:52.439Z"
     },
     {
-      "testId": "TC-042",
+      "testId": "TC-041",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Apple Login Removal",
       "priority": "P0 - Critical",
@@ -739,12 +723,12 @@
       "expectedResult": "Zero references to Apple Sign-In or Apple icons exist",
       "actualResult": "Verified 0 Apple UI elements on /register",
       "status": "PASS",
-      "durationMs": 1013,
+      "durationMs": 919,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:04:15.284Z"
+      "executedAt": "2026-12-11T06:24:53.344Z"
     },
     {
-      "testId": "TC-043",
+      "testId": "TC-042",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Apple Login Removal",
       "priority": "P0 - Critical",
@@ -755,12 +739,12 @@
       "expectedResult": "Zero references to Apple Sign-In or Apple icons exist",
       "actualResult": "Verified 0 Apple UI elements on /auth",
       "status": "PASS",
-      "durationMs": 1001,
+      "durationMs": 905,
       "routeUrl": "/auth",
-      "executedAt": "2026-12-04T04:04:16.297Z"
+      "executedAt": "2026-12-11T06:24:54.263Z"
     },
     {
-      "testId": "TC-044",
+      "testId": "TC-043",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Apple Login Removal",
       "priority": "P0 - Critical",
@@ -771,12 +755,12 @@
       "expectedResult": "Zero references to Apple Sign-In or Apple icons exist",
       "actualResult": "Verified 0 Apple UI elements on /forgot-password",
       "status": "PASS",
-      "durationMs": 347,
+      "durationMs": 269,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:04:17.298Z"
+      "executedAt": "2026-12-11T06:24:55.168Z"
     },
     {
-      "testId": "TC-045",
+      "testId": "TC-044",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Google OAuth Button",
       "priority": "P0 - Critical",
@@ -787,12 +771,12 @@
       "expectedResult": "Button visible, enabled, single social provider option",
       "actualResult": "Google OAuth button active in login mode",
       "status": "PASS",
-      "durationMs": 44,
+      "durationMs": 41,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:18.602Z"
+      "executedAt": "2026-12-11T06:24:56.394Z"
     },
     {
-      "testId": "TC-046",
+      "testId": "TC-045",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Google OAuth Icon",
       "priority": "P2 - Medium",
@@ -805,10 +789,10 @@
       "status": "PASS",
       "durationMs": 15,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:18.646Z"
+      "executedAt": "2026-12-11T06:24:56.435Z"
     },
     {
-      "testId": "TC-047",
+      "testId": "TC-046",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Google OAuth Button",
       "priority": "P0 - Critical",
@@ -819,12 +803,12 @@
       "expectedResult": "Button visible, enabled, single social provider option",
       "actualResult": "Google OAuth button active in register mode",
       "status": "PASS",
-      "durationMs": 102,
+      "durationMs": 78,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:18.661Z"
+      "executedAt": "2026-12-11T06:24:56.450Z"
     },
     {
-      "testId": "TC-048",
+      "testId": "TC-047",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Google OAuth Icon",
       "priority": "P2 - Medium",
@@ -835,12 +819,12 @@
       "expectedResult": "SVG contains at least 4 colored paths",
       "actualResult": "Verified Google SVG with 4 paths",
       "status": "PASS",
-      "durationMs": 16,
+      "durationMs": 11,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:18.763Z"
+      "executedAt": "2026-12-11T06:24:56.528Z"
     },
     {
-      "testId": "TC-049",
+      "testId": "TC-048",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "OAuth Error Handling",
       "priority": "P1 - High",
@@ -851,12 +835,12 @@
       "expectedResult": "Alert displays \"Google sign-in was cancelled\"",
       "actualResult": "OAuth error banner showed \"Google sign-in was cancelled\"",
       "status": "PASS",
-      "durationMs": 952,
+      "durationMs": 893,
       "routeUrl": "/login?oauth_error=access_denied",
-      "executedAt": "2026-12-04T04:04:18.779Z"
+      "executedAt": "2026-12-11T06:24:56.539Z"
     },
     {
-      "testId": "TC-050",
+      "testId": "TC-049",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "OAuth Error Handling",
       "priority": "P1 - High",
@@ -867,12 +851,12 @@
       "expectedResult": "Alert displays \"Provider authentication failed\"",
       "actualResult": "OAuth error banner showed \"Provider authentication failed\"",
       "status": "PASS",
-      "durationMs": 966,
+      "durationMs": 926,
       "routeUrl": "/login?oauth_error=Provider+authentication+failed",
-      "executedAt": "2026-12-04T04:04:19.731Z"
+      "executedAt": "2026-12-11T06:24:57.432Z"
     },
     {
-      "testId": "TC-051",
+      "testId": "TC-050",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "OAuth Error Handling",
       "priority": "P1 - High",
@@ -883,12 +867,12 @@
       "expectedResult": "Alert displays \"server_error\"",
       "actualResult": "OAuth error banner showed \"server_error\"",
       "status": "PASS",
-      "durationMs": 981,
+      "durationMs": 933,
       "routeUrl": "/login?error=server_error",
-      "executedAt": "2026-12-04T04:04:20.697Z"
+      "executedAt": "2026-12-11T06:24:58.358Z"
     },
     {
-      "testId": "TC-052",
+      "testId": "TC-051",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "OAuth Error Handling",
       "priority": "P1 - High",
@@ -899,12 +883,12 @@
       "expectedResult": "Alert displays \"Consent cancelled by user\"",
       "actualResult": "OAuth error banner showed \"Consent cancelled by user\"",
       "status": "PASS",
-      "durationMs": 993,
+      "durationMs": 933,
       "routeUrl": "/login#error_description=Consent+cancelled+by+user",
-      "executedAt": "2026-12-04T04:04:21.678Z"
+      "executedAt": "2026-12-11T06:24:59.291Z"
     },
     {
-      "testId": "TC-053",
+      "testId": "TC-052",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Layout Isolation",
       "priority": "P1 - High",
@@ -915,12 +899,12 @@
       "expectedResult": "Authenticated nav bars do not render on auth screens",
       "actualResult": "Confirmed BottomNav hidden on /login",
       "status": "PASS",
-      "durationMs": 964,
+      "durationMs": 922,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:22.671Z"
+      "executedAt": "2026-12-11T06:25:00.224Z"
     },
     {
-      "testId": "TC-054",
+      "testId": "TC-053",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Layout Isolation",
       "priority": "P1 - High",
@@ -931,12 +915,12 @@
       "expectedResult": "Authenticated nav bars do not render on auth screens",
       "actualResult": "Confirmed BottomNav hidden on /register",
       "status": "PASS",
-      "durationMs": 1044,
+      "durationMs": 938,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:04:23.635Z"
+      "executedAt": "2026-12-11T06:25:01.146Z"
     },
     {
-      "testId": "TC-055",
+      "testId": "TC-054",
       "suite": "Suite 2 - Branding & OAuth",
       "subFeature": "Layout Isolation",
       "priority": "P1 - High",
@@ -947,12 +931,12 @@
       "expectedResult": "Authenticated nav bars do not render on auth screens",
       "actualResult": "Confirmed BottomNav hidden on /forgot-password",
       "status": "PASS",
-      "durationMs": 383,
+      "durationMs": 267,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:04:24.680Z"
+      "executedAt": "2026-12-11T06:25:02.084Z"
     },
     {
-      "testId": "TC-056",
+      "testId": "TC-055",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Form Attributes",
       "priority": "P2 - Medium",
@@ -963,12 +947,12 @@
       "expectedResult": "Attribute \"type\" equals \"email\"",
       "actualResult": "#login-email[type]=\"email\" verified",
       "status": "PASS",
-      "durationMs": 34,
+      "durationMs": 23,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:26.062Z"
+      "executedAt": "2026-12-11T06:25:03.261Z"
     },
     {
-      "testId": "TC-057",
+      "testId": "TC-056",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Form Attributes",
       "priority": "P2 - Medium",
@@ -979,12 +963,12 @@
       "expectedResult": "Attribute \"required\" equals \"true\"",
       "actualResult": "#login-email[required]=\"true\" verified",
       "status": "PASS",
-      "durationMs": 30,
+      "durationMs": 16,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:26.096Z"
+      "executedAt": "2026-12-11T06:25:03.284Z"
     },
     {
-      "testId": "TC-058",
+      "testId": "TC-057",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Form Attributes",
       "priority": "P2 - Medium",
@@ -995,12 +979,12 @@
       "expectedResult": "Attribute \"autocomplete\" equals \"email\"",
       "actualResult": "#login-email[autocomplete]=\"email\" verified",
       "status": "PASS",
-      "durationMs": 36,
+      "durationMs": 17,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:26.126Z"
+      "executedAt": "2026-12-11T06:25:03.300Z"
     },
     {
-      "testId": "TC-059",
+      "testId": "TC-058",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Form Attributes",
       "priority": "P2 - Medium",
@@ -1011,12 +995,12 @@
       "expectedResult": "Attribute \"type\" equals \"password\"",
       "actualResult": "#login-password[type]=\"password\" verified",
       "status": "PASS",
-      "durationMs": 35,
+      "durationMs": 19,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:26.162Z"
+      "executedAt": "2026-12-11T06:25:03.317Z"
     },
     {
-      "testId": "TC-060",
+      "testId": "TC-059",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Form Attributes",
       "priority": "P2 - Medium",
@@ -1027,12 +1011,12 @@
       "expectedResult": "Attribute \"required\" equals \"true\"",
       "actualResult": "#login-password[required]=\"true\" verified",
       "status": "PASS",
-      "durationMs": 31,
+      "durationMs": 18,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:26.197Z"
+      "executedAt": "2026-12-11T06:25:03.336Z"
     },
     {
-      "testId": "TC-061",
+      "testId": "TC-060",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Form Attributes",
       "priority": "P2 - Medium",
@@ -1043,12 +1027,12 @@
       "expectedResult": "Attribute \"autocomplete\" equals \"current-password\"",
       "actualResult": "#login-password[autocomplete]=\"current-password\" verified",
       "status": "PASS",
-      "durationMs": 32,
+      "durationMs": 16,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:26.229Z"
+      "executedAt": "2026-12-11T06:25:03.354Z"
     },
     {
-      "testId": "TC-062",
+      "testId": "TC-061",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Password Visibility Toggle",
       "priority": "P1 - High",
@@ -1059,12 +1043,12 @@
       "expectedResult": "Input type changes to text and aria-label updates to Hide password",
       "actualResult": "Password unmasked cleanly to type=text",
       "status": "PASS",
-      "durationMs": 439,
+      "durationMs": 367,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:26.261Z"
+      "executedAt": "2026-12-11T06:25:03.370Z"
     },
     {
-      "testId": "TC-063",
+      "testId": "TC-062",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Password Visibility Toggle",
       "priority": "P1 - High",
@@ -1075,12 +1059,12 @@
       "expectedResult": "Input type reverts to password",
       "actualResult": "Password re-masked cleanly to type=password",
       "status": "PASS",
-      "durationMs": 150,
+      "durationMs": 66,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:26.700Z"
+      "executedAt": "2026-12-11T06:25:03.737Z"
     },
     {
-      "testId": "TC-064",
+      "testId": "TC-063",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Password Visibility Toggle",
       "priority": "P2 - Medium",
@@ -1091,12 +1075,12 @@
       "expectedResult": "Input value remains exact typed string",
       "actualResult": "Typed characters preserved across toggle",
       "status": "PASS",
-      "durationMs": 35,
+      "durationMs": 17,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:26.850Z"
+      "executedAt": "2026-12-11T06:25:03.803Z"
     },
     {
-      "testId": "TC-065",
+      "testId": "TC-064",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1107,12 +1091,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"Please fill out this field.\"",
       "status": "PASS",
-      "durationMs": 740,
+      "durationMs": 449,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:26.885Z"
+      "executedAt": "2026-12-11T06:25:03.820Z"
     },
     {
-      "testId": "TC-066",
+      "testId": "TC-065",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1123,12 +1107,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"Please fill out this field.\"",
       "status": "PASS",
-      "durationMs": 697,
+      "durationMs": 435,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:27.626Z"
+      "executedAt": "2026-12-11T06:25:04.269Z"
     },
     {
-      "testId": "TC-067",
+      "testId": "TC-066",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1139,12 +1123,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"Please include an '@' in the email address. 'plainaddress' is missing an '@'.\"",
       "status": "PASS",
-      "durationMs": 789,
+      "durationMs": 594,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:28.323Z"
+      "executedAt": "2026-12-11T06:25:04.704Z"
     },
     {
-      "testId": "TC-068",
+      "testId": "TC-067",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1155,12 +1139,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"Please enter a part followed by '@'. '@example.com' is incomplete.\"",
       "status": "PASS",
-      "durationMs": 946,
+      "durationMs": 552,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:29.112Z"
+      "executedAt": "2026-12-11T06:25:05.298Z"
     },
     {
-      "testId": "TC-069",
+      "testId": "TC-068",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1171,12 +1155,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"Please enter a part following '@'. 'citizen@' is incomplete.\"",
       "status": "PASS",
-      "durationMs": 792,
+      "durationMs": 556,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:30.058Z"
+      "executedAt": "2026-12-11T06:25:05.850Z"
     },
     {
-      "testId": "TC-070",
+      "testId": "TC-069",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1187,12 +1171,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"'.' is used at a wrong position in '.com'.\"",
       "status": "PASS",
-      "durationMs": 950,
+      "durationMs": 530,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:30.850Z"
+      "executedAt": "2026-12-11T06:25:06.406Z"
     },
     {
-      "testId": "TC-071",
+      "testId": "TC-070",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1203,12 +1187,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via UI error: Please enter your registered email address.",
       "status": "PASS",
-      "durationMs": 760,
+      "durationMs": 545,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:31.800Z"
+      "executedAt": "2026-12-11T06:25:06.936Z"
     },
     {
-      "testId": "TC-072",
+      "testId": "TC-071",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1219,12 +1203,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"A part followed by '@' should not contain the symbol ' '.\"",
       "status": "PASS",
-      "durationMs": 962,
+      "durationMs": 545,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:32.560Z"
+      "executedAt": "2026-12-11T06:25:07.482Z"
     },
     {
-      "testId": "TC-073",
+      "testId": "TC-072",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1235,12 +1219,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via UI error: Please enter your registered email address.",
       "status": "PASS",
-      "durationMs": 903,
+      "durationMs": 517,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:33.522Z"
+      "executedAt": "2026-12-11T06:25:08.027Z"
     },
     {
-      "testId": "TC-074",
+      "testId": "TC-073",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1251,12 +1235,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"Please enter an email address.\"",
       "status": "PASS",
-      "durationMs": 786,
+      "durationMs": 1295,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:34.425Z"
+      "executedAt": "2026-12-11T06:25:08.544Z"
     },
     {
-      "testId": "TC-075",
+      "testId": "TC-074",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1267,12 +1251,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"'.' is used at a wrong position in 'domain..com'.\"",
       "status": "PASS",
-      "durationMs": 905,
+      "durationMs": 657,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:35.211Z"
+      "executedAt": "2026-12-11T06:25:09.839Z"
     },
     {
-      "testId": "TC-076",
+      "testId": "TC-075",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1283,12 +1267,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"A part followed by '@' should not contain the symbol '<'.\"",
       "status": "PASS",
-      "durationMs": 972,
+      "durationMs": 451,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:36.117Z"
+      "executedAt": "2026-12-11T06:25:10.496Z"
     },
     {
-      "testId": "TC-077",
+      "testId": "TC-076",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1299,12 +1283,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"'.' is used at a wrong position in 'domain.com.'.\"",
       "status": "PASS",
-      "durationMs": 878,
+      "durationMs": 724,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:37.089Z"
+      "executedAt": "2026-12-11T06:25:10.947Z"
     },
     {
-      "testId": "TC-078",
+      "testId": "TC-077",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1315,12 +1299,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via UI error: Incorrect password or unregistered email address.",
       "status": "PASS",
-      "durationMs": 920,
+      "durationMs": 433,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:37.967Z"
+      "executedAt": "2026-12-11T06:25:11.671Z"
     },
     {
-      "testId": "TC-079",
+      "testId": "TC-078",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1331,12 +1315,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"A part following '@' should not contain the symbol '@'.\"",
       "status": "PASS",
-      "durationMs": 717,
+      "durationMs": 574,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:38.887Z"
+      "executedAt": "2026-12-11T06:25:12.104Z"
     },
     {
-      "testId": "TC-080",
+      "testId": "TC-079",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1347,12 +1331,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"Please include an '@' in the email address. '' OR 1=1 --' is missing an '@'.\"",
       "status": "PASS",
-      "durationMs": 774,
+      "durationMs": 485,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:39.604Z"
+      "executedAt": "2026-12-11T06:25:12.678Z"
     },
     {
-      "testId": "TC-081",
+      "testId": "TC-080",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1363,12 +1347,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"Please include an '@' in the email address. '9876543210' is missing an '@'.\"",
       "status": "PASS",
-      "durationMs": 982,
+      "durationMs": 635,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:40.378Z"
+      "executedAt": "2026-12-11T06:25:13.163Z"
     },
     {
-      "testId": "TC-082",
+      "testId": "TC-081",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Email Validation",
       "priority": "P1 - High",
@@ -1379,12 +1363,12 @@
       "expectedResult": "Submission blocked by email validation or error toast; stays on /login",
       "actualResult": "Blocked via HTML5 constraint: \"A part following '@' should not contain the symbol '?'.\"",
       "status": "PASS",
-      "durationMs": 871,
+      "durationMs": 486,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:41.360Z"
+      "executedAt": "2026-12-11T06:25:13.798Z"
     },
     {
-      "testId": "TC-083",
+      "testId": "TC-082",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Password Rejection",
       "priority": "P0 - Critical",
@@ -1395,12 +1379,12 @@
       "expectedResult": "Rejects login, no redirect to /dashboard",
       "actualResult": "Please fill out this field.",
       "status": "PASS",
-      "durationMs": 1872,
+      "durationMs": 1565,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:42.231Z"
+      "executedAt": "2026-12-11T06:25:14.284Z"
     },
     {
-      "testId": "TC-084",
+      "testId": "TC-083",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Password Rejection",
       "priority": "P0 - Critical",
@@ -1411,12 +1395,12 @@
       "expectedResult": "Rejects login, no redirect to /dashboard",
       "actualResult": "Unable to Sign In banner displayed",
       "status": "PASS",
-      "durationMs": 1847,
+      "durationMs": 1624,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:44.103Z"
+      "executedAt": "2026-12-11T06:25:15.849Z"
     },
     {
-      "testId": "TC-085",
+      "testId": "TC-084",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Password Rejection",
       "priority": "P0 - Critical",
@@ -1427,12 +1411,12 @@
       "expectedResult": "Rejects login, no redirect to /dashboard",
       "actualResult": "Incorrect password or unregistered email address.",
       "status": "PASS",
-      "durationMs": 2274,
+      "durationMs": 2071,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:45.950Z"
+      "executedAt": "2026-12-11T06:25:17.473Z"
     },
     {
-      "testId": "TC-086",
+      "testId": "TC-085",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Password Rejection",
       "priority": "P0 - Critical",
@@ -1443,12 +1427,12 @@
       "expectedResult": "Rejects login, no redirect to /dashboard",
       "actualResult": "Incorrect password or unregistered email address.",
       "status": "PASS",
-      "durationMs": 2407,
+      "durationMs": 2131,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:48.224Z"
+      "executedAt": "2026-12-11T06:25:19.544Z"
     },
     {
-      "testId": "TC-087",
+      "testId": "TC-086",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Password Rejection",
       "priority": "P0 - Critical",
@@ -1459,12 +1443,12 @@
       "expectedResult": "Rejects login, no redirect to /dashboard",
       "actualResult": "Incorrect password or unregistered email address.",
       "status": "PASS",
-      "durationMs": 2396,
+      "durationMs": 2067,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:50.632Z"
+      "executedAt": "2026-12-11T06:25:21.675Z"
     },
     {
-      "testId": "TC-088",
+      "testId": "TC-087",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Login Password Rejection",
       "priority": "P0 - Critical",
@@ -1475,12 +1459,12 @@
       "expectedResult": "Rejects login, no redirect to /dashboard",
       "actualResult": "Incorrect password or unregistered email address.",
       "status": "PASS",
-      "durationMs": 2717,
+      "durationMs": 2342,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:53.028Z"
+      "executedAt": "2026-12-11T06:25:23.742Z"
     },
     {
-      "testId": "TC-089",
+      "testId": "TC-088",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Credential Error Recovery",
       "priority": "P0 - Critical",
@@ -1491,12 +1475,12 @@
       "expectedResult": "'Unable to Sign In' box appears with Reset Password and Create Account CTAs",
       "actualResult": "'Unable to Sign In' recovery banner verified",
       "status": "PASS",
-      "durationMs": 2209,
+      "durationMs": 1647,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:55.745Z"
+      "executedAt": "2026-12-11T06:25:26.084Z"
     },
     {
-      "testId": "TC-090",
+      "testId": "TC-089",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Credential Error Recovery",
       "priority": "P1 - High",
@@ -1507,12 +1491,12 @@
       "expectedResult": "'Unable to Sign In' banner dismisses on email change",
       "actualResult": "Failure banner auto-cleared on email change",
       "status": "PASS",
-      "durationMs": 510,
+      "durationMs": 276,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:57.954Z"
+      "executedAt": "2026-12-11T06:25:27.731Z"
     },
     {
-      "testId": "TC-091",
+      "testId": "TC-090",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Credential Error Recovery",
       "priority": "P1 - High",
@@ -1523,12 +1507,12 @@
       "expectedResult": "Switches to Register tab and populates #signup-email with entered email",
       "actualResult": "Switched to Register and carried over \"retry.citizen@example.com\"",
       "status": "PASS",
-      "durationMs": 940,
+      "durationMs": 474,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:04:58.464Z"
+      "executedAt": "2026-12-11T06:25:28.007Z"
     },
     {
-      "testId": "TC-092",
+      "testId": "TC-091",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Credential Error Recovery",
       "priority": "P1 - High",
@@ -1539,12 +1523,12 @@
       "expectedResult": "Browser navigates to /forgot-password",
       "actualResult": "Navigated cleanly to /forgot-password",
       "status": "PASS",
-      "durationMs": 2330,
+      "durationMs": 1761,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:04:59.404Z"
+      "executedAt": "2026-12-11T06:25:28.481Z"
     },
     {
-      "testId": "TC-093",
+      "testId": "TC-092",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Auth Mode Switching",
       "priority": "P1 - High",
@@ -1555,12 +1539,12 @@
       "expectedResult": "Tab turns active teal and registration form renders",
       "actualResult": "Sign Up tab highlighted cleanly",
       "status": "PASS",
-      "durationMs": 1034,
+      "durationMs": 983,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:05:01.734Z"
+      "executedAt": "2026-12-11T06:25:30.242Z"
     },
     {
-      "testId": "TC-094",
+      "testId": "TC-093",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Auth Mode Switching",
       "priority": "P1 - High",
@@ -1571,12 +1555,12 @@
       "expectedResult": "Returns to Sign In form",
       "actualResult": "Switched back to Login mode",
       "status": "PASS",
-      "durationMs": 126,
+      "durationMs": 104,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:05:02.768Z"
+      "executedAt": "2026-12-11T06:25:31.225Z"
     },
     {
-      "testId": "TC-095",
+      "testId": "TC-094",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Auth Mode Switching",
       "priority": "P1 - High",
@@ -1587,12 +1571,12 @@
       "expectedResult": "Opens Create Account form",
       "actualResult": "Footer CTA opened Register mode",
       "status": "PASS",
-      "durationMs": 144,
+      "durationMs": 92,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:05:02.894Z"
+      "executedAt": "2026-12-11T06:25:31.329Z"
     },
     {
-      "testId": "TC-096",
+      "testId": "TC-095",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Password Recovery Link",
       "priority": "P1 - High",
@@ -1603,12 +1587,12 @@
       "expectedResult": "Loads /forgot-password route",
       "actualResult": "Forgot password navigation succeeded",
       "status": "PASS",
-      "durationMs": 172,
+      "durationMs": 117,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:05:03.038Z"
+      "executedAt": "2026-12-11T06:25:31.421Z"
     },
     {
-      "testId": "TC-097",
+      "testId": "TC-096",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Query Prefill",
       "priority": "P2 - Medium",
@@ -1619,12 +1603,12 @@
       "expectedResult": "#signup-email value matches URL query parameter",
       "actualResult": "Prefilled #signup-email=\"prefill.citizen@example.com\"",
       "status": "PASS",
-      "durationMs": 1008,
+      "durationMs": 930,
       "routeUrl": "/register?email=prefill.citizen@example.com",
-      "executedAt": "2026-12-04T04:05:03.210Z"
+      "executedAt": "2026-12-11T06:25:31.538Z"
     },
     {
-      "testId": "TC-098",
+      "testId": "TC-097",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Keyboard Accessibility",
       "priority": "P2 - Medium",
@@ -1635,12 +1619,12 @@
       "expectedResult": "#login-email becomes activeElement",
       "actualResult": "Focus confirmed on #login-email",
       "status": "PASS",
-      "durationMs": 1363,
+      "durationMs": 1287,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:05:04.218Z"
+      "executedAt": "2026-12-11T06:25:32.468Z"
     },
     {
-      "testId": "TC-099",
+      "testId": "TC-098",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Keyboard Accessibility",
       "priority": "P2 - Medium",
@@ -1651,12 +1635,12 @@
       "expectedResult": "#login-password receives keyboard focus",
       "actualResult": "Focus confirmed on #login-password",
       "status": "PASS",
-      "durationMs": 234,
+      "durationMs": 176,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:05:05.581Z"
+      "executedAt": "2026-12-11T06:25:33.755Z"
     },
     {
-      "testId": "TC-100",
+      "testId": "TC-099",
       "suite": "Suite 3 - Sign In E2E",
       "subFeature": "Keyboard Accessibility",
       "priority": "P2 - Medium",
@@ -1667,12 +1651,12 @@
       "expectedResult": "Form submits on Enter key and reports invalid credentials / toast",
       "actualResult": "Enter key submitted login form as expected",
       "status": "PASS",
-      "durationMs": 536,
+      "durationMs": 502,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:05:05.815Z"
+      "executedAt": "2026-12-11T06:25:33.931Z"
     },
     {
-      "testId": "TC-101",
+      "testId": "TC-100",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Form Structure",
       "priority": "P2 - Medium",
@@ -1683,12 +1667,12 @@
       "expectedResult": "#signup-name autocomplete=name",
       "actualResult": "Verified #signup-name autocomplete=name",
       "status": "PASS",
-      "durationMs": 51,
+      "durationMs": 20,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:07.321Z"
+      "executedAt": "2026-12-11T06:25:35.319Z"
     },
     {
-      "testId": "TC-102",
+      "testId": "TC-101",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Form Structure",
       "priority": "P2 - Medium",
@@ -1699,12 +1683,12 @@
       "expectedResult": "#signup-email type=email",
       "actualResult": "Verified #signup-email type=email",
       "status": "PASS",
-      "durationMs": 31,
+      "durationMs": 22,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:07.372Z"
+      "executedAt": "2026-12-11T06:25:35.339Z"
     },
     {
-      "testId": "TC-103",
+      "testId": "TC-102",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Form Structure",
       "priority": "P2 - Medium",
@@ -1715,12 +1699,12 @@
       "expectedResult": "#signup-phone type=tel",
       "actualResult": "Verified #signup-phone type=tel",
       "status": "PASS",
-      "durationMs": 55,
+      "durationMs": 19,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:07.403Z"
+      "executedAt": "2026-12-11T06:25:35.361Z"
     },
     {
-      "testId": "TC-104",
+      "testId": "TC-103",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Form Structure",
       "priority": "P2 - Medium",
@@ -1731,12 +1715,12 @@
       "expectedResult": "#signup-phone maxLength=15",
       "actualResult": "Verified #signup-phone maxLength=15",
       "status": "PASS",
-      "durationMs": 44,
+      "durationMs": 15,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:07.458Z"
+      "executedAt": "2026-12-11T06:25:35.380Z"
     },
     {
-      "testId": "TC-105",
+      "testId": "TC-104",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Form Structure",
       "priority": "P2 - Medium",
@@ -1747,12 +1731,12 @@
       "expectedResult": "#signup-password minLength=8",
       "actualResult": "Verified #signup-password minLength=8",
       "status": "PASS",
-      "durationMs": 33,
+      "durationMs": 25,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:07.502Z"
+      "executedAt": "2026-12-11T06:25:35.395Z"
     },
     {
-      "testId": "TC-106",
+      "testId": "TC-105",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Form Structure",
       "priority": "P2 - Medium",
@@ -1763,12 +1747,12 @@
       "expectedResult": "#signup-password masked by default",
       "actualResult": "Verified #signup-password masked by default",
       "status": "PASS",
-      "durationMs": 26,
+      "durationMs": 20,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:07.535Z"
+      "executedAt": "2026-12-11T06:25:35.420Z"
     },
     {
-      "testId": "TC-107",
+      "testId": "TC-106",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Form Structure",
       "priority": "P2 - Medium",
@@ -1779,12 +1763,12 @@
       "expectedResult": "#signup-confirm-password masked by default",
       "actualResult": "Verified #signup-confirm-password masked by default",
       "status": "PASS",
-      "durationMs": 30,
+      "durationMs": 19,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:07.562Z"
+      "executedAt": "2026-12-11T06:25:35.440Z"
     },
     {
-      "testId": "TC-108",
+      "testId": "TC-107",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Form Structure",
       "priority": "P2 - Medium",
@@ -1795,12 +1779,12 @@
       "expectedResult": "Terms checkbox starts unchecked",
       "actualResult": "Verified Terms checkbox starts unchecked",
       "status": "PASS",
-      "durationMs": 37,
+      "durationMs": 18,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:07.592Z"
+      "executedAt": "2026-12-11T06:25:35.459Z"
     },
     {
-      "testId": "TC-109",
+      "testId": "TC-108",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Form Structure",
       "priority": "P2 - Medium",
@@ -1811,12 +1795,12 @@
       "expectedResult": "Sign Up submit button enabled",
       "actualResult": "Verified Sign Up submit button enabled",
       "status": "PASS",
-      "durationMs": 29,
+      "durationMs": 16,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:07.629Z"
+      "executedAt": "2026-12-11T06:25:35.477Z"
     },
     {
-      "testId": "TC-110",
+      "testId": "TC-109",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Full Name Validation",
       "priority": "P1 - High",
@@ -1827,12 +1811,12 @@
       "expectedResult": "Name accepted cleanly without name-length error",
       "actualResult": "Accepted name \"An\" -> proceeded to Terms check",
       "status": "PASS",
-      "durationMs": 1766,
+      "durationMs": 1121,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:07.658Z"
+      "executedAt": "2026-12-11T06:25:35.493Z"
     },
     {
-      "testId": "TC-111",
+      "testId": "TC-110",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Full Name Validation",
       "priority": "P1 - High",
@@ -1843,12 +1827,12 @@
       "expectedResult": "Name accepted cleanly without name-length error",
       "actualResult": "Accepted name \"Priya Kumar\" -> proceeded to Terms check",
       "status": "PASS",
-      "durationMs": 1461,
+      "durationMs": 1119,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:09.424Z"
+      "executedAt": "2026-12-11T06:25:36.614Z"
     },
     {
-      "testId": "TC-112",
+      "testId": "TC-111",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Full Name Validation",
       "priority": "P1 - High",
@@ -1859,12 +1843,12 @@
       "expectedResult": "Name accepted cleanly without name-length error",
       "actualResult": "Accepted name \"Dr. Anand-Raj O'Neil\" -> proceeded to Terms check",
       "status": "PASS",
-      "durationMs": 1621,
+      "durationMs": 1184,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:10.885Z"
+      "executedAt": "2026-12-11T06:25:37.733Z"
     },
     {
-      "testId": "TC-113",
+      "testId": "TC-112",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Full Name Validation",
       "priority": "P1 - High",
@@ -1875,12 +1859,12 @@
       "expectedResult": "Name accepted cleanly without name-length error",
       "actualResult": "Accepted name \"செல்வி ராஜ்\" -> proceeded to Terms check",
       "status": "PASS",
-      "durationMs": 1463,
+      "durationMs": 1064,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:12.506Z"
+      "executedAt": "2026-12-11T06:25:38.917Z"
     },
     {
-      "testId": "TC-114",
+      "testId": "TC-113",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Full Name Validation",
       "priority": "P1 - High",
@@ -1891,12 +1875,12 @@
       "expectedResult": "Name accepted cleanly without name-length error",
       "actualResult": "Accepted name \"अमित शर्मा\" -> proceeded to Terms check",
       "status": "PASS",
-      "durationMs": 1338,
+      "durationMs": 1046,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:13.969Z"
+      "executedAt": "2026-12-11T06:25:39.981Z"
     },
     {
-      "testId": "TC-115",
+      "testId": "TC-114",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Full Name Validation",
       "priority": "P1 - High",
@@ -1907,12 +1891,12 @@
       "expectedResult": "Blocked because full name must be at least 2 characters",
       "actualResult": "Blocked: Please fill out this field.",
       "status": "PASS",
-      "durationMs": 1239,
+      "durationMs": 912,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:15.307Z"
+      "executedAt": "2026-12-11T06:25:41.027Z"
     },
     {
-      "testId": "TC-116",
+      "testId": "TC-115",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Full Name Validation",
       "priority": "P1 - High",
@@ -1923,12 +1907,12 @@
       "expectedResult": "Blocked because full name must be at least 2 characters",
       "actualResult": "Blocked: Please enter your full name (at least 2 characters).",
       "status": "PASS",
-      "durationMs": 1274,
+      "durationMs": 1022,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:16.546Z"
+      "executedAt": "2026-12-11T06:25:41.939Z"
     },
     {
-      "testId": "TC-117",
+      "testId": "TC-116",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Full Name Validation",
       "priority": "P1 - High",
@@ -1939,12 +1923,12 @@
       "expectedResult": "Blocked because full name must be at least 2 characters",
       "actualResult": "Blocked: Please enter your full name (at least 2 characters).",
       "status": "PASS",
-      "durationMs": 1472,
+      "durationMs": 954,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:17.820Z"
+      "executedAt": "2026-12-11T06:25:42.961Z"
     },
     {
-      "testId": "TC-118",
+      "testId": "TC-117",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Email Validation",
       "priority": "P1 - High",
@@ -1955,12 +1939,12 @@
       "expectedResult": "Passes email regex validation",
       "actualResult": "Email format accepted cleanly",
       "status": "PASS",
-      "durationMs": 1510,
+      "durationMs": 1130,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:20.293Z"
+      "executedAt": "2026-12-11T06:25:44.843Z"
     },
     {
-      "testId": "TC-119",
+      "testId": "TC-118",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Email Validation",
       "priority": "P1 - High",
@@ -1971,12 +1955,12 @@
       "expectedResult": "Rejected by email validation",
       "actualResult": "Blocked: Please fill out this field.",
       "status": "PASS",
-      "durationMs": 1650,
+      "durationMs": 961,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:21.803Z"
+      "executedAt": "2026-12-11T06:25:45.973Z"
     },
     {
-      "testId": "TC-120",
+      "testId": "TC-119",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Email Validation",
       "priority": "P1 - High",
@@ -1987,12 +1971,12 @@
       "expectedResult": "Rejected by email validation",
       "actualResult": "Blocked: Please include an '@' in the email address. 'notanemail' is missing an '@'.",
       "status": "PASS",
-      "durationMs": 1461,
+      "durationMs": 1023,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:23.453Z"
+      "executedAt": "2026-12-11T06:25:46.934Z"
     },
     {
-      "testId": "TC-121",
+      "testId": "TC-120",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Email Validation",
       "priority": "P1 - High",
@@ -2003,12 +1987,12 @@
       "expectedResult": "Rejected by email validation",
       "actualResult": "Blocked: Please enter a part following '@'. 'user@' is incomplete.",
       "status": "PASS",
-      "durationMs": 1364,
+      "durationMs": 974,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:24.914Z"
+      "executedAt": "2026-12-11T06:25:47.957Z"
     },
     {
-      "testId": "TC-122",
+      "testId": "TC-121",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Email Validation",
       "priority": "P1 - High",
@@ -2019,12 +2003,12 @@
       "expectedResult": "Rejected by email validation",
       "actualResult": "Blocked: Please enter a part followed by '@'. '@domain.com' is incomplete.",
       "status": "PASS",
-      "durationMs": 1449,
+      "durationMs": 1109,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:26.278Z"
+      "executedAt": "2026-12-11T06:25:48.931Z"
     },
     {
-      "testId": "TC-123",
+      "testId": "TC-122",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Email Validation",
       "priority": "P1 - High",
@@ -2035,12 +2019,12 @@
       "expectedResult": "Rejected by email validation",
       "actualResult": "Blocked: Please enter a valid email address.",
       "status": "PASS",
-      "durationMs": 1705,
+      "durationMs": 1105,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:27.727Z"
+      "executedAt": "2026-12-11T06:25:50.040Z"
     },
     {
-      "testId": "TC-124",
+      "testId": "TC-123",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Email Validation",
       "priority": "P1 - High",
@@ -2051,12 +2035,12 @@
       "expectedResult": "Rejected by email validation",
       "actualResult": "Blocked: A part followed by '@' should not contain the symbol ' '.",
       "status": "PASS",
-      "durationMs": 1363,
+      "durationMs": 972,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:29.432Z"
+      "executedAt": "2026-12-11T06:25:51.145Z"
     },
     {
-      "testId": "TC-125",
+      "testId": "TC-124",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Email Validation",
       "priority": "P1 - High",
@@ -2067,12 +2051,12 @@
       "expectedResult": "Rejected by email validation",
       "actualResult": "Blocked: Please accept the Terms of Service and Privacy Policy to proceed.",
       "status": "PASS",
-      "durationMs": 1285,
+      "durationMs": 963,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:30.795Z"
+      "executedAt": "2026-12-11T06:25:52.117Z"
     },
     {
-      "testId": "TC-126",
+      "testId": "TC-125",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Email Validation",
       "priority": "P1 - High",
@@ -2083,12 +2067,12 @@
       "expectedResult": "Rejected by email validation",
       "actualResult": "Blocked: '.' is used at a wrong position in 'domain..com'.",
       "status": "PASS",
-      "durationMs": 1333,
+      "durationMs": 1094,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:32.080Z"
+      "executedAt": "2026-12-11T06:25:53.080Z"
     },
     {
-      "testId": "TC-127",
+      "testId": "TC-126",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Email Validation",
       "priority": "P1 - High",
@@ -2099,12 +2083,12 @@
       "expectedResult": "Rejected by email validation",
       "actualResult": "Blocked: A part followed by '@' should not contain the symbol '<'.",
       "status": "PASS",
-      "durationMs": 1328,
+      "durationMs": 1010,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:33.413Z"
+      "executedAt": "2026-12-11T06:25:54.174Z"
     },
     {
-      "testId": "TC-128",
+      "testId": "TC-127",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2115,12 +2099,12 @@
       "expectedResult": "Phone passes length check (10-15 digits or blank)",
       "actualResult": "Accepted \"\" (len=0)",
       "status": "PASS",
-      "durationMs": 1392,
+      "durationMs": 1031,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:34.741Z"
+      "executedAt": "2026-12-11T06:25:55.184Z"
     },
     {
-      "testId": "TC-129",
+      "testId": "TC-128",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2131,12 +2115,12 @@
       "expectedResult": "Phone passes length check (10-15 digits or blank)",
       "actualResult": "Accepted \"9876543210\" (len=10)",
       "status": "PASS",
-      "durationMs": 1402,
+      "durationMs": 1089,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:36.133Z"
+      "executedAt": "2026-12-11T06:25:56.215Z"
     },
     {
-      "testId": "TC-130",
+      "testId": "TC-129",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2147,12 +2131,12 @@
       "expectedResult": "Phone passes length check (10-15 digits or blank)",
       "actualResult": "Accepted \"+919876543210\" (len=13)",
       "status": "PASS",
-      "durationMs": 1440,
+      "durationMs": 1062,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:37.535Z"
+      "executedAt": "2026-12-11T06:25:57.304Z"
     },
     {
-      "testId": "TC-131",
+      "testId": "TC-130",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2163,12 +2147,12 @@
       "expectedResult": "Phone passes length check (10-15 digits or blank)",
       "actualResult": "Accepted \"919876543210123\" (len=15)",
       "status": "PASS",
-      "durationMs": 1557,
+      "durationMs": 1090,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:38.975Z"
+      "executedAt": "2026-12-11T06:25:58.366Z"
     },
     {
-      "testId": "TC-132",
+      "testId": "TC-131",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2179,12 +2163,12 @@
       "expectedResult": "Phone passes length check (10-15 digits or blank)",
       "actualResult": "Accepted \"123456789012345\" (len=15)",
       "status": "PASS",
-      "durationMs": 1528,
+      "durationMs": 1177,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:40.532Z"
+      "executedAt": "2026-12-11T06:25:59.456Z"
     },
     {
-      "testId": "TC-133",
+      "testId": "TC-132",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2195,12 +2179,12 @@
       "expectedResult": "Displays 'Phone number must be 10 to 15 digits'",
       "actualResult": "Blocked: Phone number must be 10 to 15 digits (or leave it blank).",
       "status": "PASS",
-      "durationMs": 1351,
+      "durationMs": 1130,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:42.060Z"
+      "executedAt": "2026-12-11T06:26:00.633Z"
     },
     {
-      "testId": "TC-134",
+      "testId": "TC-133",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2211,12 +2195,12 @@
       "expectedResult": "Displays 'Phone number must be 10 to 15 digits'",
       "actualResult": "Blocked: Phone number must be 10 to 15 digits (or leave it blank).",
       "status": "PASS",
-      "durationMs": 1404,
+      "durationMs": 1171,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:43.411Z"
+      "executedAt": "2026-12-11T06:26:01.763Z"
     },
     {
-      "testId": "TC-135",
+      "testId": "TC-134",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2227,12 +2211,12 @@
       "expectedResult": "Displays 'Phone number must be 10 to 15 digits'",
       "actualResult": "Blocked: Phone number must be 10 to 15 digits (or leave it blank).",
       "status": "PASS",
-      "durationMs": 1454,
+      "durationMs": 1182,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:44.815Z"
+      "executedAt": "2026-12-11T06:26:02.934Z"
     },
     {
-      "testId": "TC-136",
+      "testId": "TC-135",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2243,12 +2227,12 @@
       "expectedResult": "Displays 'Phone number must be 10 to 15 digits'",
       "actualResult": "Blocked: Phone number must be 10 to 15 digits (or leave it blank).",
       "status": "PASS",
-      "durationMs": 1435,
+      "durationMs": 1100,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:46.269Z"
+      "executedAt": "2026-12-11T06:26:04.116Z"
     },
     {
-      "testId": "TC-137",
+      "testId": "TC-136",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2259,12 +2243,12 @@
       "expectedResult": "Displays 'Phone number must be 10 to 15 digits'",
       "actualResult": "Blocked: Phone number must be 10 to 15 digits (or leave it blank).",
       "status": "PASS",
-      "durationMs": 1551,
+      "durationMs": 1061,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:47.704Z"
+      "executedAt": "2026-12-11T06:26:05.216Z"
     },
     {
-      "testId": "TC-138",
+      "testId": "TC-137",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2275,12 +2259,12 @@
       "expectedResult": "Displays 'Phone number must be 10 to 15 digits'",
       "actualResult": "Blocked: Phone number must be 10 to 15 digits (or leave it blank).",
       "status": "PASS",
-      "durationMs": 1637,
+      "durationMs": 1132,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:49.255Z"
+      "executedAt": "2026-12-11T06:26:06.277Z"
     },
     {
-      "testId": "TC-139",
+      "testId": "TC-138",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Optional Phone Validation",
       "priority": "P1 - High",
@@ -2291,12 +2275,12 @@
       "expectedResult": "Displays 'Phone number must be 10 to 15 digits'",
       "actualResult": "Blocked: Phone number must be 10 to 15 digits (or leave it blank).",
       "status": "PASS",
-      "durationMs": 1631,
+      "durationMs": 1095,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:50.892Z"
+      "executedAt": "2026-12-11T06:26:07.409Z"
     },
     {
-      "testId": "TC-140",
+      "testId": "TC-139",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P1 - High",
@@ -2307,12 +2291,12 @@
       "expectedResult": "Label=\"Weak\", 8+=false, Upper=false, Num=false, Spec=false",
       "actualResult": "Meter=\"Weak\" [8+:false, A:false, 0:false, !:false]",
       "status": "PASS",
-      "durationMs": 273,
+      "durationMs": 188,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:52.523Z"
+      "executedAt": "2026-12-11T06:26:08.504Z"
     },
     {
-      "testId": "TC-141",
+      "testId": "TC-140",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P1 - High",
@@ -2323,12 +2307,12 @@
       "expectedResult": "Label=\"Weak\", 8+=false, Upper=false, Num=true, Spec=false",
       "actualResult": "Meter=\"Weak\" [8+:false, A:false, 0:true, !:false]",
       "status": "PASS",
-      "durationMs": 253,
+      "durationMs": 220,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:52.796Z"
+      "executedAt": "2026-12-11T06:26:08.692Z"
     },
     {
-      "testId": "TC-142",
+      "testId": "TC-141",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P1 - High",
@@ -2339,12 +2323,12 @@
       "expectedResult": "Label=\"Fair\", 8+=false, Upper=false, Num=true, Spec=false",
       "actualResult": "Meter=\"Fair\" [8+:false, A:false, 0:true, !:false]",
       "status": "PASS",
-      "durationMs": 298,
+      "durationMs": 236,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:53.049Z"
+      "executedAt": "2026-12-11T06:26:08.912Z"
     },
     {
-      "testId": "TC-143",
+      "testId": "TC-142",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P1 - High",
@@ -2355,12 +2339,12 @@
       "expectedResult": "Label=\"Fair\", 8+=true, Upper=false, Num=false, Spec=false",
       "actualResult": "Meter=\"Fair\" [8+:true, A:false, 0:false, !:false]",
       "status": "PASS",
-      "durationMs": 308,
+      "durationMs": 217,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:53.347Z"
+      "executedAt": "2026-12-11T06:26:09.148Z"
     },
     {
-      "testId": "TC-144",
+      "testId": "TC-143",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P1 - High",
@@ -2371,12 +2355,12 @@
       "expectedResult": "Label=\"Good\", 8+=true, Upper=true, Num=false, Spec=false",
       "actualResult": "Meter=\"Good\" [8+:true, A:true, 0:false, !:false]",
       "status": "PASS",
-      "durationMs": 294,
+      "durationMs": 185,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:53.655Z"
+      "executedAt": "2026-12-11T06:26:09.365Z"
     },
     {
-      "testId": "TC-145",
+      "testId": "TC-144",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P1 - High",
@@ -2387,12 +2371,12 @@
       "expectedResult": "Label=\"Good\", 8+=true, Upper=true, Num=true, Spec=false",
       "actualResult": "Meter=\"Good\" [8+:true, A:true, 0:true, !:false]",
       "status": "PASS",
-      "durationMs": 279,
+      "durationMs": 253,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:53.949Z"
+      "executedAt": "2026-12-11T06:26:09.550Z"
     },
     {
-      "testId": "TC-146",
+      "testId": "TC-145",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P1 - High",
@@ -2403,12 +2387,12 @@
       "expectedResult": "Label=\"Strong\", 8+=true, Upper=true, Num=true, Spec=true",
       "actualResult": "Meter=\"Strong\" [8+:true, A:true, 0:true, !:true]",
       "status": "PASS",
-      "durationMs": 276,
+      "durationMs": 264,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:54.228Z"
+      "executedAt": "2026-12-11T06:26:09.803Z"
     },
     {
-      "testId": "TC-147",
+      "testId": "TC-146",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P1 - High",
@@ -2419,12 +2403,12 @@
       "expectedResult": "Label=\"Good\", 8+=true, Upper=false, Num=true, Spec=true",
       "actualResult": "Meter=\"Good\" [8+:true, A:false, 0:true, !:true]",
       "status": "PASS",
-      "durationMs": 283,
+      "durationMs": 234,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:54.504Z"
+      "executedAt": "2026-12-11T06:26:10.067Z"
     },
     {
-      "testId": "TC-148",
+      "testId": "TC-147",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P1 - High",
@@ -2435,12 +2419,12 @@
       "expectedResult": "Label=\"Good\", 8+=true, Upper=true, Num=true, Spec=true",
       "actualResult": "Meter=\"Good\" [8+:true, A:true, 0:true, !:true]",
       "status": "PASS",
-      "durationMs": 362,
+      "durationMs": 195,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:54.787Z"
+      "executedAt": "2026-12-11T06:26:10.301Z"
     },
     {
-      "testId": "TC-149",
+      "testId": "TC-148",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P1 - High",
@@ -2451,12 +2435,12 @@
       "expectedResult": "Label=\"Strong\", 8+=true, Upper=true, Num=true, Spec=true",
       "actualResult": "Meter=\"Strong\" [8+:true, A:true, 0:true, !:true]",
       "status": "PASS",
-      "durationMs": 268,
+      "durationMs": 212,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:55.149Z"
+      "executedAt": "2026-12-11T06:26:10.496Z"
     },
     {
-      "testId": "TC-150",
+      "testId": "TC-149",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Password Strength Meter",
       "priority": "P2 - Medium",
@@ -2467,12 +2451,12 @@
       "expectedResult": "Strength meter unmounts cleanly on empty password",
       "actualResult": "Strength meter hidden when input cleared",
       "status": "PASS",
-      "durationMs": 181,
+      "durationMs": 160,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:55.417Z"
+      "executedAt": "2026-12-11T06:26:10.708Z"
     },
     {
-      "testId": "TC-151",
+      "testId": "TC-150",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Password Toggles",
       "priority": "P2 - Medium",
@@ -2483,12 +2467,12 @@
       "expectedResult": "Alternates type between password and text",
       "actualResult": "#signup-password show/hide toggle verified",
       "status": "PASS",
-      "durationMs": 418,
+      "durationMs": 388,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:55.598Z"
+      "executedAt": "2026-12-11T06:26:10.868Z"
     },
     {
-      "testId": "TC-152",
+      "testId": "TC-151",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Sign Up Password Toggles",
       "priority": "P2 - Medium",
@@ -2499,12 +2483,12 @@
       "expectedResult": "Confirm field alternates between password and text",
       "actualResult": "#signup-confirm-password show/hide toggle verified",
       "status": "PASS",
-      "durationMs": 554,
+      "durationMs": 306,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:56.016Z"
+      "executedAt": "2026-12-11T06:26:11.256Z"
     },
     {
-      "testId": "TC-153",
+      "testId": "TC-152",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Confirm Password Match",
       "priority": "P1 - High",
@@ -2515,12 +2499,12 @@
       "expectedResult": "'Does not match' displays next to Confirm Password label",
       "actualResult": "'Does not match' badge verified",
       "status": "PASS",
-      "durationMs": 602,
+      "durationMs": 518,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:56.570Z"
+      "executedAt": "2026-12-11T06:26:11.562Z"
     },
     {
-      "testId": "TC-154",
+      "testId": "TC-153",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Confirm Password Match",
       "priority": "P1 - High",
@@ -2531,12 +2515,12 @@
       "expectedResult": "'Matches' displays with emerald styling",
       "actualResult": "'Matches' green badge verified",
       "status": "PASS",
-      "durationMs": 209,
+      "durationMs": 140,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:57.172Z"
+      "executedAt": "2026-12-11T06:26:12.080Z"
     },
     {
-      "testId": "TC-155",
+      "testId": "TC-154",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Submit Guards",
       "priority": "P0 - Critical",
@@ -2547,12 +2531,12 @@
       "expectedResult": "Rejected by minLength=8 or 'at least 8 characters' toast",
       "actualResult": "Blocked: Please lengthen this text to 8 characters or more (you are currently using 6 characters).",
       "status": "PASS",
-      "durationMs": 1467,
+      "durationMs": 1002,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:57.381Z"
+      "executedAt": "2026-12-11T06:26:12.220Z"
     },
     {
-      "testId": "TC-156",
+      "testId": "TC-155",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Submit Guards",
       "priority": "P0 - Critical",
@@ -2563,12 +2547,12 @@
       "expectedResult": "'Passwords do not match' toast appears",
       "actualResult": "Blocked: Passwords do not match. Please verify your password confirmation.",
       "status": "PASS",
-      "durationMs": 965,
+      "durationMs": 578,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:58.848Z"
+      "executedAt": "2026-12-11T06:26:13.223Z"
     },
     {
-      "testId": "TC-157",
+      "testId": "TC-156",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Registration Submit Guards",
       "priority": "P0 - Critical",
@@ -2579,28 +2563,28 @@
       "expectedResult": "'Please accept the Terms of Service and Privacy Policy' error displayed",
       "actualResult": "Blocked: Please accept the Terms of Service and Privacy Policy to proceed.",
       "status": "PASS",
-      "durationMs": 575,
+      "durationMs": 593,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:05:59.813Z"
+      "executedAt": "2026-12-11T06:26:13.801Z"
     },
     {
-      "testId": "TC-158",
+      "testId": "TC-157",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Live Supabase Registration",
       "priority": "P0 - Critical",
       "title": "Valid Sign Up submits to Supabase Auth and renders verification or dashboard",
       "preconditions": "Web frontend running and reachable",
       "steps": "Reload /register -> Fill valid user -> Accept Terms -> Submit Sign Up -> Verify Supabase Auth response",
-      "testData": "meyyurai.e2e.1796357160388@gmail.com",
+      "testData": "meyyurai.e2e.1796970374394@gmail.com",
       "expectedResult": "Shows 'Verify Your Email Address' confirmation screen, redirects to /dashboard, or handles Supabase rate limit toast cleanly",
       "actualResult": "Handled Supabase registration response: Database error saving new user",
       "status": "PASS",
-      "durationMs": 4158,
+      "durationMs": 2618,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:06:00.388Z"
+      "executedAt": "2026-12-11T06:26:14.394Z"
     },
     {
-      "testId": "TC-159",
+      "testId": "TC-158",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Live Supabase Registration",
       "priority": "P1 - High",
@@ -2611,12 +2595,12 @@
       "expectedResult": "Either Proceed to Sign In CTA verified or session signed out cleanly",
       "actualResult": "Returned cleanly to /login after registration response",
       "status": "PASS",
-      "durationMs": 993,
+      "durationMs": 925,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:04.546Z"
+      "executedAt": "2026-12-11T06:26:17.012Z"
     },
     {
-      "testId": "TC-160",
+      "testId": "TC-159",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password UI",
       "priority": "P2 - Medium",
@@ -2627,12 +2611,12 @@
       "expectedResult": "Heading reads 'Reset Account Password'",
       "actualResult": "Verified h1",
       "status": "PASS",
-      "durationMs": 95,
+      "durationMs": 51,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:05.968Z"
+      "executedAt": "2026-12-11T06:26:18.231Z"
     },
     {
-      "testId": "TC-161",
+      "testId": "TC-160",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password UI",
       "priority": "P2 - Medium",
@@ -2643,12 +2627,12 @@
       "expectedResult": "Recovery email input uses type=email",
       "actualResult": "Verified #email",
       "status": "PASS",
-      "durationMs": 41,
+      "durationMs": 31,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:06.063Z"
+      "executedAt": "2026-12-11T06:26:18.282Z"
     },
     {
-      "testId": "TC-162",
+      "testId": "TC-161",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password UI",
       "priority": "P2 - Medium",
@@ -2659,12 +2643,12 @@
       "expectedResult": "Recovery email input is required",
       "actualResult": "Verified #email",
       "status": "PASS",
-      "durationMs": 39,
+      "durationMs": 22,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:06.104Z"
+      "executedAt": "2026-12-11T06:26:18.313Z"
     },
     {
-      "testId": "TC-163",
+      "testId": "TC-162",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password UI",
       "priority": "P2 - Medium",
@@ -2675,12 +2659,12 @@
       "expectedResult": "Recovery submit button label visible",
       "actualResult": "Verified form button[type=\"submit\"]",
       "status": "PASS",
-      "durationMs": 34,
+      "durationMs": 25,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:06.143Z"
+      "executedAt": "2026-12-11T06:26:18.335Z"
     },
     {
-      "testId": "TC-164",
+      "testId": "TC-163",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password UI",
       "priority": "P2 - Medium",
@@ -2691,12 +2675,12 @@
       "expectedResult": "Return to Sign In navigation link present",
       "actualResult": "Verified a[href=\"/login\"]",
       "status": "PASS",
-      "durationMs": 36,
+      "durationMs": 30,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:06.177Z"
+      "executedAt": "2026-12-11T06:26:18.360Z"
     },
     {
-      "testId": "TC-165",
+      "testId": "TC-164",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password Validation",
       "priority": "P1 - High",
@@ -2707,12 +2691,12 @@
       "expectedResult": "HTML5 validation or toast error blocks recovery link dispatch",
       "actualResult": "HTML5 blocked: Please fill out this field.",
       "status": "PASS",
-      "durationMs": 344,
+      "durationMs": 270,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:06.213Z"
+      "executedAt": "2026-12-11T06:26:18.390Z"
     },
     {
-      "testId": "TC-166",
+      "testId": "TC-165",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password Validation",
       "priority": "P1 - High",
@@ -2723,12 +2707,12 @@
       "expectedResult": "HTML5 validation or toast error blocks recovery link dispatch",
       "actualResult": "HTML5 blocked: Please include an '@' in the email address. 'bad' is missing an '@'.",
       "status": "PASS",
-      "durationMs": 423,
+      "durationMs": 313,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:06.557Z"
+      "executedAt": "2026-12-11T06:26:18.660Z"
     },
     {
-      "testId": "TC-167",
+      "testId": "TC-166",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password Validation",
       "priority": "P1 - High",
@@ -2739,12 +2723,12 @@
       "expectedResult": "HTML5 validation or toast error blocks recovery link dispatch",
       "actualResult": "HTML5 blocked: Please enter a part following '@'. 'user@' is incomplete.",
       "status": "PASS",
-      "durationMs": 467,
+      "durationMs": 341,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:06.980Z"
+      "executedAt": "2026-12-11T06:26:18.973Z"
     },
     {
-      "testId": "TC-168",
+      "testId": "TC-167",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password Validation",
       "priority": "P1 - High",
@@ -2755,12 +2739,12 @@
       "expectedResult": "HTML5 validation or toast error blocks recovery link dispatch",
       "actualResult": "HTML5 blocked: Please enter a part followed by '@'. '@domain.com' is incomplete.",
       "status": "PASS",
-      "durationMs": 542,
+      "durationMs": 393,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:07.447Z"
+      "executedAt": "2026-12-11T06:26:19.314Z"
     },
     {
-      "testId": "TC-169",
+      "testId": "TC-168",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password Validation",
       "priority": "P1 - High",
@@ -2771,12 +2755,12 @@
       "expectedResult": "HTML5 validation or toast error blocks recovery link dispatch",
       "actualResult": "HTML5 blocked: A part followed by '@' should not contain the symbol ' '.",
       "status": "PASS",
-      "durationMs": 502,
+      "durationMs": 390,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:07.989Z"
+      "executedAt": "2026-12-11T06:26:19.707Z"
     },
     {
-      "testId": "TC-170",
+      "testId": "TC-169",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password Validation",
       "priority": "P1 - High",
@@ -2787,12 +2771,12 @@
       "expectedResult": "HTML5 validation or toast error blocks recovery link dispatch",
       "actualResult": "HTML5 blocked: A part followed by '@' should not contain the symbol '<'.",
       "status": "PASS",
-      "durationMs": 491,
+      "durationMs": 421,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:08.491Z"
+      "executedAt": "2026-12-11T06:26:20.097Z"
     },
     {
-      "testId": "TC-171",
+      "testId": "TC-170",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password Navigation",
       "priority": "P1 - High",
@@ -2803,12 +2787,12 @@
       "expectedResult": "Navigates back to /login",
       "actualResult": "Returned cleanly to /login",
       "status": "PASS",
-      "durationMs": 177,
+      "durationMs": 124,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:08.982Z"
+      "executedAt": "2026-12-11T06:26:20.518Z"
     },
     {
-      "testId": "TC-172",
+      "testId": "TC-171",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Reset Password Navigation",
       "priority": "P1 - High",
@@ -2819,12 +2803,12 @@
       "expectedResult": "Link to /forgot-password rendered and navigable",
       "actualResult": "Navigated cleanly from /reset_password to /forgot-password",
       "status": "PASS",
-      "durationMs": 1196,
+      "durationMs": 998,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:09.159Z"
+      "executedAt": "2026-12-11T06:26:20.642Z"
     },
     {
-      "testId": "TC-173",
+      "testId": "TC-172",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Reset Password Navigation",
       "priority": "P2 - Medium",
@@ -2835,12 +2819,12 @@
       "expectedResult": "Navigates to /login",
       "actualResult": "Navigated cleanly from /reset_password to /login",
       "status": "PASS",
-      "durationMs": 1157,
+      "durationMs": 1058,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:10.355Z"
+      "executedAt": "2026-12-11T06:26:21.640Z"
     },
     {
-      "testId": "TC-174",
+      "testId": "TC-173",
       "suite": "Suite 4 - Sign Up & Recovery",
       "subFeature": "Forgot Password API Resilience",
       "priority": "P1 - High",
@@ -2851,12 +2835,12 @@
       "expectedResult": "Shows 'Recovery Link Sent' card OR clean toast message with spinner ending",
       "actualResult": "Displayed 'Recovery Link Sent' confirmation card",
       "status": "PASS",
-      "durationMs": 1439,
+      "durationMs": 1072,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:11.512Z"
+      "executedAt": "2026-12-11T06:26:22.698Z"
     },
     {
-      "testId": "TC-175",
+      "testId": "TC-174",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Switch (en)",
       "priority": "P1 - High",
@@ -2867,12 +2851,12 @@
       "expectedResult": "Button activates without JS error",
       "actualResult": "Switched UI to English (en)",
       "status": "PASS",
-      "durationMs": 148,
+      "durationMs": 145,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:13.945Z"
+      "executedAt": "2026-12-11T06:26:24.715Z"
     },
     {
-      "testId": "TC-176",
+      "testId": "TC-175",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Active Pill (en)",
       "priority": "P2 - Medium",
@@ -2883,12 +2867,12 @@
       "expectedResult": "Includes bg-teal-600 text-white",
       "actualResult": "Pill \"English\" highlighted active",
       "status": "PASS",
-      "durationMs": 14,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:14.093Z"
+      "executedAt": "2026-12-11T06:26:24.860Z"
     },
     {
-      "testId": "TC-177",
+      "testId": "TC-176",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "HTML lang Attribute (en)",
       "priority": "P2 - Medium",
@@ -2899,12 +2883,12 @@
       "expectedResult": "document.documentElement.lang === \"en\"",
       "actualResult": "<html lang=\"en\"> verified",
       "status": "PASS",
-      "durationMs": 15,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:14.107Z"
+      "executedAt": "2026-12-11T06:26:24.867Z"
     },
     {
-      "testId": "TC-178",
+      "testId": "TC-177",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Persistence (en)",
       "priority": "P1 - High",
@@ -2915,12 +2899,12 @@
       "expectedResult": "Value equals \"en\"",
       "actualResult": "localStorage meyyurai.lang=\"en\"",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 15,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:14.123Z"
+      "executedAt": "2026-12-11T06:26:24.874Z"
     },
     {
-      "testId": "TC-179",
+      "testId": "TC-178",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (en)",
       "priority": "P1 - High",
@@ -2931,12 +2915,12 @@
       "expectedResult": "Non-empty translated string (not 'auth.signIn')",
       "actualResult": "Sign In tab text: \"Sign In\"",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 12,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:14.134Z"
+      "executedAt": "2026-12-11T06:26:24.889Z"
     },
     {
-      "testId": "TC-180",
+      "testId": "TC-179",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (en)",
       "priority": "P1 - High",
@@ -2947,12 +2931,12 @@
       "expectedResult": "Non-empty translated string (not 'auth.signUp')",
       "actualResult": "Sign Up tab text: \"Create Account\"",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 15,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:14.143Z"
+      "executedAt": "2026-12-11T06:26:24.901Z"
     },
     {
-      "testId": "TC-181",
+      "testId": "TC-180",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Heading Translation (en)",
       "priority": "P1 - High",
@@ -2963,12 +2947,12 @@
       "expectedResult": "Non-empty localized greeting free of raw keys",
       "actualResult": "h1=\"Welcome Back\"",
       "status": "PASS",
-      "durationMs": 28,
+      "durationMs": 30,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:14.155Z"
+      "executedAt": "2026-12-11T06:26:24.916Z"
     },
     {
-      "testId": "TC-182",
+      "testId": "TC-181",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "OAuth CTA Translation (en)",
       "priority": "P2 - Medium",
@@ -2979,12 +2963,12 @@
       "expectedResult": "Non-empty label containing Google and no raw keys",
       "actualResult": "Google CTA=\"Continue with Google\"",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:14.183Z"
+      "executedAt": "2026-12-11T06:26:24.946Z"
     },
     {
-      "testId": "TC-183",
+      "testId": "TC-182",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Register Form Translation (en)",
       "priority": "P1 - High",
@@ -2995,12 +2979,12 @@
       "expectedResult": "Registration heading and Full Name label translated cleanly",
       "actualResult": "Register h1=\"Create Your Account\", Name=\"Full Name\"",
       "status": "PASS",
-      "durationMs": 147,
+      "durationMs": 112,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:14.193Z"
+      "executedAt": "2026-12-11T06:26:24.954Z"
     },
     {
-      "testId": "TC-184",
+      "testId": "TC-183",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Reload Persistence (en)",
       "priority": "P1 - High",
@@ -3011,12 +2995,12 @@
       "expectedResult": "App restores \"en\" cleanly on refresh",
       "actualResult": "Persisted across reload: lang=\"en\"",
       "status": "PASS",
-      "durationMs": 983,
+      "durationMs": 917,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:14.340Z"
+      "executedAt": "2026-12-11T06:26:25.066Z"
     },
     {
-      "testId": "TC-185",
+      "testId": "TC-184",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Switch (ta)",
       "priority": "P1 - High",
@@ -3027,12 +3011,12 @@
       "expectedResult": "Button activates without JS error",
       "actualResult": "Switched UI to தமிழ் (ta)",
       "status": "PASS",
-      "durationMs": 243,
+      "durationMs": 233,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:15.323Z"
+      "executedAt": "2026-12-11T06:26:25.983Z"
     },
     {
-      "testId": "TC-186",
+      "testId": "TC-185",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Active Pill (ta)",
       "priority": "P2 - Medium",
@@ -3043,12 +3027,12 @@
       "expectedResult": "Includes bg-teal-600 text-white",
       "actualResult": "Pill \"தமிழ்\" highlighted active",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:15.566Z"
+      "executedAt": "2026-12-11T06:26:26.216Z"
     },
     {
-      "testId": "TC-187",
+      "testId": "TC-186",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "HTML lang Attribute (ta)",
       "priority": "P2 - Medium",
@@ -3059,12 +3043,12 @@
       "expectedResult": "document.documentElement.lang === \"ta\"",
       "actualResult": "<html lang=\"ta\"> verified",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:15.576Z"
+      "executedAt": "2026-12-11T06:26:26.223Z"
     },
     {
-      "testId": "TC-188",
+      "testId": "TC-187",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Persistence (ta)",
       "priority": "P1 - High",
@@ -3075,12 +3059,12 @@
       "expectedResult": "Value equals \"ta\"",
       "actualResult": "localStorage meyyurai.lang=\"ta\"",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 5,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:15.586Z"
+      "executedAt": "2026-12-11T06:26:26.230Z"
     },
     {
-      "testId": "TC-189",
+      "testId": "TC-188",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (ta)",
       "priority": "P1 - High",
@@ -3091,12 +3075,12 @@
       "expectedResult": "Non-empty translated string (not 'auth.signIn')",
       "actualResult": "Sign In tab text: \"உள்நுழைய\"",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:15.598Z"
+      "executedAt": "2026-12-11T06:26:26.235Z"
     },
     {
-      "testId": "TC-190",
+      "testId": "TC-189",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (ta)",
       "priority": "P1 - High",
@@ -3107,12 +3091,12 @@
       "expectedResult": "Non-empty translated string (not 'auth.signUp')",
       "actualResult": "Sign Up tab text: \"கணக்கை உருவாக்கு\"",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:15.607Z"
+      "executedAt": "2026-12-11T06:26:26.241Z"
     },
     {
-      "testId": "TC-191",
+      "testId": "TC-190",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Heading Translation (ta)",
       "priority": "P1 - High",
@@ -3123,12 +3107,12 @@
       "expectedResult": "Non-empty localized greeting free of raw keys",
       "actualResult": "h1=\"மீண்டும் வரவேற்கிறோம்\"",
       "status": "PASS",
-      "durationMs": 37,
+      "durationMs": 23,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:15.615Z"
+      "executedAt": "2026-12-11T06:26:26.247Z"
     },
     {
-      "testId": "TC-192",
+      "testId": "TC-191",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "OAuth CTA Translation (ta)",
       "priority": "P2 - Medium",
@@ -3139,12 +3123,12 @@
       "expectedResult": "Non-empty label containing Google and no raw keys",
       "actualResult": "Google CTA=\"Google உடன் தொடரவும்\"",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:15.652Z"
+      "executedAt": "2026-12-11T06:26:26.270Z"
     },
     {
-      "testId": "TC-193",
+      "testId": "TC-192",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Register Form Translation (ta)",
       "priority": "P1 - High",
@@ -3155,12 +3139,12 @@
       "expectedResult": "Registration heading and Full Name label translated cleanly",
       "actualResult": "Register h1=\"உங்கள் கணக்கை உருவாக்கவும்\", Name=\"முழுப் பெயர்\"",
       "status": "PASS",
-      "durationMs": 115,
+      "durationMs": 94,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:15.662Z"
+      "executedAt": "2026-12-11T06:26:26.278Z"
     },
     {
-      "testId": "TC-194",
+      "testId": "TC-193",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Reload Persistence (ta)",
       "priority": "P1 - High",
@@ -3171,12 +3155,12 @@
       "expectedResult": "App restores \"ta\" cleanly on refresh",
       "actualResult": "Persisted across reload: lang=\"ta\"",
       "status": "PASS",
-      "durationMs": 948,
+      "durationMs": 889,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:15.777Z"
+      "executedAt": "2026-12-11T06:26:26.372Z"
     },
     {
-      "testId": "TC-195",
+      "testId": "TC-194",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Switch (hi)",
       "priority": "P1 - High",
@@ -3187,12 +3171,12 @@
       "expectedResult": "Button activates without JS error",
       "actualResult": "Switched UI to हिन्दी (hi)",
       "status": "PASS",
-      "durationMs": 210,
+      "durationMs": 185,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:16.726Z"
+      "executedAt": "2026-12-11T06:26:27.261Z"
     },
     {
-      "testId": "TC-196",
+      "testId": "TC-195",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Active Pill (hi)",
       "priority": "P2 - Medium",
@@ -3205,10 +3189,10 @@
       "status": "PASS",
       "durationMs": 9,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:16.936Z"
+      "executedAt": "2026-12-11T06:26:27.446Z"
     },
     {
-      "testId": "TC-197",
+      "testId": "TC-196",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "HTML lang Attribute (hi)",
       "priority": "P2 - Medium",
@@ -3221,10 +3205,10 @@
       "status": "PASS",
       "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:16.945Z"
+      "executedAt": "2026-12-11T06:26:27.455Z"
     },
     {
-      "testId": "TC-198",
+      "testId": "TC-197",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Persistence (hi)",
       "priority": "P1 - High",
@@ -3235,12 +3219,12 @@
       "expectedResult": "Value equals \"hi\"",
       "actualResult": "localStorage meyyurai.lang=\"hi\"",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:16.952Z"
+      "executedAt": "2026-12-11T06:26:27.463Z"
     },
     {
-      "testId": "TC-199",
+      "testId": "TC-198",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (hi)",
       "priority": "P1 - High",
@@ -3253,10 +3237,10 @@
       "status": "PASS",
       "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:16.960Z"
+      "executedAt": "2026-12-11T06:26:27.469Z"
     },
     {
-      "testId": "TC-200",
+      "testId": "TC-199",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (hi)",
       "priority": "P1 - High",
@@ -3267,12 +3251,12 @@
       "expectedResult": "Non-empty translated string (not 'auth.signUp')",
       "actualResult": "Sign Up tab text: \"खाता बनाएँ\"",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:16.968Z"
+      "executedAt": "2026-12-11T06:26:27.477Z"
     },
     {
-      "testId": "TC-201",
+      "testId": "TC-200",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Heading Translation (hi)",
       "priority": "P1 - High",
@@ -3283,12 +3267,12 @@
       "expectedResult": "Non-empty localized greeting free of raw keys",
       "actualResult": "h1=\"वापसी पर स्वागत है\"",
       "status": "PASS",
-      "durationMs": 41,
+      "durationMs": 20,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:16.976Z"
+      "executedAt": "2026-12-11T06:26:27.483Z"
     },
     {
-      "testId": "TC-202",
+      "testId": "TC-201",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "OAuth CTA Translation (hi)",
       "priority": "P2 - Medium",
@@ -3299,12 +3283,12 @@
       "expectedResult": "Non-empty label containing Google and no raw keys",
       "actualResult": "Google CTA=\"Google के साथ जारी रखें\"",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:17.017Z"
+      "executedAt": "2026-12-11T06:26:27.503Z"
     },
     {
-      "testId": "TC-203",
+      "testId": "TC-202",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Register Form Translation (hi)",
       "priority": "P1 - High",
@@ -3315,12 +3299,12 @@
       "expectedResult": "Registration heading and Full Name label translated cleanly",
       "actualResult": "Register h1=\"अपना खाता बनाएँ\", Name=\"पूरा नाम\"",
       "status": "PASS",
-      "durationMs": 130,
+      "durationMs": 88,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:17.030Z"
+      "executedAt": "2026-12-11T06:26:27.511Z"
     },
     {
-      "testId": "TC-204",
+      "testId": "TC-203",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Reload Persistence (hi)",
       "priority": "P1 - High",
@@ -3331,12 +3315,12 @@
       "expectedResult": "App restores \"hi\" cleanly on refresh",
       "actualResult": "Persisted across reload: lang=\"hi\"",
       "status": "PASS",
-      "durationMs": 1000,
+      "durationMs": 897,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:17.160Z"
+      "executedAt": "2026-12-11T06:26:27.599Z"
     },
     {
-      "testId": "TC-205",
+      "testId": "TC-204",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Switch (te)",
       "priority": "P1 - High",
@@ -3347,12 +3331,12 @@
       "expectedResult": "Button activates without JS error",
       "actualResult": "Switched UI to తెలుగు (te)",
       "status": "PASS",
-      "durationMs": 208,
+      "durationMs": 186,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:18.160Z"
+      "executedAt": "2026-12-11T06:26:28.496Z"
     },
     {
-      "testId": "TC-206",
+      "testId": "TC-205",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Active Pill (te)",
       "priority": "P2 - Medium",
@@ -3363,12 +3347,12 @@
       "expectedResult": "Includes bg-teal-600 text-white",
       "actualResult": "Pill \"తెలుగు\" highlighted active",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:18.368Z"
+      "executedAt": "2026-12-11T06:26:28.682Z"
     },
     {
-      "testId": "TC-207",
+      "testId": "TC-206",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "HTML lang Attribute (te)",
       "priority": "P2 - Medium",
@@ -3379,12 +3363,12 @@
       "expectedResult": "document.documentElement.lang === \"te\"",
       "actualResult": "<html lang=\"te\"> verified",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:18.379Z"
+      "executedAt": "2026-12-11T06:26:28.689Z"
     },
     {
-      "testId": "TC-208",
+      "testId": "TC-207",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Persistence (te)",
       "priority": "P1 - High",
@@ -3395,12 +3379,12 @@
       "expectedResult": "Value equals \"te\"",
       "actualResult": "localStorage meyyurai.lang=\"te\"",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:18.388Z"
+      "executedAt": "2026-12-11T06:26:28.697Z"
     },
     {
-      "testId": "TC-209",
+      "testId": "TC-208",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (te)",
       "priority": "P1 - High",
@@ -3411,12 +3395,12 @@
       "expectedResult": "Non-empty translated string (not 'auth.signIn')",
       "actualResult": "Sign In tab text: \"సైన్ ఇన్\"",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:18.397Z"
+      "executedAt": "2026-12-11T06:26:28.704Z"
     },
     {
-      "testId": "TC-210",
+      "testId": "TC-209",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (te)",
       "priority": "P1 - High",
@@ -3429,10 +3413,10 @@
       "status": "PASS",
       "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:18.406Z"
+      "executedAt": "2026-12-11T06:26:28.711Z"
     },
     {
-      "testId": "TC-211",
+      "testId": "TC-210",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Heading Translation (te)",
       "priority": "P1 - High",
@@ -3443,12 +3427,12 @@
       "expectedResult": "Non-empty localized greeting free of raw keys",
       "actualResult": "h1=\"తిరిగి స్వాగతం\"",
       "status": "PASS",
-      "durationMs": 26,
+      "durationMs": 22,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:18.413Z"
+      "executedAt": "2026-12-11T06:26:28.718Z"
     },
     {
-      "testId": "TC-212",
+      "testId": "TC-211",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "OAuth CTA Translation (te)",
       "priority": "P2 - Medium",
@@ -3459,12 +3443,12 @@
       "expectedResult": "Non-empty label containing Google and no raw keys",
       "actualResult": "Google CTA=\"Google తో కొనసాగండి\"",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:18.439Z"
+      "executedAt": "2026-12-11T06:26:28.740Z"
     },
     {
-      "testId": "TC-213",
+      "testId": "TC-212",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Register Form Translation (te)",
       "priority": "P1 - High",
@@ -3475,12 +3459,12 @@
       "expectedResult": "Registration heading and Full Name label translated cleanly",
       "actualResult": "Register h1=\"మీ ఖాతాను సృష్టించండి\", Name=\"పూర్తి పేరు\"",
       "status": "PASS",
-      "durationMs": 170,
+      "durationMs": 89,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:18.447Z"
+      "executedAt": "2026-12-11T06:26:28.747Z"
     },
     {
-      "testId": "TC-214",
+      "testId": "TC-213",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Reload Persistence (te)",
       "priority": "P1 - High",
@@ -3491,12 +3475,12 @@
       "expectedResult": "App restores \"te\" cleanly on refresh",
       "actualResult": "Persisted across reload: lang=\"te\"",
       "status": "PASS",
-      "durationMs": 957,
+      "durationMs": 901,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:18.617Z"
+      "executedAt": "2026-12-11T06:26:28.836Z"
     },
     {
-      "testId": "TC-215",
+      "testId": "TC-214",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Switch (kn)",
       "priority": "P1 - High",
@@ -3507,12 +3491,12 @@
       "expectedResult": "Button activates without JS error",
       "actualResult": "Switched UI to ಕನ್ನಡ (kn)",
       "status": "PASS",
-      "durationMs": 226,
+      "durationMs": 184,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:19.574Z"
+      "executedAt": "2026-12-11T06:26:29.737Z"
     },
     {
-      "testId": "TC-216",
+      "testId": "TC-215",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Active Pill (kn)",
       "priority": "P2 - Medium",
@@ -3523,12 +3507,12 @@
       "expectedResult": "Includes bg-teal-600 text-white",
       "actualResult": "Pill \"ಕನ್ನಡ\" highlighted active",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:19.800Z"
+      "executedAt": "2026-12-11T06:26:29.921Z"
     },
     {
-      "testId": "TC-217",
+      "testId": "TC-216",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "HTML lang Attribute (kn)",
       "priority": "P2 - Medium",
@@ -3539,12 +3523,12 @@
       "expectedResult": "document.documentElement.lang === \"kn\"",
       "actualResult": "<html lang=\"kn\"> verified",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:19.811Z"
+      "executedAt": "2026-12-11T06:26:29.928Z"
     },
     {
-      "testId": "TC-218",
+      "testId": "TC-217",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Persistence (kn)",
       "priority": "P1 - High",
@@ -3555,12 +3539,12 @@
       "expectedResult": "Value equals \"kn\"",
       "actualResult": "localStorage meyyurai.lang=\"kn\"",
       "status": "PASS",
-      "durationMs": 17,
+      "durationMs": 5,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:19.822Z"
+      "executedAt": "2026-12-11T06:26:29.934Z"
     },
     {
-      "testId": "TC-219",
+      "testId": "TC-218",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (kn)",
       "priority": "P1 - High",
@@ -3571,12 +3555,12 @@
       "expectedResult": "Non-empty translated string (not 'auth.signIn')",
       "actualResult": "Sign In tab text: \"ಸೈನ್ ಇನ್\"",
       "status": "PASS",
-      "durationMs": 15,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:19.839Z"
+      "executedAt": "2026-12-11T06:26:29.939Z"
     },
     {
-      "testId": "TC-220",
+      "testId": "TC-219",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (kn)",
       "priority": "P1 - High",
@@ -3587,12 +3571,12 @@
       "expectedResult": "Non-empty translated string (not 'auth.signUp')",
       "actualResult": "Sign Up tab text: \"ಖಾತೆ ರಚಿಸಿ\"",
       "status": "PASS",
-      "durationMs": 24,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:19.855Z"
+      "executedAt": "2026-12-11T06:26:29.945Z"
     },
     {
-      "testId": "TC-221",
+      "testId": "TC-220",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Heading Translation (kn)",
       "priority": "P1 - High",
@@ -3603,12 +3587,12 @@
       "expectedResult": "Non-empty localized greeting free of raw keys",
       "actualResult": "h1=\"ಮತ್ತೆ ಸ್ವಾಗತ\"",
       "status": "PASS",
-      "durationMs": 45,
+      "durationMs": 20,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:19.879Z"
+      "executedAt": "2026-12-11T06:26:29.952Z"
     },
     {
-      "testId": "TC-222",
+      "testId": "TC-221",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "OAuth CTA Translation (kn)",
       "priority": "P2 - Medium",
@@ -3619,12 +3603,12 @@
       "expectedResult": "Non-empty label containing Google and no raw keys",
       "actualResult": "Google CTA=\"Google ನೊಂದಿಗೆ ಮುಂದುವರಿಸಿ\"",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:19.924Z"
+      "executedAt": "2026-12-11T06:26:29.972Z"
     },
     {
-      "testId": "TC-223",
+      "testId": "TC-222",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Register Form Translation (kn)",
       "priority": "P1 - High",
@@ -3635,12 +3619,12 @@
       "expectedResult": "Registration heading and Full Name label translated cleanly",
       "actualResult": "Register h1=\"ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಚಿಸಿ\", Name=\"ಪೂರ್ಣ ಹೆಸರು\"",
       "status": "PASS",
-      "durationMs": 117,
+      "durationMs": 88,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:19.934Z"
+      "executedAt": "2026-12-11T06:26:29.979Z"
     },
     {
-      "testId": "TC-224",
+      "testId": "TC-223",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Reload Persistence (kn)",
       "priority": "P1 - High",
@@ -3651,12 +3635,12 @@
       "expectedResult": "App restores \"kn\" cleanly on refresh",
       "actualResult": "Persisted across reload: lang=\"kn\"",
       "status": "PASS",
-      "durationMs": 964,
+      "durationMs": 903,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:20.051Z"
+      "executedAt": "2026-12-11T06:26:30.067Z"
     },
     {
-      "testId": "TC-225",
+      "testId": "TC-224",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Switch (ml)",
       "priority": "P1 - High",
@@ -3667,12 +3651,12 @@
       "expectedResult": "Button activates without JS error",
       "actualResult": "Switched UI to മലയാളം (ml)",
       "status": "PASS",
-      "durationMs": 231,
+      "durationMs": 185,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:21.015Z"
+      "executedAt": "2026-12-11T06:26:30.970Z"
     },
     {
-      "testId": "TC-226",
+      "testId": "TC-225",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Active Pill (ml)",
       "priority": "P2 - Medium",
@@ -3683,12 +3667,12 @@
       "expectedResult": "Includes bg-teal-600 text-white",
       "actualResult": "Pill \"മലയാളം\" highlighted active",
       "status": "PASS",
-      "durationMs": 20,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:21.246Z"
+      "executedAt": "2026-12-11T06:26:31.155Z"
     },
     {
-      "testId": "TC-227",
+      "testId": "TC-226",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "HTML lang Attribute (ml)",
       "priority": "P2 - Medium",
@@ -3699,12 +3683,12 @@
       "expectedResult": "document.documentElement.lang === \"ml\"",
       "actualResult": "<html lang=\"ml\"> verified",
       "status": "PASS",
-      "durationMs": 17,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:21.266Z"
+      "executedAt": "2026-12-11T06:26:31.163Z"
     },
     {
-      "testId": "TC-228",
+      "testId": "TC-227",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Language Persistence (ml)",
       "priority": "P1 - High",
@@ -3715,12 +3699,12 @@
       "expectedResult": "Value equals \"ml\"",
       "actualResult": "localStorage meyyurai.lang=\"ml\"",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:21.283Z"
+      "executedAt": "2026-12-11T06:26:31.170Z"
     },
     {
-      "testId": "TC-229",
+      "testId": "TC-228",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (ml)",
       "priority": "P1 - High",
@@ -3731,12 +3715,12 @@
       "expectedResult": "Non-empty translated string (not 'auth.signIn')",
       "actualResult": "Sign In tab text: \"സൈൻ ഇൻ\"",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:21.296Z"
+      "executedAt": "2026-12-11T06:26:31.177Z"
     },
     {
-      "testId": "TC-230",
+      "testId": "TC-229",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Tab Translation (ml)",
       "priority": "P1 - High",
@@ -3747,12 +3731,12 @@
       "expectedResult": "Non-empty translated string (not 'auth.signUp')",
       "actualResult": "Sign Up tab text: \"അക്കൗണ്ട് സൃഷ്ടിക്കുക\"",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:21.309Z"
+      "executedAt": "2026-12-11T06:26:31.184Z"
     },
     {
-      "testId": "TC-231",
+      "testId": "TC-230",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Heading Translation (ml)",
       "priority": "P1 - High",
@@ -3763,12 +3747,12 @@
       "expectedResult": "Non-empty localized greeting free of raw keys",
       "actualResult": "h1=\"വീണ്ടും സ്വാഗതം\"",
       "status": "PASS",
-      "durationMs": 32,
+      "durationMs": 21,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:21.321Z"
+      "executedAt": "2026-12-11T06:26:31.191Z"
     },
     {
-      "testId": "TC-232",
+      "testId": "TC-231",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "OAuth CTA Translation (ml)",
       "priority": "P2 - Medium",
@@ -3779,12 +3763,12 @@
       "expectedResult": "Non-empty label containing Google and no raw keys",
       "actualResult": "Google CTA=\"Google-മായി തുടരുക\"",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:21.353Z"
+      "executedAt": "2026-12-11T06:26:31.213Z"
     },
     {
-      "testId": "TC-233",
+      "testId": "TC-232",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Register Form Translation (ml)",
       "priority": "P1 - High",
@@ -3795,12 +3779,12 @@
       "expectedResult": "Registration heading and Full Name label translated cleanly",
       "actualResult": "Register h1=\"നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കുക\", Name=\"പൂർണ്ണനാമം\"",
       "status": "PASS",
-      "durationMs": 146,
+      "durationMs": 94,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:21.365Z"
+      "executedAt": "2026-12-11T06:26:31.219Z"
     },
     {
-      "testId": "TC-234",
+      "testId": "TC-233",
       "suite": "Suite 5 - 6-Language i18n",
       "subFeature": "Reload Persistence (ml)",
       "priority": "P1 - High",
@@ -3811,12 +3795,12 @@
       "expectedResult": "App restores \"ml\" cleanly on refresh",
       "actualResult": "Persisted across reload: lang=\"ml\"",
       "status": "PASS",
-      "durationMs": 969,
+      "durationMs": 906,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:21.511Z"
+      "executedAt": "2026-12-11T06:26:31.313Z"
     },
     {
-      "testId": "TC-235",
+      "testId": "TC-234",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3827,12 +3811,12 @@
       "expectedResult": "Rejects unauthenticated user (401/403) with valid JSON",
       "actualResult": "HTTP 401 (JSON=true)",
       "status": "PASS",
-      "durationMs": 25,
+      "durationMs": 15,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.647Z"
+      "executedAt": "2026-12-11T06:26:33.276Z"
     },
     {
-      "testId": "TC-236",
+      "testId": "TC-235",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3843,12 +3827,12 @@
       "expectedResult": "Rejects unauthenticated user (401/403) with valid JSON",
       "actualResult": "HTTP 401 (JSON=true)",
       "status": "PASS",
-      "durationMs": 18,
+      "durationMs": 13,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.672Z"
+      "executedAt": "2026-12-11T06:26:33.291Z"
     },
     {
-      "testId": "TC-237",
+      "testId": "TC-236",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3859,12 +3843,12 @@
       "expectedResult": "Rejects unauthenticated user (401/403) with valid JSON",
       "actualResult": "HTTP 401 (JSON=true)",
       "status": "PASS",
-      "durationMs": 20,
+      "durationMs": 12,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.690Z"
+      "executedAt": "2026-12-11T06:26:33.304Z"
     },
     {
-      "testId": "TC-238",
+      "testId": "TC-237",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3875,12 +3859,12 @@
       "expectedResult": "Rejects unauthenticated user (401/403) with valid JSON",
       "actualResult": "HTTP 401 (JSON=true)",
       "status": "PASS",
-      "durationMs": 15,
+      "durationMs": 14,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.710Z"
+      "executedAt": "2026-12-11T06:26:33.316Z"
     },
     {
-      "testId": "TC-239",
+      "testId": "TC-238",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3891,12 +3875,12 @@
       "expectedResult": "Rejects unauthenticated user (401/403) with valid JSON",
       "actualResult": "HTTP 401 (JSON=true)",
       "status": "PASS",
-      "durationMs": 18,
+      "durationMs": 12,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.725Z"
+      "executedAt": "2026-12-11T06:26:33.330Z"
     },
     {
-      "testId": "TC-240",
+      "testId": "TC-239",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3907,12 +3891,12 @@
       "expectedResult": "Rejects unauthenticated user (401/403) with valid JSON",
       "actualResult": "HTTP 401 (JSON=true)",
       "status": "PASS",
-      "durationMs": 16,
+      "durationMs": 12,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.743Z"
+      "executedAt": "2026-12-11T06:26:33.342Z"
     },
     {
-      "testId": "TC-241",
+      "testId": "TC-240",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3923,12 +3907,12 @@
       "expectedResult": "Rejects unauthenticated user (401/403) with valid JSON",
       "actualResult": "HTTP 401 (JSON=true)",
       "status": "PASS",
-      "durationMs": 20,
+      "durationMs": 10,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.759Z"
+      "executedAt": "2026-12-11T06:26:33.354Z"
     },
     {
-      "testId": "TC-242",
+      "testId": "TC-241",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3939,12 +3923,12 @@
       "expectedResult": "Rejects unauthenticated user (401/403) with valid JSON",
       "actualResult": "HTTP 401 (JSON=true)",
       "status": "PASS",
-      "durationMs": 26,
+      "durationMs": 13,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.779Z"
+      "executedAt": "2026-12-11T06:26:33.365Z"
     },
     {
-      "testId": "TC-243",
+      "testId": "TC-242",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3955,12 +3939,12 @@
       "expectedResult": "Rejects unauthenticated user (401/403) with valid JSON",
       "actualResult": "HTTP 401 (JSON=true)",
       "status": "PASS",
-      "durationMs": 19,
+      "durationMs": 14,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.805Z"
+      "executedAt": "2026-12-11T06:26:33.378Z"
     },
     {
-      "testId": "TC-244",
+      "testId": "TC-243",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3973,10 +3957,10 @@
       "status": "PASS",
       "durationMs": 17,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.824Z"
+      "executedAt": "2026-12-11T06:26:33.392Z"
     },
     {
-      "testId": "TC-245",
+      "testId": "TC-244",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P0 - Critical",
@@ -3987,12 +3971,12 @@
       "expectedResult": "Rejects unauthenticated user (401/403) with valid JSON",
       "actualResult": "HTTP 401 (JSON=true)",
       "status": "PASS",
-      "durationMs": 16,
+      "durationMs": 12,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.841Z"
+      "executedAt": "2026-12-11T06:26:33.409Z"
     },
     {
-      "testId": "TC-246",
+      "testId": "TC-245",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P1 - High",
@@ -4003,12 +3987,12 @@
       "expectedResult": "Responds with valid JSON status (< 500)",
       "actualResult": "HTTP 200 (JSON=true)",
       "status": "PASS",
-      "durationMs": 23,
+      "durationMs": 31,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.857Z"
+      "executedAt": "2026-12-11T06:26:33.421Z"
     },
     {
-      "testId": "TC-247",
+      "testId": "TC-246",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P1 - High",
@@ -4019,12 +4003,12 @@
       "expectedResult": "Responds with valid JSON status (< 500)",
       "actualResult": "HTTP 400 (JSON=true)",
       "status": "PASS",
-      "durationMs": 17,
+      "durationMs": 16,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.880Z"
+      "executedAt": "2026-12-11T06:26:33.452Z"
     },
     {
-      "testId": "TC-248",
+      "testId": "TC-247",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "API Security Contract",
       "priority": "P1 - High",
@@ -4035,12 +4019,12 @@
       "expectedResult": "Responds with valid JSON status (< 500)",
       "actualResult": "HTTP 400 (JSON=true)",
       "status": "PASS",
-      "durationMs": 17,
+      "durationMs": 13,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:23.897Z"
+      "executedAt": "2026-12-11T06:26:33.468Z"
     },
     {
-      "testId": "TC-249",
+      "testId": "TC-248",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Open Redirect Guard",
       "priority": "P0 - Critical",
@@ -4049,14 +4033,14 @@
       "steps": "Navigate to /login?redirect=//evil.example.com -> Verify origin remains localhost",
       "testData": "//evil.example.com",
       "expectedResult": "Browser remains cleanly on localhost Meyyurai origin",
-      "actualResult": "Remained safely on origin http://localhost:8080",
+      "actualResult": "Remained safely on origin http://127.0.0.1:8080",
       "status": "PASS",
-      "durationMs": 1076,
+      "durationMs": 948,
       "routeUrl": "/login?redirect=%2F%2Fevil.example.com",
-      "executedAt": "2026-12-04T04:06:23.914Z"
+      "executedAt": "2026-12-11T06:26:33.481Z"
     },
     {
-      "testId": "TC-250",
+      "testId": "TC-249",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Open Redirect Guard",
       "priority": "P0 - Critical",
@@ -4065,14 +4049,14 @@
       "steps": "Navigate to /login?redirect=https://evil.example.com/phish -> Verify origin remains localhost",
       "testData": "https://evil.example.com/phish",
       "expectedResult": "Browser remains cleanly on localhost Meyyurai origin",
-      "actualResult": "Remained safely on origin http://localhost:8080",
+      "actualResult": "Remained safely on origin http://127.0.0.1:8080",
       "status": "PASS",
-      "durationMs": 981,
+      "durationMs": 915,
       "routeUrl": "/login?redirect=https%3A%2F%2Fevil.example.com%2Fphish",
-      "executedAt": "2026-12-04T04:06:24.990Z"
+      "executedAt": "2026-12-11T06:26:34.429Z"
     },
     {
-      "testId": "TC-251",
+      "testId": "TC-250",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Open Redirect Guard",
       "priority": "P0 - Critical",
@@ -4081,14 +4065,14 @@
       "steps": "Navigate to /login?redirect=javascript:alert(1) -> Verify origin remains localhost",
       "testData": "javascript:alert(1)",
       "expectedResult": "Browser remains cleanly on localhost Meyyurai origin",
-      "actualResult": "Remained safely on origin http://localhost:8080",
+      "actualResult": "Remained safely on origin http://127.0.0.1:8080",
       "status": "PASS",
-      "durationMs": 990,
+      "durationMs": 953,
       "routeUrl": "/login?redirect=javascript%3Aalert(1)",
-      "executedAt": "2026-12-04T04:06:25.971Z"
+      "executedAt": "2026-12-11T06:26:35.344Z"
     },
     {
-      "testId": "TC-252",
+      "testId": "TC-251",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Open Redirect Guard",
       "priority": "P0 - Critical",
@@ -4097,14 +4081,14 @@
       "steps": "Navigate to /login?redirect=http://169.254.169.254/latest -> Verify origin remains localhost",
       "testData": "http://169.254.169.254/latest",
       "expectedResult": "Browser remains cleanly on localhost Meyyurai origin",
-      "actualResult": "Remained safely on origin http://localhost:8080",
+      "actualResult": "Remained safely on origin http://127.0.0.1:8080",
       "status": "PASS",
-      "durationMs": 962,
+      "durationMs": 924,
       "routeUrl": "/login?redirect=http%3A%2F%2F169.254.169.254%2Flatest",
-      "executedAt": "2026-12-04T04:06:26.961Z"
+      "executedAt": "2026-12-11T06:26:36.297Z"
     },
     {
-      "testId": "TC-253",
+      "testId": "TC-252",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "XSS Input Safety",
       "priority": "P0 - Critical",
@@ -4115,12 +4099,12 @@
       "expectedResult": "Script payload is escaped and never executes",
       "actualResult": "Zero script execution; payload safely treated as text",
       "status": "PASS",
-      "durationMs": 1683,
+      "durationMs": 1370,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:27.923Z"
+      "executedAt": "2026-12-11T06:26:37.221Z"
     },
     {
-      "testId": "TC-254",
+      "testId": "TC-253",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "XSS Input Safety",
       "priority": "P0 - Critical",
@@ -4131,12 +4115,12 @@
       "expectedResult": "Script payload is escaped and never executes",
       "actualResult": "Zero script execution; payload safely treated as text",
       "status": "PASS",
-      "durationMs": 1602,
+      "durationMs": 1358,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:06:29.606Z"
+      "executedAt": "2026-12-11T06:26:38.591Z"
     },
     {
-      "testId": "TC-255",
+      "testId": "TC-254",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "XSS Input Safety",
       "priority": "P0 - Critical",
@@ -4147,12 +4131,12 @@
       "expectedResult": "Script payload is escaped and never executes",
       "actualResult": "Zero script execution; payload safely treated as text",
       "status": "PASS",
-      "durationMs": 690,
+      "durationMs": 525,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:31.208Z"
+      "executedAt": "2026-12-11T06:26:39.949Z"
     },
     {
-      "testId": "TC-256",
+      "testId": "TC-255",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "XSS Input Safety",
       "priority": "P0 - Critical",
@@ -4163,12 +4147,12 @@
       "expectedResult": "Script payload is escaped and never executes",
       "actualResult": "Zero script execution; payload safely treated as text",
       "status": "PASS",
-      "durationMs": 1338,
+      "durationMs": 1208,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:31.899Z"
+      "executedAt": "2026-12-11T06:26:40.474Z"
     },
     {
-      "testId": "TC-257",
+      "testId": "TC-256",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Credential Storage Hygiene",
       "priority": "P0 - Critical",
@@ -4179,12 +4163,12 @@
       "expectedResult": "No plaintext password or deprecated credential table found",
       "actualResult": "Verified clean localStorage (no \"meyyurai_local_users\")",
       "status": "PASS",
-      "durationMs": 14,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:33.237Z"
+      "executedAt": "2026-12-11T06:26:41.682Z"
     },
     {
-      "testId": "TC-258",
+      "testId": "TC-257",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Credential Storage Hygiene",
       "priority": "P0 - Critical",
@@ -4195,12 +4179,12 @@
       "expectedResult": "No plaintext password or deprecated credential table found",
       "actualResult": "Verified clean localStorage (no \"password\")",
       "status": "PASS",
-      "durationMs": 15,
+      "durationMs": 5,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:33.251Z"
+      "executedAt": "2026-12-11T06:26:41.689Z"
     },
     {
-      "testId": "TC-259",
+      "testId": "TC-258",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Credential Storage Hygiene",
       "priority": "P0 - Critical",
@@ -4211,12 +4195,12 @@
       "expectedResult": "No plaintext password or deprecated credential table found",
       "actualResult": "Verified clean localStorage (no \"WrongPass@999\")",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:33.266Z"
+      "executedAt": "2026-12-11T06:26:41.694Z"
     },
     {
-      "testId": "TC-260",
+      "testId": "TC-259",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Console Health Audit",
       "priority": "P1 - High",
@@ -4227,12 +4211,12 @@
       "expectedResult": "Zero uncaught JS runtime exceptions logged",
       "actualResult": "0 fatal console errors on /login",
       "status": "PASS",
-      "durationMs": 1163,
+      "durationMs": 1067,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:33.279Z"
+      "executedAt": "2026-12-11T06:26:41.700Z"
     },
     {
-      "testId": "TC-261",
+      "testId": "TC-260",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Console Health Audit",
       "priority": "P1 - High",
@@ -4243,12 +4227,12 @@
       "expectedResult": "Zero uncaught JS runtime exceptions logged",
       "actualResult": "0 fatal console errors on /register",
       "status": "PASS",
-      "durationMs": 1124,
+      "durationMs": 1088,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:06:34.442Z"
+      "executedAt": "2026-12-11T06:26:42.767Z"
     },
     {
-      "testId": "TC-262",
+      "testId": "TC-261",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Console Health Audit",
       "priority": "P1 - High",
@@ -4259,12 +4243,12 @@
       "expectedResult": "Zero uncaught JS runtime exceptions logged",
       "actualResult": "0 fatal console errors on /auth",
       "status": "PASS",
-      "durationMs": 1110,
+      "durationMs": 1087,
       "routeUrl": "/auth",
-      "executedAt": "2026-12-04T04:06:35.566Z"
+      "executedAt": "2026-12-11T06:26:43.855Z"
     },
     {
-      "testId": "TC-263",
+      "testId": "TC-262",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Console Health Audit",
       "priority": "P1 - High",
@@ -4275,12 +4259,12 @@
       "expectedResult": "Zero uncaught JS runtime exceptions logged",
       "actualResult": "0 fatal console errors on /forgot-password",
       "status": "PASS",
-      "durationMs": 483,
+      "durationMs": 431,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:36.676Z"
+      "executedAt": "2026-12-11T06:26:44.942Z"
     },
     {
-      "testId": "TC-264",
+      "testId": "TC-263",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Console Health Audit",
       "priority": "P1 - High",
@@ -4291,12 +4275,12 @@
       "expectedResult": "Zero uncaught JS runtime exceptions logged",
       "actualResult": "0 fatal console errors on /reset_password",
       "status": "PASS",
-      "durationMs": 1188,
+      "durationMs": 1111,
       "routeUrl": "/reset_password",
-      "executedAt": "2026-12-04T04:06:37.159Z"
+      "executedAt": "2026-12-11T06:26:45.373Z"
     },
     {
-      "testId": "TC-265",
+      "testId": "TC-264",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Wide)",
       "priority": "P1 - High",
@@ -4307,12 +4291,12 @@
       "expectedResult": "documentElement.scrollWidth <= window.innerWidth + 2",
       "actualResult": "No overflow (1887px <= 1902px)",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:39.353Z"
+      "executedAt": "2026-12-11T06:26:47.445Z"
     },
     {
-      "testId": "TC-266",
+      "testId": "TC-265",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Wide)",
       "priority": "P1 - High",
@@ -4323,12 +4307,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=448px cleanly inside 1902px",
       "status": "PASS",
-      "durationMs": 21,
+      "durationMs": 9,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:39.366Z"
+      "executedAt": "2026-12-11T06:26:47.453Z"
     },
     {
-      "testId": "TC-267",
+      "testId": "TC-266",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Wide)",
       "priority": "P1 - High",
@@ -4341,10 +4325,10 @@
       "status": "PASS",
       "durationMs": 9,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:39.387Z"
+      "executedAt": "2026-12-11T06:26:47.462Z"
     },
     {
-      "testId": "TC-268",
+      "testId": "TC-267",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Wide)",
       "priority": "P1 - High",
@@ -4355,12 +4339,12 @@
       "expectedResult": "Height >= 36px and fits horizontally",
       "actualResult": "Google button 448x44px OK",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:39.396Z"
+      "executedAt": "2026-12-11T06:26:47.471Z"
     },
     {
-      "testId": "TC-269",
+      "testId": "TC-268",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Wide)",
       "priority": "P1 - High",
@@ -4371,12 +4355,12 @@
       "expectedResult": "Button height >= 40px and width >= 180px",
       "actualResult": "Submit button 448x44px verified",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:39.404Z"
+      "executedAt": "2026-12-11T06:26:47.478Z"
     },
     {
-      "testId": "TC-270",
+      "testId": "TC-269",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Wide)",
       "priority": "P2 - Medium",
@@ -4387,12 +4371,12 @@
       "expectedResult": "Zero horizontal overflow in Register mode",
       "actualResult": "Register mode clean (1887px <= 1902px)",
       "status": "PASS",
-      "durationMs": 93,
+      "durationMs": 70,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:39.414Z"
+      "executedAt": "2026-12-11T06:26:47.485Z"
     },
     {
-      "testId": "TC-271",
+      "testId": "TC-270",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Standard)",
       "priority": "P1 - High",
@@ -4403,12 +4387,12 @@
       "expectedResult": "documentElement.scrollWidth <= window.innerWidth + 2",
       "actualResult": "No overflow (1407px <= 1422px)",
       "status": "PASS",
-      "durationMs": 15,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:40.502Z"
+      "executedAt": "2026-12-11T06:26:48.503Z"
     },
     {
-      "testId": "TC-272",
+      "testId": "TC-271",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Standard)",
       "priority": "P1 - High",
@@ -4419,12 +4403,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=448px cleanly inside 1422px",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:40.517Z"
+      "executedAt": "2026-12-11T06:26:48.510Z"
     },
     {
-      "testId": "TC-273",
+      "testId": "TC-272",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Standard)",
       "priority": "P1 - High",
@@ -4435,12 +4419,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=448px cleanly inside 1422px",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 5,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:40.528Z"
+      "executedAt": "2026-12-11T06:26:48.518Z"
     },
     {
-      "testId": "TC-274",
+      "testId": "TC-273",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Standard)",
       "priority": "P1 - High",
@@ -4451,12 +4435,12 @@
       "expectedResult": "Height >= 36px and fits horizontally",
       "actualResult": "Google button 448x44px OK",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:40.538Z"
+      "executedAt": "2026-12-11T06:26:48.523Z"
     },
     {
-      "testId": "TC-275",
+      "testId": "TC-274",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Standard)",
       "priority": "P1 - High",
@@ -4467,12 +4451,12 @@
       "expectedResult": "Button height >= 40px and width >= 180px",
       "actualResult": "Submit button 448x44px verified",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:40.547Z"
+      "executedAt": "2026-12-11T06:26:48.529Z"
     },
     {
-      "testId": "TC-276",
+      "testId": "TC-275",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Desktop Standard)",
       "priority": "P2 - Medium",
@@ -4483,12 +4467,12 @@
       "expectedResult": "Zero horizontal overflow in Register mode",
       "actualResult": "Register mode clean (1407px <= 1422px)",
       "status": "PASS",
-      "durationMs": 81,
+      "durationMs": 67,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:40.555Z"
+      "executedAt": "2026-12-11T06:26:48.535Z"
     },
     {
-      "testId": "TC-277",
+      "testId": "TC-276",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Laptop)",
       "priority": "P1 - High",
@@ -4499,12 +4483,12 @@
       "expectedResult": "documentElement.scrollWidth <= window.innerWidth + 2",
       "actualResult": "No overflow (1247px <= 1262px)",
       "status": "PASS",
-      "durationMs": 14,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:41.638Z"
+      "executedAt": "2026-12-11T06:26:49.536Z"
     },
     {
-      "testId": "TC-278",
+      "testId": "TC-277",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Laptop)",
       "priority": "P1 - High",
@@ -4515,12 +4499,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=448px cleanly inside 1262px",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 5,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:41.652Z"
+      "executedAt": "2026-12-11T06:26:49.542Z"
     },
     {
-      "testId": "TC-279",
+      "testId": "TC-278",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Laptop)",
       "priority": "P1 - High",
@@ -4531,12 +4515,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=448px cleanly inside 1262px",
       "status": "PASS",
-      "durationMs": 8,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:41.660Z"
+      "executedAt": "2026-12-11T06:26:49.547Z"
     },
     {
-      "testId": "TC-280",
+      "testId": "TC-279",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Laptop)",
       "priority": "P1 - High",
@@ -4547,12 +4531,12 @@
       "expectedResult": "Height >= 36px and fits horizontally",
       "actualResult": "Google button 448x44px OK",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 10,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:41.668Z"
+      "executedAt": "2026-12-11T06:26:49.554Z"
     },
     {
-      "testId": "TC-281",
+      "testId": "TC-280",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Laptop)",
       "priority": "P1 - High",
@@ -4563,12 +4547,12 @@
       "expectedResult": "Button height >= 40px and width >= 180px",
       "actualResult": "Submit button 448x44px verified",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:41.677Z"
+      "executedAt": "2026-12-11T06:26:49.564Z"
     },
     {
-      "testId": "TC-282",
+      "testId": "TC-281",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Laptop)",
       "priority": "P2 - Medium",
@@ -4579,12 +4563,12 @@
       "expectedResult": "Zero horizontal overflow in Register mode",
       "actualResult": "Register mode clean (1247px <= 1262px)",
       "status": "PASS",
-      "durationMs": 96,
+      "durationMs": 79,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:41.686Z"
+      "executedAt": "2026-12-11T06:26:49.572Z"
     },
     {
-      "testId": "TC-283",
+      "testId": "TC-282",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Tablet Portrait)",
       "priority": "P1 - High",
@@ -4595,12 +4579,12 @@
       "expectedResult": "documentElement.scrollWidth <= window.innerWidth + 2",
       "actualResult": "No overflow (735px <= 750px)",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:42.762Z"
+      "executedAt": "2026-12-11T06:26:50.579Z"
     },
     {
-      "testId": "TC-284",
+      "testId": "TC-283",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Tablet Portrait)",
       "priority": "P1 - High",
@@ -4611,12 +4595,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=318px cleanly inside 750px",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 5,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:42.773Z"
+      "executedAt": "2026-12-11T06:26:50.586Z"
     },
     {
-      "testId": "TC-285",
+      "testId": "TC-284",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Tablet Portrait)",
       "priority": "P1 - High",
@@ -4627,12 +4611,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=318px cleanly inside 750px",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:42.784Z"
+      "executedAt": "2026-12-11T06:26:50.591Z"
     },
     {
-      "testId": "TC-286",
+      "testId": "TC-285",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Tablet Portrait)",
       "priority": "P1 - High",
@@ -4643,12 +4627,12 @@
       "expectedResult": "Height >= 36px and fits horizontally",
       "actualResult": "Google button 318x44px OK",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:42.795Z"
+      "executedAt": "2026-12-11T06:26:50.598Z"
     },
     {
-      "testId": "TC-287",
+      "testId": "TC-286",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Tablet Portrait)",
       "priority": "P1 - High",
@@ -4659,12 +4643,12 @@
       "expectedResult": "Button height >= 40px and width >= 180px",
       "actualResult": "Submit button 318x44px verified",
       "status": "PASS",
-      "durationMs": 7,
+      "durationMs": 11,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:42.802Z"
+      "executedAt": "2026-12-11T06:26:50.604Z"
     },
     {
-      "testId": "TC-288",
+      "testId": "TC-287",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Tablet Portrait)",
       "priority": "P2 - Medium",
@@ -4675,12 +4659,12 @@
       "expectedResult": "Zero horizontal overflow in Register mode",
       "actualResult": "Register mode clean (735px <= 750px)",
       "status": "PASS",
-      "durationMs": 91,
+      "durationMs": 61,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:42.809Z"
+      "executedAt": "2026-12-11T06:26:50.615Z"
     },
     {
-      "testId": "TC-289",
+      "testId": "TC-288",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile iPhone)",
       "priority": "P1 - High",
@@ -4691,12 +4675,12 @@
       "expectedResult": "documentElement.scrollWidth <= window.innerWidth + 2",
       "actualResult": "No overflow (489px <= 504px)",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 9,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:44.235Z"
+      "executedAt": "2026-12-11T06:26:51.966Z"
     },
     {
-      "testId": "TC-290",
+      "testId": "TC-289",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile iPhone)",
       "priority": "P1 - High",
@@ -4707,12 +4691,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=366px cleanly inside 504px",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:44.247Z"
+      "executedAt": "2026-12-11T06:26:51.975Z"
     },
     {
-      "testId": "TC-291",
+      "testId": "TC-290",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile iPhone)",
       "priority": "P1 - High",
@@ -4723,12 +4707,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=366px cleanly inside 504px",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:44.257Z"
+      "executedAt": "2026-12-11T06:26:51.983Z"
     },
     {
-      "testId": "TC-292",
+      "testId": "TC-291",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile iPhone)",
       "priority": "P1 - High",
@@ -4739,12 +4723,12 @@
       "expectedResult": "Height >= 36px and fits horizontally",
       "actualResult": "Google button 366x44px OK",
       "status": "PASS",
-      "durationMs": 9,
+      "durationMs": 10,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:44.268Z"
+      "executedAt": "2026-12-11T06:26:51.990Z"
     },
     {
-      "testId": "TC-293",
+      "testId": "TC-292",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile iPhone)",
       "priority": "P1 - High",
@@ -4755,12 +4739,12 @@
       "expectedResult": "Button height >= 40px and width >= 180px",
       "actualResult": "Submit button 366x44px verified",
       "status": "PASS",
-      "durationMs": 11,
+      "durationMs": 9,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:44.277Z"
+      "executedAt": "2026-12-11T06:26:52.000Z"
     },
     {
-      "testId": "TC-294",
+      "testId": "TC-293",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile iPhone)",
       "priority": "P2 - Medium",
@@ -4771,12 +4755,12 @@
       "expectedResult": "Zero horizontal overflow in Register mode",
       "actualResult": "Register mode clean (489px <= 504px)",
       "status": "PASS",
-      "durationMs": 117,
+      "durationMs": 93,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:44.288Z"
+      "executedAt": "2026-12-11T06:26:52.009Z"
     },
     {
-      "testId": "TC-295",
+      "testId": "TC-294",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile Compact)",
       "priority": "P1 - High",
@@ -4787,12 +4771,12 @@
       "expectedResult": "documentElement.scrollWidth <= window.innerWidth + 2",
       "actualResult": "No overflow (489px <= 504px)",
       "status": "PASS",
-      "durationMs": 15,
+      "durationMs": 6,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:45.776Z"
+      "executedAt": "2026-12-11T06:26:53.385Z"
     },
     {
-      "testId": "TC-296",
+      "testId": "TC-295",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile Compact)",
       "priority": "P1 - High",
@@ -4803,12 +4787,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=366px cleanly inside 504px",
       "status": "PASS",
-      "durationMs": 13,
+      "durationMs": 8,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:45.791Z"
+      "executedAt": "2026-12-11T06:26:53.391Z"
     },
     {
-      "testId": "TC-297",
+      "testId": "TC-296",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile Compact)",
       "priority": "P1 - High",
@@ -4819,12 +4803,12 @@
       "expectedResult": "Width >= 180px and right <= viewport width",
       "actualResult": "Width=366px cleanly inside 504px",
       "status": "PASS",
-      "durationMs": 12,
+      "durationMs": 5,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:45.804Z"
+      "executedAt": "2026-12-11T06:26:53.399Z"
     },
     {
-      "testId": "TC-298",
+      "testId": "TC-297",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile Compact)",
       "priority": "P1 - High",
@@ -4835,12 +4819,12 @@
       "expectedResult": "Height >= 36px and fits horizontally",
       "actualResult": "Google button 366x44px OK",
       "status": "PASS",
-      "durationMs": 10,
+      "durationMs": 7,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:45.816Z"
+      "executedAt": "2026-12-11T06:26:53.404Z"
     },
     {
-      "testId": "TC-299",
+      "testId": "TC-298",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile Compact)",
       "priority": "P1 - High",
@@ -4851,12 +4835,12 @@
       "expectedResult": "Button height >= 40px and width >= 180px",
       "actualResult": "Submit button 366x44px verified",
       "status": "PASS",
-      "durationMs": 14,
+      "durationMs": 5,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:45.826Z"
+      "executedAt": "2026-12-11T06:26:53.411Z"
     },
     {
-      "testId": "TC-300",
+      "testId": "TC-299",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Responsive (Mobile Compact)",
       "priority": "P2 - Medium",
@@ -4867,12 +4851,12 @@
       "expectedResult": "Zero horizontal overflow in Register mode",
       "actualResult": "Register mode clean (489px <= 504px)",
       "status": "PASS",
-      "durationMs": 85,
+      "durationMs": 65,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:45.840Z"
+      "executedAt": "2026-12-11T06:26:53.416Z"
     },
     {
-      "testId": "TC-301",
+      "testId": "TC-300",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Load Performance SLA",
       "priority": "P2 - Medium",
@@ -4881,14 +4865,14 @@
       "steps": "Time navigation + waitForAppReady on /login",
       "testData": "N/A",
       "expectedResult": "Render duration < 5000ms",
-      "actualResult": "Loaded cleanly in 972ms",
+      "actualResult": "Loaded cleanly in 953ms",
       "status": "PASS",
-      "durationMs": 980,
+      "durationMs": 958,
       "routeUrl": "/login",
-      "executedAt": "2026-12-04T04:06:45.962Z"
+      "executedAt": "2026-12-11T06:26:53.512Z"
     },
     {
-      "testId": "TC-302",
+      "testId": "TC-301",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Load Performance SLA",
       "priority": "P2 - Medium",
@@ -4897,14 +4881,14 @@
       "steps": "Time navigation + waitForAppReady on /register",
       "testData": "N/A",
       "expectedResult": "Render duration < 5000ms",
-      "actualResult": "Loaded cleanly in 953ms",
+      "actualResult": "Loaded cleanly in 931ms",
       "status": "PASS",
-      "durationMs": 962,
+      "durationMs": 936,
       "routeUrl": "/register",
-      "executedAt": "2026-12-04T04:06:46.942Z"
+      "executedAt": "2026-12-11T06:26:54.470Z"
     },
     {
-      "testId": "TC-303",
+      "testId": "TC-302",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Load Performance SLA",
       "priority": "P2 - Medium",
@@ -4913,14 +4897,14 @@
       "steps": "Time navigation + waitForAppReady on /auth",
       "testData": "N/A",
       "expectedResult": "Render duration < 5000ms",
-      "actualResult": "Loaded cleanly in 987ms",
+      "actualResult": "Loaded cleanly in 945ms",
       "status": "PASS",
-      "durationMs": 992,
+      "durationMs": 948,
       "routeUrl": "/auth",
-      "executedAt": "2026-12-04T04:06:47.904Z"
+      "executedAt": "2026-12-11T06:26:55.406Z"
     },
     {
-      "testId": "TC-304",
+      "testId": "TC-303",
       "suite": "Suite 6 - Security, API & Responsive",
       "subFeature": "Load Performance SLA",
       "priority": "P2 - Medium",
@@ -4929,14 +4913,14 @@
       "steps": "Time navigation + waitForAppReady on /forgot-password",
       "testData": "N/A",
       "expectedResult": "Render duration < 5000ms",
-      "actualResult": "Loaded cleanly in 351ms",
+      "actualResult": "Loaded cleanly in 306ms",
       "status": "PASS",
-      "durationMs": 356,
+      "durationMs": 321,
       "routeUrl": "/forgot-password",
-      "executedAt": "2026-12-04T04:06:48.896Z"
+      "executedAt": "2026-12-11T06:26:56.355Z"
     },
     {
-      "testId": "TC-305",
+      "testId": "TC-304",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Dashboard",
       "priority": "P1 - High",
@@ -4949,26 +4933,26 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/dashboard",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-306",
+      "testId": "TC-305",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Desktop Nav",
       "priority": "P1 - High",
-      "title": "Desktop navigation renders all 9 primary module links",
+      "title": "Desktop navigation renders all 8 primary module links",
       "preconditions": "Verified user session active",
       "steps": "Sign in -> Navigate to /dashboard -> Assert feature behavior",
       "testData": "N/A",
-      "expectedResult": "Desktop navigation renders all 9 primary module links",
+      "expectedResult": "Desktop navigation renders all 8 primary module links",
       "actualResult": "Blocked: Set MEYYURAI_TEST_EMAIL and MEYYURAI_TEST_PASSWORD (verified account) to run post-login browser assertions.",
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/dashboard",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-307",
+      "testId": "TC-306",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "AI Assistant",
       "priority": "P1 - High",
@@ -4981,10 +4965,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/assistant",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-308",
+      "testId": "TC-307",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "AI Assistant",
       "priority": "P1 - High",
@@ -4997,10 +4981,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/assistant",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-309",
+      "testId": "TC-308",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Legal Knowledge",
       "priority": "P1 - High",
@@ -5013,10 +4997,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/legal",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-310",
+      "testId": "TC-309",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Rights & Schemes",
       "priority": "P1 - High",
@@ -5029,10 +5013,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/rights",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-311",
+      "testId": "TC-310",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Rights Search",
       "priority": "P1 - High",
@@ -5045,10 +5029,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/rights",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-312",
+      "testId": "TC-311",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Search Laws",
       "priority": "P1 - High",
@@ -5061,10 +5045,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/search",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-313",
+      "testId": "TC-312",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Complaints List",
       "priority": "P1 - High",
@@ -5077,10 +5061,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/complaints",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-314",
+      "testId": "TC-313",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Complaint Wizard",
       "priority": "P1 - High",
@@ -5093,26 +5077,26 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/complaints/create",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-315",
+      "testId": "TC-314",
       "suite": "Suite 7 - Authenticated E2E",
-      "subFeature": "Evidence Vault",
+      "subFeature": "Complaint Supporting Evidence",
       "priority": "P1 - High",
-      "title": "Evidence Vault renders upload form and file selector",
+      "title": "Complaints Generator includes optional supporting evidence & 60s video limit",
       "preconditions": "Verified user session active",
-      "steps": "Sign in -> Navigate to /evidence -> Assert feature behavior",
+      "steps": "Sign in -> Navigate to /complaints/create -> Assert feature behavior",
       "testData": "N/A",
-      "expectedResult": "Evidence Vault renders upload form and file selector",
+      "expectedResult": "Complaints Generator includes optional supporting evidence & 60s video limit",
       "actualResult": "Blocked: Set MEYYURAI_TEST_EMAIL and MEYYURAI_TEST_PASSWORD (verified account) to run post-login browser assertions.",
       "status": "BLOCKED",
       "durationMs": 0,
-      "routeUrl": "/evidence",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "routeUrl": "/complaints/create",
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-316",
+      "testId": "TC-315",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Emergency Help",
       "priority": "P1 - High",
@@ -5125,10 +5109,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/emergency",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-317",
+      "testId": "TC-316",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Emergency Help",
       "priority": "P1 - High",
@@ -5141,10 +5125,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/emergency",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-318",
+      "testId": "TC-317",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Emergency Help",
       "priority": "P1 - High",
@@ -5157,10 +5141,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/emergency",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-319",
+      "testId": "TC-318",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Emergency Help",
       "priority": "P1 - High",
@@ -5173,10 +5157,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/emergency",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-320",
+      "testId": "TC-319",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Emergency Help",
       "priority": "P1 - High",
@@ -5189,10 +5173,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/emergency",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-321",
+      "testId": "TC-320",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Emergency Map",
       "priority": "P1 - High",
@@ -5205,10 +5189,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/emergency",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-322",
+      "testId": "TC-321",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Profile",
       "priority": "P1 - High",
@@ -5221,10 +5205,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/profile",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-323",
+      "testId": "TC-322",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Profile",
       "priority": "P1 - High",
@@ -5237,74 +5221,26 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/profile",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
+    },
+    {
+      "testId": "TC-323",
+      "suite": "Suite 7 - Authenticated E2E",
+      "subFeature": "Profile Language",
+      "priority": "P1 - High",
+      "title": "Profile page includes language selector with native script",
+      "preconditions": "Verified user session active",
+      "steps": "Sign in -> Navigate to /profile -> Assert feature behavior",
+      "testData": "N/A",
+      "expectedResult": "Profile page includes language selector with native script",
+      "actualResult": "Blocked: Set MEYYURAI_TEST_EMAIL and MEYYURAI_TEST_PASSWORD (verified account) to run post-login browser assertions.",
+      "status": "BLOCKED",
+      "durationMs": 0,
+      "routeUrl": "/profile",
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
       "testId": "TC-324",
-      "suite": "Suite 7 - Authenticated E2E",
-      "subFeature": "Settings",
-      "priority": "P1 - High",
-      "title": "Settings page renders all 6 language preference cards",
-      "preconditions": "Verified user session active",
-      "steps": "Sign in -> Navigate to /settings -> Assert feature behavior",
-      "testData": "N/A",
-      "expectedResult": "Settings page renders all 6 language preference cards",
-      "actualResult": "Blocked: Set MEYYURAI_TEST_EMAIL and MEYYURAI_TEST_PASSWORD (verified account) to run post-login browser assertions.",
-      "status": "BLOCKED",
-      "durationMs": 0,
-      "routeUrl": "/settings",
-      "executedAt": "2026-12-04T04:06:49.254Z"
-    },
-    {
-      "testId": "TC-325",
-      "suite": "Suite 7 - Authenticated E2E",
-      "subFeature": "Settings i18n",
-      "priority": "P1 - High",
-      "title": "Selecting Hindi in Settings updates Desktop Nav labels live",
-      "preconditions": "Verified user session active",
-      "steps": "Sign in -> Navigate to /settings -> Assert feature behavior",
-      "testData": "N/A",
-      "expectedResult": "Selecting Hindi in Settings updates Desktop Nav labels live",
-      "actualResult": "Blocked: Set MEYYURAI_TEST_EMAIL and MEYYURAI_TEST_PASSWORD (verified account) to run post-login browser assertions.",
-      "status": "BLOCKED",
-      "durationMs": 0,
-      "routeUrl": "/settings",
-      "executedAt": "2026-12-04T04:06:49.254Z"
-    },
-    {
-      "testId": "TC-326",
-      "suite": "Suite 7 - Authenticated E2E",
-      "subFeature": "Settings i18n",
-      "priority": "P1 - High",
-      "title": "Selecting Tamil in Settings updates Desktop Nav labels live",
-      "preconditions": "Verified user session active",
-      "steps": "Sign in -> Navigate to /settings -> Assert feature behavior",
-      "testData": "N/A",
-      "expectedResult": "Selecting Tamil in Settings updates Desktop Nav labels live",
-      "actualResult": "Blocked: Set MEYYURAI_TEST_EMAIL and MEYYURAI_TEST_PASSWORD (verified account) to run post-login browser assertions.",
-      "status": "BLOCKED",
-      "durationMs": 0,
-      "routeUrl": "/settings",
-      "executedAt": "2026-12-04T04:06:49.254Z"
-    },
-    {
-      "testId": "TC-327",
-      "suite": "Suite 7 - Authenticated E2E",
-      "subFeature": "Settings i18n",
-      "priority": "P1 - High",
-      "title": "Restoring English in Settings updates Desktop Nav back to English",
-      "preconditions": "Verified user session active",
-      "steps": "Sign in -> Navigate to /settings -> Assert feature behavior",
-      "testData": "N/A",
-      "expectedResult": "Restoring English in Settings updates Desktop Nav back to English",
-      "actualResult": "Blocked: Set MEYYURAI_TEST_EMAIL and MEYYURAI_TEST_PASSWORD (verified account) to run post-login browser assertions.",
-      "status": "BLOCKED",
-      "durationMs": 0,
-      "routeUrl": "/settings",
-      "executedAt": "2026-12-04T04:06:49.254Z"
-    },
-    {
-      "testId": "TC-328",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Emergency Ambulance",
       "priority": "P1 - High",
@@ -5317,10 +5253,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/emergency",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-329",
+      "testId": "TC-325",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Emergency Fire",
       "priority": "P1 - High",
@@ -5333,10 +5269,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/emergency",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-330",
+      "testId": "TC-326",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Emergency Railway",
       "priority": "P1 - High",
@@ -5349,10 +5285,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/emergency",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-331",
+      "testId": "TC-327",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Rights Category",
       "priority": "P1 - High",
@@ -5365,10 +5301,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/rights/women",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-332",
+      "testId": "TC-328",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Rights Category",
       "priority": "P1 - High",
@@ -5381,10 +5317,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/rights/cyber",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-333",
+      "testId": "TC-329",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Rights Category",
       "priority": "P1 - High",
@@ -5397,10 +5333,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/rights/employee",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-334",
+      "testId": "TC-330",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Rights Category",
       "priority": "P1 - High",
@@ -5413,10 +5349,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/rights/consumer",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-335",
+      "testId": "TC-331",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Rights Category",
       "priority": "P1 - High",
@@ -5429,10 +5365,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/rights/traffic",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-336",
+      "testId": "TC-332",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Resources",
       "priority": "P1 - High",
@@ -5445,10 +5381,10 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/resources",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-337",
+      "testId": "TC-333",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Onboarding",
       "priority": "P1 - High",
@@ -5461,26 +5397,26 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/onboarding",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-338",
+      "testId": "TC-334",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Sign Out",
       "priority": "P1 - High",
       "title": "Clicking Sign Out clears session and redirects to /login",
       "preconditions": "Verified user session active",
-      "steps": "Sign in -> Navigate to /settings -> Assert feature behavior",
+      "steps": "Sign in -> Navigate to /profile -> Assert feature behavior",
       "testData": "N/A",
       "expectedResult": "Clicking Sign Out clears session and redirects to /login",
       "actualResult": "Blocked: Set MEYYURAI_TEST_EMAIL and MEYYURAI_TEST_PASSWORD (verified account) to run post-login browser assertions.",
       "status": "BLOCKED",
       "durationMs": 0,
-      "routeUrl": "/settings",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "routeUrl": "/profile",
+      "executedAt": "2026-12-11T06:26:56.677Z"
     },
     {
-      "testId": "TC-339",
+      "testId": "TC-335",
       "suite": "Suite 7 - Authenticated E2E",
       "subFeature": "Post-Logout Guard",
       "priority": "P1 - High",
@@ -5493,7 +5429,7 @@
       "status": "BLOCKED",
       "durationMs": 0,
       "routeUrl": "/dashboard",
-      "executedAt": "2026-12-04T04:06:49.254Z"
+      "executedAt": "2026-12-11T06:26:56.677Z"
     }
   ]
 }

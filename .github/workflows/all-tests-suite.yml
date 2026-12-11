@@ -47,7 +47,9 @@ jobs:
         uses: browser-actions/setup-chrome@v1
 
       - name: Install Frontend & Test Dependencies
-        run: npm ci --prefix frontend
+        run: |
+          npm ci --prefix frontend --ignore-scripts
+          npm rebuild --prefix frontend esbuild
 
       - name: Start Meyyurai Web Frontend & Run Selenium Suite
         env:
@@ -108,7 +110,9 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install Test Dependencies
-        run: npm ci --prefix frontend
+        run: |
+          npm ci --prefix frontend --ignore-scripts
+          npm rebuild --prefix frontend esbuild
 
       - name: Run Appium Mobile E2E Suite & Generate Excel Report
         env:
@@ -152,7 +156,8 @@ jobs:
 
       - name: Install Frontend & Backend Dependencies
         run: |
-          npm ci --prefix frontend
+          npm ci --prefix frontend --ignore-scripts
+          npm rebuild --prefix frontend esbuild
           if [ -f "backend/requirements.txt" ]; then
             python -m pip install -r backend/requirements.txt
           fi
@@ -229,7 +234,8 @@ jobs:
 
       - name: Install Dependencies & Python Audit Tools
         run: |
-          npm ci --prefix frontend
+          npm ci --prefix frontend --ignore-scripts
+          npm rebuild --prefix frontend esbuild
           python -m pip install --upgrade pip pip-audit
           if [ -f "backend/requirements.txt" ]; then
             python -m pip install -r backend/requirements.txt
@@ -252,7 +258,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run Trivy Vulnerability & Misconfig Scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.35.0
         continue-on-error: true
         with:
           scan-type: "fs"
