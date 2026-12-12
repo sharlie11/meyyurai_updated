@@ -188,13 +188,16 @@ function buildSecurityTestCases(scan) {
       "Endpoint Audit"
     );
 
+    const hasHeaderGap = hasFinding("SEC-013") || hasFinding("SEC-015");
     addTc(
       "Endpoint Security Headers & CORS",
       target,
       `Verify CORS & browser defense headers on ${target}`,
       "Restricted CORS origin allowlist + X-Content-Type-Options / CSP present",
-      "Sets Access-Control-Allow-Origin: * and omits X-Content-Type-Options / CSP / X-Frame-Options",
-      "FAIL",
+      hasHeaderGap
+        ? "Sets Access-Control-Allow-Origin: * or omits X-Content-Type-Options / CSP / X-Frame-Options"
+        : "Enforces X-Content-Type-Options, X-Frame-Options, Referrer-Policy, CSP & non-wildcard CORS",
+      hasHeaderGap ? "FAIL" : "PASS",
       "Medium",
       "Endpoint Audit"
     );

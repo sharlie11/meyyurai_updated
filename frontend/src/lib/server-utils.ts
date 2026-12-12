@@ -42,9 +42,12 @@ const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
  */
 export const JSON_HEADERS = {
   "Content-Type": "application/json",
-  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
 };
 
 let ephemeralDevEncryptionKey: string | null = null;

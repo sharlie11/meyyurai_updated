@@ -511,7 +511,8 @@ function runSastRules() {
     impact: "Unauthorized disclosure of internal system configuration keys/values and potential cross-session AI conversation context injection (IDOR) if session UUIDs leak.",
     recommendedFix: "Require authenticateRequest() + admin role or explicit public-key allowlist on GET /api/settings, restrict /api/ai/metrics to admin, and enforce .eq('user_id', dbUserId) on authenticated AI session lookups.",
   }, () => {
-    const vulnerable = /handleSettingsRoutes[\s\S]*if \(method === "GET"\)[\s\S]*from\("system_settings"\)/.test(nitroApi);
+    const hasSettingsAuth = /handleSettingsRoutes[\s\S]{0,450}checkAdminPrivilege[\s\S]{0,300}if \(method === "GET"\)/.test(nitroApi);
+    const vulnerable = !hasSettingsAuth && /handleSettingsRoutes[\s\S]*if \(method === "GET"\)[\s\S]*from\("system_settings"\)/.test(nitroApi);
     return {
       vulnerable,
       description: "GET /api/settings exposes system_settings via RLS-bypassing serviceClient without auth; /api/ai/chat queries ai_sessions without user_id scoping.",
@@ -664,7 +665,8 @@ function runSastRules() {
     impact: "Low-severity information disclosure of internal database/library exception strings and AI provider health metrics.",
     recommendedFix: "Protect /api/ai/metrics behind admin privilege checks and return generic safe error messages on 500 responses while logging details server-side only.",
   }, () => {
-    const vulnerable = /jsonify\(\{"status": "error", "error": str\(e\)\}\), 500/.test(pyApp) && /if \(action === "metrics"/.test(nitroApi);
+    const hasMetricsAdminAuth = /if \(action === "metrics"[\s\S]{0,300}checkAdminPrivilege/.test(nitroApi);
+    const vulnerable = /jsonify\(\{"status": "error", "error": str\(e\)\}\), 500/.test(pyApp) && !hasMetricsAdminAuth;
     return {
       vulnerable,
       description: "Flask handlers return raw str(e) in 500 responses and /api/ai/metrics lacks authentication.",

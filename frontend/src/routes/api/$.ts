@@ -1172,7 +1172,10 @@ async function handleLegalRoutes(request: Request, action: string, method: strin
  * 7. AI Guidance Router (RAG Legal Assistant)
  */
 async function handleAiRoutes(request: Request, action: string, method: string): Promise<Response> {
-  const { userId, supabaseClient, error } = await authenticateRequest(request, { allowAnonymous: true });
+  const { userId, userEmail, userEmailConfirmed, supabaseClient, error } = await authenticateRequest(
+    request,
+    { allowAnonymous: true },
+  );
   if (error) return error;
 
   const serviceClient = supabaseClient!;
@@ -1186,8 +1189,15 @@ async function handleAiRoutes(request: Request, action: string, method: string):
     .substring(0, 16);
   const quotaIdentifier = dbUserId || `guest_${guestFingerprint}`;
 
-  // AI Provider Observability & Metrics Endpoint
+  // AI Provider Observability & Metrics Endpoint (Admin Only)
   if (action === "metrics" && method === "GET") {
+    if (!dbUserId) {
+      return createResponse({ error: "Unauthorized: Authentication required." }, 401);
+    }
+    const isAdmin = await checkAdminPrivilege(dbUserId, userEmail, serviceClient, userEmailConfirmed);
+    if (!isAdmin) {
+      return createResponse({ error: "Forbidden: Administrative access required." }, 403);
+    }
     const metrics = getProviderMetrics();
     return createResponse({ success: true, metrics });
   }
@@ -1848,7 +1858,7 @@ async function handleAiRoutes(request: Request, action: string, method: string):
 
   if (action === "history" && method === "GET") {
     if (!dbUserId) {
-      return createResponse({ sessions: [] });
+      return createResponse({ error: "Unauthorized: Authentication required." }, 401);
     }
     const { data, error: dbError } = await serviceClient
       .from("ai_sessions")
@@ -2879,7 +2889,14 @@ async function handleSettingsRoutes(
   action: string,
   method: string,
 ): Promise<Response> {
+  const { userId, userEmail, userEmailConfirmed, error: authError } = await authenticateRequest(request);
+  if (authError) return authError;
+
   const serviceClient = getServiceRoleClient();
+  const isAdmin = await checkAdminPrivilege(userId!, userEmail, serviceClient, userEmailConfirmed);
+  if (!isAdmin) {
+    return createResponse({ error: "Forbidden: Administrative access required." }, 403);
+  }
 
   if (method === "GET") {
     const { data, error } = await serviceClient.from("system_settings").select("*");
@@ -2896,12 +2913,6 @@ async function handleSettingsRoutes(
   }
 
   if (method === "PUT") {
-    const { userId, error: authError } = await authenticateRequest(request);
-    if (authError) return authError;
-
-    const isAdmin = await checkAdminPrivilege(userId!);
-    if (!isAdmin)
-      return createResponse({ error: "Forbidden: Administrative access required." }, 403);
 
     const body = await request.json().catch(() => ({}));
     const { key, value } = body;

@@ -75,6 +75,21 @@ function GoogleIcon() {
   );
 }
 
+function isValidEmailAddress(value: string): boolean {
+  const email = value.trim();
+  if (!email || /\s/.test(email) || email.includes("..")) return false;
+  const parts = email.split("@");
+  if (parts.length !== 2) return false;
+  const [local, domain] = parts;
+  if (!local || local.startsWith(".") || local.endsWith(".")) return false;
+  if (!/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return false;
+  const domainParts = domain.split(".");
+  if (domainParts.length < 2) return false;
+  return domainParts.every((label) =>
+    /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label)
+  );
+}
+
 export function ProductAuthScreen({
   initialMode,
   redirectTarget = "/dashboard",
@@ -188,7 +203,7 @@ export function ProductAuthScreen({
     const cleanLoginEmail = loginEmail.trim().toLowerCase();
     const cleanPassword = password;
 
-    if (!cleanLoginEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanLoginEmail)) {
+    if (!cleanLoginEmail || !isValidEmailAddress(cleanLoginEmail)) {
       toast.error("Please enter your registered email address.");
       return;
     }
@@ -272,7 +287,7 @@ export function ProductAuthScreen({
       toast.error("Please enter your full name (at least 2 characters).");
       return;
     }
-    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+    if (!cleanEmail || !isValidEmailAddress(cleanEmail)) {
       toast.error("Please enter a valid email address.");
       return;
     }

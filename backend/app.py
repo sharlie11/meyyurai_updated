@@ -38,7 +38,10 @@ def handle_cors_preflight():
     """Respond immediately to browser CORS preflight OPTIONS requests."""
     if request.method == "OPTIONS":
         resp = app.make_default_options_response()
-        resp.headers["Access-Control-Allow-Origin"] = "*"
+        origin = (request.headers.get("Origin") or "").strip()
+        if re.match(r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$", origin, re.IGNORECASE):
+            resp.headers["Access-Control-Allow-Origin"] = origin
+            resp.headers["Vary"] = "Origin"
         resp.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
         resp.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
         return resp
@@ -46,10 +49,20 @@ def handle_cors_preflight():
 
 @app.after_request
 def add_cors_headers(response):
-    """Attach permissive CORS headers for local frontend origins (e.g. localhost:8081)."""
-    response.headers["Access-Control-Allow-Origin"] = "*"
+    """Attach strict defensive security headers and local origin CORS policy."""
+    origin = (request.headers.get("Origin") or "").strip()
+    if re.match(r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$", origin, re.IGNORECASE):
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
     response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; img-src 'self' data: https:; "
+        "style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-ancestors 'none'"
+    )
     return response
 
 # Configure AI Providers (Ollama Llama 3 primary when AI_PROVIDER=ollama, Gemini fallback)
@@ -370,9 +383,14 @@ def search_legal_knowledge(query: str, max_results: int = 4):
 
     authorities = cat_data.get('authorities', [])
     laws = cat_data.get('laws', [])
+    statutory_laws = [
+        law for law in laws
+        if 'constitution of india' not in (law.get('actName') or '').lower()
+    ]
+    candidate_laws = statutory_laws if statutory_laws else laws
     scored_laws = []
 
-    for law in laws:
+    for law in candidate_laws:
         act_name = law.get('actName', '')
         section = law.get('section', '')
         desc = law.get('description', '')
@@ -767,7 +785,7 @@ def send_otp():
         if app.config.get("TESTING"):
             sms_service.set_test_captured_otp(clean_phone, otp)
 
-        # Zero-Cost Open Source Mode: If third-party SMS is not configured, supply active code for immediate verification
+        # Never expose plaintext OTP codes in HTTP responses; tests read via sms_service.get_test_captured_otp()
         response_data = {
             "status": "success",
             "message": f"Verification code request processed for +91 {clean_phone}.",
@@ -777,9 +795,6 @@ def send_otp():
             "expires_in_seconds": 300,
             "resend_in_seconds": 60
         }
-        if delivery.get("status") == "NOT_CONFIGURED" or app.config.get("TESTING"):
-            response_data["otp"] = otp
-            response_data["is_local_open_source"] = True
 
         return jsonify(response_data)
     except Exception as e:
@@ -1959,4 +1974,7 @@ def generate_action_plan():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    _host = os.getenv("FLASK_HOST", "127.0.0.1")
+    _port = int(os.getenv("FLASK_PORT", "5000"))
+    _debug = os.getenv("FLASK_DEBUG", "false").strip().lower() == "true"
+    app.run(host=_host, port=_port, debug=_debug)

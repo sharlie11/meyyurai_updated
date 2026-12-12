@@ -64,7 +64,8 @@ def test_rights_api(client):
     assert response.status_code == 200
     data = json.loads(response.data)
     assert "categories" in data
-    assert data["count"] == 12
+    assert data["count"] == len(data["categories"])
+    assert data["count"] >= 17
     slugs = [c["slug"] for c in data["categories"]]
     assert "women" in slugs
     assert "cyber" in slugs
