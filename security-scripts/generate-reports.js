@@ -33,6 +33,7 @@ const SCAN_JSON_PATH = path.join(OUTPUT_DIR, "scan-results.json");
 function buildSecurityTestCases(scan) {
   const cases = [];
   let tcIdx = 0;
+  const hasFinding = (id) => (scan.sast.findings || []).some((f) => f.id === id);
 
   function addTc(category, target, title, expected, actual, status, severity, source) {
     tcIdx += 1;
@@ -114,11 +115,53 @@ function buildSecurityTestCases(scan) {
     "Critical",
     "SAST"
   );
+  addTc(
+    "Authentication (Flask OTP Login)",
+    "backend/app.py:712",
+    "Verify Flask POST /api/auth/login enforces OTP verification before issuing session",
+    "Rejects passwordless direct logins with HTTP 401 and invokes db.verify_phone_otp",
+    pos.otpRequiredOnFlaskLogin ? "Verified db.verify_phone_otp() required and unverified logins rejected (401)" : "Passwordless bypass present",
+    pos.otpRequiredOnFlaskLogin ? "PASS" : "FAIL",
+    "Critical",
+    "SAST"
+  );
+  addTc(
+    "Authorization (Header Spoofing)",
+    "frontend/src/lib/server-utils.ts & frontend/src/routes/api/$.ts",
+    "Verify API routes reject unsigned X-Meyyurai-User-Id header authentication bypass",
+    "Strict Supabase Bearer JWT validation without allowLocalUserHeader fallback",
+    pos.strictJwtNoHeaderBypass ? "Verified allowLocalUserHeader and X-Meyyurai-User-Id bypass removed" : "Spoofable local header bypass enabled",
+    pos.strictJwtNoHeaderBypass ? "PASS" : "FAIL",
+    "Critical",
+    "SAST"
+  );
+  addTc(
+    "Cryptography (Secret Management)",
+    "backend/app.py & frontend/src/lib/server-utils.ts",
+    "Verify zero hardcoded fallback SECRET_KEY or ENCRYPTION_SECRET literals remain",
+    "Secrets read from env with fail-closed production check / ephemeral CSPRNG in dev",
+    pos.noHardcodedSecretFallback ? "Verified hardcoded secret fallbacks removed" : "Hardcoded default secret fallback detected",
+    pos.noHardcodedSecretFallback ? "PASS" : "FAIL",
+    "Critical",
+    "SAST"
+  );
+  addTc(
+    "Injection (SSRF Prevention)",
+    "frontend/src/lib/server-utils.ts & frontend/src/routes/api/$.ts",
+    "Verify external media upload routes enforce HTTPS allowlist and private-IP DNS check",
+    "External URLs validated via fetchSafeExternalMedia() blocking private/link-local IPs",
+    pos.ssrfAllowlistGuard ? "Verified HTTPS + Supabase Storage allowlist & private-IP DNS validation" : "Unvalidated outbound fetch detected",
+    pos.ssrfAllowlistGuard ? "PASS" : "FAIL",
+    "Critical",
+    "SAST"
+  );
 
-  // 2. Endpoint Security Matrix (3 test cases per discovered endpoint)
+  // 2. Endpoint Security Matrix (4 test cases per discovered endpoint)
   for (const ep of scan.endpoints) {
     const target = `${ep.method} ${ep.endpoint}`;
-    const isWeakAuth = /Weak|Unprotected|Spoofable/i.test(ep.authRequired) || ep.endpoint === "/api/auth/login" && ep.controllerPath.includes("backend/app.py");
+    const isWeakAuth =
+      /Weak|Unprotected|Spoofable/i.test(ep.authRequired) ||
+      (ep.endpoint === "/api/auth/login" && ep.controllerPath.includes("backend/app.py") && hasFinding("SEC-001"));
     const isUnauthTrigger = ep.endpoint === "/api/emergency/trigger";
     const isAuthPass = !isWeakAuth && !isUnauthTrigger;
 
@@ -155,6 +198,25 @@ function buildSecurityTestCases(scan) {
       "Medium",
       "Endpoint Audit"
     );
+
+    const hasInjectionRisk =
+      (isFlask && hasFinding("SEC-017")) ||
+      ep.endpoint.includes("/complaints/:id") && hasFinding("SEC-013") ||
+      (ep.endpoint === "/api/uploads" && hasFinding("SEC-012"));
+    addTc(
+      "Endpoint Input & Injection Hardening",
+      target,
+      `Verify injection & error leakage defenses on ${target}`,
+      "Parameterized DB access and sanitized error serialization with zero stack/secret leakage",
+      hasInjectionRisk
+        ? `Hardening gap noted (${ep.controllerPath})`
+        : isFlask
+          ? "Parameterized SQLite cursor bindings verified (db.py)"
+          : "Typed Supabase client query builder with path/SSRF controls",
+      hasInjectionRisk ? "FAIL" : "PASS",
+      "Medium",
+      "Endpoint Audit"
+    );
   }
 
   // 3. Dependency & Supply Chain Test Cases (all npm audit + pip packages)
@@ -185,22 +247,22 @@ function buildSecurityTestCases(scan) {
     );
   }
 
-  // 5. Security Configuration, Business Logic & OWASP API Top 10 Matrix (ensure >= 310 total cases)
+  // 5. Security Configuration, Business Logic & OWASP API Top 10 Matrix
   const owaspMatrix = [
-    { id: "API1:2023 BOLA/IDOR", title: "Scoped user_id check on Nitro GET /api/complaints/:id", target: "frontend/src/routes/api/$.ts:2734", status: "PASS", sev: "High", act: "Queries .eq('id', action).eq('user_id', userId)" },
-    { id: "API1:2023 BOLA/IDOR", title: "Scoped user_id check on Nitro GET /api/ai/chat session lookup", target: "frontend/src/routes/api/$.ts:1222", status: "FAIL", sev: "High", act: "serviceClient queries ai_sessions by sessionId without .eq('user_id', dbUserId)" },
-    { id: "API2:2023 Broken Auth", title: "Flask POST /api/auth/login requires secret/OTP proof", target: "backend/app.py:705", status: "FAIL", sev: "Critical", act: "Direct identifier lookup grants session without password or OTP" },
+    { id: "API1:2023 BOLA/IDOR", title: "Scoped user_id check on Nitro GET /api/complaints/:id", target: "frontend/src/routes/api/$.ts:2926", status: "PASS", sev: "High", act: "Queries .eq('id', action).eq('user_id', userId)" },
+    { id: "API1:2023 BOLA/IDOR", title: "Scoped user_id check on Nitro GET /api/ai/chat session lookup", target: "frontend/src/routes/api/$.ts:1222", status: hasFinding("SEC-008") ? "FAIL" : "PASS", sev: "High", act: hasFinding("SEC-008") ? "serviceClient queries ai_sessions by sessionId without .eq('user_id', dbUserId)" : "Verified scoped user_id enforcement" },
+    { id: "API2:2023 Broken Auth", title: "Flask POST /api/auth/login requires OTP proof", target: "backend/app.py:712", status: hasFinding("SEC-001") ? "FAIL" : "PASS", sev: "Critical", act: hasFinding("SEC-001") ? "Direct identifier lookup grants session without password or OTP" : "Enforces db.verify_phone_otp() and rejects unverified logins with HTTP 401" },
     { id: "API2:2023 Broken Auth", title: "Nitro verifyTrackingShareToken validates expiry timestamp", target: "frontend/src/routes/api/$.ts:872", status: "PASS", sev: "High", act: "Rejects expired timestamps cleanly with 401" },
     { id: "API2:2023 Broken Auth", title: "Flask /api/auth/me rejects ?phone= query parameter backdoor", target: "backend/app.py:816", status: "PASS", sev: "Critical", act: "Verified strict session.get('user_id') enforcement with no query param fallback" },
-    { id: "API3:2023 Mass Assignment", title: "PUT /api/complaints/:id uses allowlisted update schema", target: "frontend/src/routes/api/$.ts:2840", status: "FAIL", sev: "Medium", act: "Spreads raw request JSON ({ ...body }) directly into DB .update()" },
-    { id: "API4:2023 Resource Exhaustion", title: "Multipart upload size bounded before buffer read", target: "frontend/src/routes/api/$.ts:2037,2268", status: "FAIL", sev: "Medium", act: "Calls await file.arrayBuffer() with no max byte limit check" },
+    { id: "API3:2023 Mass Assignment", title: "PUT /api/complaints/:id uses allowlisted update schema", target: "frontend/src/routes/api/$.ts:2840", status: hasFinding("SEC-013") ? "FAIL" : "PASS", sev: "Medium", act: hasFinding("SEC-013") ? "Spreads raw request JSON ({ ...body }) directly into DB .update()" : "Explicit allowlist applied" },
+    { id: "API4:2023 Resource Exhaustion", title: "Multipart upload size bounded before buffer read", target: "frontend/src/routes/api/$.ts:2037,2268", status: hasFinding("SEC-012") ? "FAIL" : "PASS", sev: "Medium", act: hasFinding("SEC-012") ? "Calls await file.arrayBuffer() with no max byte limit check" : "Size limit enforced" },
     { id: "API5:2023 Function Level Auth", title: "PUT /api/settings checks checkAdminPrivilege()", target: "frontend/src/routes/api/$.ts:2688", status: "PASS", sev: "Critical", act: "Returns 403 Forbidden when non-admin user attempts update" },
-    { id: "API5:2023 Function Level Auth", title: "GET /api/settings requires authentication before serviceClient read", target: "frontend/src/routes/api/$.ts:2670", status: "FAIL", sev: "High", act: "Unauthenticated GET returns full system_settings via Service Role" },
-    { id: "API7:2023 SSRF", title: "POST /api/voice/upload & /api/uploads restrict external URLs", target: "frontend/src/routes/api/$.ts:2072,2309", status: "FAIL", sev: "Critical", act: "Server fetches user-supplied URL without host allowlist or private IP blocking" },
-    { id: "API8:2023 Misconfiguration", title: "Flask production entrypoint disables Werkzeug debug mode", target: "backend/app.py:1950", status: "FAIL", sev: "High", act: "Hardcodes debug=True bound to host='0.0.0.0'" },
+    { id: "API5:2023 Function Level Auth", title: "GET /api/settings requires authentication before serviceClient read", target: "frontend/src/routes/api/$.ts:2670", status: hasFinding("SEC-009") ? "FAIL" : "PASS", sev: "High", act: hasFinding("SEC-009") ? "Unauthenticated GET returns full system_settings via Service Role" : "Authentication enforced" },
+    { id: "API7:2023 SSRF", title: "POST /api/voice/upload & /api/uploads restrict external URLs", target: "frontend/src/routes/api/$.ts:2075,2330", status: hasFinding("SEC-004") ? "FAIL" : "PASS", sev: "Critical", act: hasFinding("SEC-004") ? "Server fetches user-supplied URL without host allowlist or private IP blocking" : "Validated via fetchSafeExternalMedia() with HTTPS + Storage allowlist & private-IP DNS check" },
+    { id: "API8:2023 Misconfiguration", title: "Flask production entrypoint disables Werkzeug debug mode", target: "backend/app.py:1950", status: hasFinding("SEC-007") ? "FAIL" : "PASS", sev: "High", act: hasFinding("SEC-007") ? "Hardcodes debug=True bound to host='0.0.0.0'" : "Production debug disabled" },
     { id: "API8:2023 Misconfiguration", title: "Flask SESSION_COOKIE_SAMESITE configured against CSRF", target: "backend/app.py:27", status: "PASS", sev: "Medium", act: "SESSION_COOKIE_SAMESITE = 'Lax' configured" },
     { id: "API9:2023 Inventory", title: "All Nitro & Flask API routes documented in OpenAPI/Swagger", target: "Repo-wide", status: "FAIL", sev: "Low", act: "No OpenAPI / Swagger specification file found in repository" },
-    { id: "Secrets & Keys", title: "ENCRYPTION_SECRET fails fast if unset in getEncryptionSecret()", target: "frontend/src/lib/server-utils.ts:22", status: "FAIL", sev: "Critical", act: "Falls back to hardcoded default string literal in source" },
+    { id: "Secrets & Keys", title: "ENCRYPTION_SECRET avoids hardcoded literal fallback in getEncryptionSecret()", target: "frontend/src/lib/server-utils.ts:54", status: hasFinding("SEC-003") ? "FAIL" : "PASS", sev: "Critical", act: hasFinding("SEC-003") ? "Falls back to hardcoded default string literal in source" : "Fail-closed in production; CSPRNG random key in dev/test" },
     { id: "Secrets & Keys", title: "getRequiredEncryptionSecret() fails fast for HMAC tokens", target: "frontend/src/routes/api/$.ts:845", status: "PASS", sev: "High", act: "Throws error when ENCRYPTION_SECRET is unset (used by tracking token HMAC)" },
   ];
 

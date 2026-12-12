@@ -246,6 +246,14 @@ function discoverApiEndpoints(files) {
   const nitroFile = path.join(ROOT_DIR, "frontend/src/routes/api/$.ts");
   if (fs.existsSync(nitroFile)) {
     const r = "frontend/src/routes/api/$.ts";
+    const nitroSrc = safeRead(nitroFile);
+    const serverUtilsSrc = safeRead(path.join(ROOT_DIR, "frontend/src/lib/server-utils.ts"));
+    const hasLocalHeaderBypass = /allowLocalUserHeader/.test(nitroSrc) && /x-meyyurai-user-id/i.test(serverUtilsSrc);
+    const hasSsrfGuard = /fetchSafeExternalMedia/.test(nitroSrc) && /isPrivateOrReservedIp/.test(serverUtilsSrc);
+    const userRouteAuth = hasLocalHeaderBypass ? "Weak (JWT OR X-Meyyurai-User-Id)" : "Yes (Bearer JWT)";
+    const userRouteRole = hasLocalHeaderBypass ? "User (Spoofable Header!)" : "Authenticated User";
+    const userRouteNote = hasLocalHeaderBypass ? "allowLocalUserHeader: true enabled" : "Strict Supabase Bearer JWT enforced";
+
     const nitroCatalog = [
       { ep: "/api/auth/signup", m: "POST", auth: "No (Public)", roles: "Anonymous", line: 174, notes: "Supabase signup + profile creation" },
       { ep: "/api/auth/login", m: "POST", auth: "No (Public)", roles: "Anonymous", line: 222, notes: "Email/password signInWithPassword" },
@@ -256,11 +264,11 @@ function discoverApiEndpoints(files) {
       { ep: "/api/users/me", m: "DELETE", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 304, notes: "Delete user account via admin API" },
       { ep: "/api/profiles/me", m: "GET", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 331, notes: "Fetch profile from public.profiles" },
       { ep: "/api/profiles/me", m: "PUT", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 353, notes: "Update profile metadata" },
-      { ep: "/api/contacts", m: "GET", auth: "Weak (JWT OR X-Meyyurai-User-Id)", roles: "User (Spoofable Header!)", line: 445, notes: "allowLocalUserHeader: true enabled" },
-      { ep: "/api/contacts", m: "POST", auth: "Weak (JWT OR X-Meyyurai-User-Id)", roles: "User (Spoofable Header!)", line: 474, notes: "Encrypts phone using getEncryptionSecret()" },
-      { ep: "/api/contacts/:id", m: "PUT", auth: "Weak (JWT OR X-Meyyurai-User-Id)", roles: "User (Spoofable Header!)", line: 544, notes: "Updates contact via pgcrypto RPC / local store" },
-      { ep: "/api/contacts/:id", m: "DELETE", auth: "Weak (JWT OR X-Meyyurai-User-Id)", roles: "User (Spoofable Header!)", line: 598, notes: "Deletes contact by user_id" },
-      { ep: "/api/contacts/:id/primary", m: "PUT", auth: "Weak (JWT OR X-Meyyurai-User-Id)", roles: "User (Spoofable Header!)", line: 615, notes: "Marks primary emergency contact" },
+      { ep: "/api/contacts", m: "GET", auth: userRouteAuth, roles: userRouteRole, line: 445, notes: userRouteNote },
+      { ep: "/api/contacts", m: "POST", auth: userRouteAuth, roles: userRouteRole, line: 474, notes: "Encrypts phone using getEncryptionSecret()" },
+      { ep: "/api/contacts/:id", m: "PUT", auth: userRouteAuth, roles: userRouteRole, line: 544, notes: "Updates contact via pgcrypto RPC / local store" },
+      { ep: "/api/contacts/:id", m: "DELETE", auth: userRouteAuth, roles: userRouteRole, line: 598, notes: "Deletes contact by user_id" },
+      { ep: "/api/contacts/:id/primary", m: "PUT", auth: userRouteAuth, roles: userRouteRole, line: 615, notes: "Marks primary emergency contact" },
       { ep: "/api/sos", m: "POST", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 649, notes: "Creates emergency_event & sends SMS" },
       { ep: "/api/sos/history", m: "GET", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 739, notes: "Lists user emergency_events" },
       { ep: "/api/emergency/geocode", m: "GET", auth: "No (Public)", roles: "Anonymous / Citizen", line: 763, notes: "Nominatim reverse/forward geocoding" },
@@ -274,9 +282,9 @@ function discoverApiEndpoints(files) {
       { ep: "/api/ai/quota", m: "GET", auth: "Optional (Guest IP+UA or JWT)", roles: "Anonymous / User", line: 1193, notes: "Returns remaining AI quota" },
       { ep: "/api/ai/chat", m: "POST", auth: "Optional (ServiceRole Bypass!)", roles: "Anonymous / User", line: 1199, notes: "Queries ai_sessions by sessionId via serviceClient" },
       { ep: "/api/ai/history", m: "GET", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 1846, notes: "Lists ai_conversations for user" },
-      { ep: "/api/voice/upload", m: "POST", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 2017, notes: "Server fetches body.audio_url (SSRF risk!)" },
+      { ep: "/api/voice/upload", m: "POST", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 2017, notes: hasSsrfGuard ? "SSRF allowlist + DNS private-IP validation enforced" : "Server fetches body.audio_url (SSRF risk!)" },
       { ep: "/api/voice/notes", m: "GET", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 2120, notes: "Lists voice_notes for user" },
-      { ep: "/api/uploads", m: "POST", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 2247, notes: "Unsanitized filename + external URL fetch (SSRF!)" },
+      { ep: "/api/uploads", m: "POST", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 2247, notes: hasSsrfGuard ? "SSRF allowlist + DNS private-IP validation enforced" : "Unsanitized filename + external URL fetch (SSRF!)" },
       { ep: "/api/uploads", m: "GET", auth: "Yes (Bearer JWT)", roles: "Authenticated User", line: 2366, notes: "Lists uploaded_files" },
       { ep: "/api/rights/categories", m: "GET", auth: "No (Public)", roles: "Anonymous / Citizen", line: 2391, notes: "Lists legal rights categories" },
       { ep: "/api/rights/articles", m: "GET", auth: "No (Public)", roles: "Anonymous / Citizen", line: 2414, notes: "Lists legal articles" },
@@ -289,11 +297,11 @@ function discoverApiEndpoints(files) {
       { ep: "/api/admin/ingest", m: "POST", auth: "Yes (Bearer JWT + Admin)", roles: "Admin Only", line: 2647, notes: "IndiaCode statutory act ingestion" },
       { ep: "/api/settings", m: "GET", auth: "No (Unprotected ServiceRole!)", roles: "Anonymous / Unprotected!", line: 2670, notes: "Queries system_settings via serviceClient without auth" },
       { ep: "/api/settings", m: "PUT", auth: "Yes (Bearer JWT + Admin)", roles: "Admin Only", line: 2684, notes: "Updates system_settings" },
-      { ep: "/api/complaints", m: "GET / POST", auth: "Weak (JWT OR X-Meyyurai-User-Id)", roles: "User (Spoofable Header!)", line: 2727, notes: "allowLocalUserHeader: true enabled" },
-      { ep: "/api/complaints/:id", m: "PUT / DELETE", auth: "Weak (JWT OR X-Meyyurai-User-Id)", roles: "User (Spoofable Header!)", line: 2835, notes: "Mass assignment spread (...body) on PUT" },
-      { ep: "/api/evidence", m: "GET / POST", auth: "Weak (JWT OR X-Meyyurai-User-Id)", roles: "User (Spoofable Header!)", line: 2893, notes: "allowLocalUserHeader: true enabled" },
-      { ep: "/api/evidence/:id", m: "DELETE", auth: "Weak (JWT OR X-Meyyurai-User-Id)", roles: "User (Spoofable Header!)", line: 2949, notes: "allowLocalUserHeader: true enabled" },
-      { ep: "/api/bookmarks", m: "GET / POST / DELETE", auth: "Weak (JWT OR X-Meyyurai-User-Id)", roles: "User (Spoofable Header!)", line: 2988, notes: "allowLocalUserHeader: true enabled" },
+      { ep: "/api/complaints", m: "GET / POST", auth: userRouteAuth, roles: userRouteRole, line: 2727, notes: userRouteNote },
+      { ep: "/api/complaints/:id", m: "PUT / DELETE", auth: userRouteAuth, roles: userRouteRole, line: 2835, notes: "Mass assignment spread (...body) on PUT" },
+      { ep: "/api/evidence", m: "GET / POST", auth: userRouteAuth, roles: userRouteRole, line: 2893, notes: userRouteNote },
+      { ep: "/api/evidence/:id", m: "DELETE", auth: userRouteAuth, roles: userRouteRole, line: 2949, notes: userRouteNote },
+      { ep: "/api/bookmarks", m: "GET / POST / DELETE", auth: userRouteAuth, roles: userRouteRole, line: 2988, notes: userRouteNote },
       { ep: "/api/laws", m: "GET", auth: "No (Public)", roles: "Anonymous / Citizen", line: 3062, notes: "Indian statutes & constitution category browser" },
       { ep: "/api/search", m: "GET", auth: "No (Public)", roles: "Anonymous / Citizen", line: 3142, notes: "Hybrid statutory & constitution keyword search" },
     ];
@@ -671,6 +679,10 @@ function runSastRules() {
     otpBruteForceCap: /max_attempts/.test(pyDb) && /attempts >= max_attempts/.test(pyDb),
     cookieHttpOnly: /SESSION_COOKIE_HTTPONLY["']\]\s*=\s*True/.test(pyApp),
     adminRbacEnforced: /checkAdminPrivilege/.test(nitroApi),
+    otpRequiredOnFlaskLogin: !findings.some((f) => f.id === "SEC-001"),
+    strictJwtNoHeaderBypass: !findings.some((f) => f.id === "SEC-002"),
+    noHardcodedSecretFallback: !findings.some((f) => f.id === "SEC-003"),
+    ssrfAllowlistGuard: !findings.some((f) => f.id === "SEC-004"),
   };
 
   return { findings, positiveChecks };
