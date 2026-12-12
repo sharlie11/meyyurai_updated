@@ -1,5 +1,8 @@
 // src/lib/server-utils.ts
+import crypto from "node:crypto";
+import dns from "node:dns/promises";
 import fs from "node:fs";
+import net from "node:net";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
@@ -41,14 +44,29 @@ export const JSON_HEADERS = {
   "Content-Type": "application/json",
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Meyyurai-User-Id",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
 
+let ephemeralDevEncryptionKey: string | null = null;
+
 /**
- * Gets the encryption secret key from environment or default pepper
+ * Gets the encryption secret key from environment / .env configuration.
+ * Fails closed in production if unset; generates an ephemeral CSPRNG key in local dev/test.
  */
 export function getEncryptionSecret(): string {
-  return process.env.ENCRYPTION_SECRET ?? "meyyurai_default_encryption_secret_key_2026";
+  const configured = readServerEnvFallback("ENCRYPTION_SECRET");
+  if (configured) {
+    return configured;
+  }
+
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Server Configuration Error: ENCRYPTION_SECRET is required in production.");
+  }
+
+  if (!ephemeralDevEncryptionKey) {
+    ephemeralDevEncryptionKey = crypto.randomBytes(32).toString("hex");
+  }
+  return ephemeralDevEncryptionKey;
 }
 
 /**
@@ -130,7 +148,7 @@ export function getServiceRoleClient() {
  */
 export async function authenticateRequest(
   request: Request,
-  options: { allowAnonymous?: boolean; allowLocalUserHeader?: boolean } = {},
+  options: { allowAnonymous?: boolean } = {},
 ) {
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
   const publishableKey =
@@ -175,20 +193,6 @@ export async function authenticateRequest(
       } catch (e) {
         // Token validation failed
       }
-    }
-  }
-
-  if (options.allowLocalUserHeader) {
-    const localUserId = request.headers.get("x-meyyurai-user-id")?.trim();
-    if (localUserId && /^[0-9a-z_-]{8,64}$/i.test(localUserId)) {
-      return {
-        userId: localUserId,
-        userEmail: null,
-        userEmailConfirmed: false,
-        supabaseClient: null,
-        isLocalSession: true,
-        error: null,
-      };
     }
   }
 
@@ -318,4 +322,112 @@ export function createResponse(
       ...headers,
     },
   });
+}
+
+function isPrivateIpv4(ip: string): boolean {
+  const parts = ip.split(".").map((octet) => Number(octet));
+  if (parts.length !== 4 || parts.some((n) => Number.isNaN(n) || n < 0 || n > 255)) {
+    return true;
+  }
+  const [a, b] = parts;
+  if (a === 0 || a === 10 || a === 127) return true;
+  if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
+  if (a === 169 && b === 254) return true; // Link-local & cloud metadata
+  if (a === 172 && b >= 16 && b <= 31) return true; // Private RFC1918
+  if (a === 192 && b === 168) return true; // Private RFC1918
+  if (a >= 224) return true; // Multicast & reserved
+  return false;
+}
+
+export function isPrivateOrReservedIp(ip: string): boolean {
+  const clean = ip.trim().toLowerCase();
+  const ipVer = net.isIP(clean);
+  if (ipVer === 4) {
+    return isPrivateIpv4(clean);
+  }
+  if (ipVer === 6) {
+    if (clean === "::" || clean === "::1") return true;
+    if (clean.startsWith("::ffff:")) {
+      return isPrivateIpv4(clean.slice(7));
+    }
+    if (clean.startsWith("fc") || clean.startsWith("fd")) return true; // ULA
+    if (/^fe[89ab]/.test(clean)) return true; // Link-local
+    if (clean.startsWith("ff")) return true; // Multicast
+    return false;
+  }
+  return true;
+}
+
+export function isAllowedExternalMediaUrl(rawUrl: string): URL | null {
+  let parsed: URL;
+  try {
+    parsed = new URL(rawUrl);
+  } catch {
+    return null;
+  }
+
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
+    return null;
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  if (!host || host === "localhost" || net.isIP(host) !== 0) {
+    return null;
+  }
+
+  const configuredSupabaseUrl =
+    process.env.SUPABASE_URL ||
+    process.env.VITE_SUPABASE_URL ||
+    "https://fynfbbuxafzdqmitetfq.supabase.co";
+  let configuredHost = "";
+  try {
+    configuredHost = new URL(configuredSupabaseUrl).hostname.toLowerCase();
+  } catch {
+    configuredHost = "";
+  }
+
+  const isTrustedStorageHost =
+    (configuredHost && host === configuredHost) || host.endsWith(".supabase.co");
+  if (!isTrustedStorageHost || !parsed.pathname.startsWith("/storage/v1/")) {
+    return null;
+  }
+
+  return parsed;
+}
+
+/**
+ * Fetches external uploaded media safely (HTTPS + Supabase Storage allowlist + DNS private-IP rejection).
+ */
+export async function fetchSafeExternalMedia(
+  rawUrl: string,
+  maxBytes = 25 * 1024 * 1024,
+): Promise<Buffer> {
+  const parsed = isAllowedExternalMediaUrl(rawUrl);
+  if (!parsed) {
+    throw new Error("Blocked external URL: only trusted HTTPS Supabase Storage URLs are allowed.");
+  }
+
+  const resolved = await dns.lookup(parsed.hostname, { all: true });
+  if (!resolved.length || resolved.some((entry) => isPrivateOrReservedIp(entry.address))) {
+    throw new Error("Blocked external URL: destination resolved to a disallowed network address.");
+  }
+
+  const res = await fetch(parsed.toString(), {
+    redirect: "error",
+    signal: AbortSignal.timeout(10000),
+  });
+  if (!res.ok) {
+    throw new Error(`External media fetch failed with HTTP ${res.status}.`);
+  }
+
+  const contentLen = Number(res.headers.get("content-length") || "0");
+  if (contentLen > maxBytes) {
+    throw new Error("External media exceeds maximum allowed size.");
+  }
+
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.byteLength > maxBytes) {
+    throw new Error("External media exceeds maximum allowed size.");
+  }
+  return buf;
 }

@@ -1,6 +1,7 @@
 import os
 import json
 import re
+import secrets
 import urllib.parse
 from pathlib import Path
 from dotenv import load_dotenv
@@ -22,7 +23,12 @@ except ImportError:
 load_dotenv()
 
 app = Flask(__name__, template_folder="templates", static_folder="static")
-app.secret_key = os.getenv("SECRET_KEY", "meyyurai_secure_key_2026_sos_portal")
+_configured_secret = (os.getenv("SECRET_KEY") or "").strip()
+if not _configured_secret:
+    if os.getenv("FLASK_ENV") == "production" and not os.getenv("TESTING"):
+        raise RuntimeError("SECRET_KEY environment variable is required in production.")
+    _configured_secret = secrets.token_hex(32)
+app.secret_key = _configured_secret
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
@@ -704,16 +710,22 @@ def home():
 
 @app.route("/api/auth/login", methods=["POST"])
 def direct_login():
-    """Clean, direct login/register without verification code."""
+    """Require verified OTP before establishing a Flask citizen session (no passwordless bypass)."""
     try:
         data = request.get_json() or {}
-        identifier = (data.get("identifier") or data.get("email") or data.get("phone") or "").strip()
-        name = (data.get("name") or "Citizen").strip()
+        phone = (data.get("phone") or data.get("identifier") or "").strip()
+        otp = (data.get("otp") or "").strip()
 
-        if not identifier:
-            return jsonify({"status": "error", "error": "Please enter your email or mobile number."}), 400
+        if not phone or not otp:
+            return jsonify({
+                "status": "error",
+                "error": "Verification code required. Request an OTP via /api/auth/send-otp before signing in."
+            }), 401
 
-        user = db.get_or_create_user(identifier, name)
+        user, err_msg, status_code = db.verify_phone_otp(phone, otp)
+        if err_msg or not user:
+            return jsonify({"status": "error", "error": err_msg or "Invalid verification code."}), status_code
+
         session["user_id"] = user["id"]
         session["phone"] = user.get("phone", "")
 

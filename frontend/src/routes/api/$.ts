@@ -10,6 +10,7 @@ import {
   createAuditLog,
   checkAdminPrivilege,
   getEncryptionSecret,
+  fetchSafeExternalMedia,
   JSON_HEADERS,
   createResponse,
 } from "@/lib/server-utils";
@@ -434,9 +435,7 @@ async function handleContactsRoutes(
   subAction: string,
   method: string,
 ): Promise<Response> {
-  const { userId, supabaseClient, isLocalSession, error } = await authenticateRequest(request, {
-    allowLocalUserHeader: true,
-  });
+  const { userId, supabaseClient, isLocalSession, error } = await authenticateRequest(request);
   if (error) return error;
 
   const serviceClient = supabaseClient || getServiceRoleClient();
@@ -2071,18 +2070,16 @@ async function handleVoiceRoutes(
       userPrefLang = body.language || "en";
       if (!audioUrl) return createResponse({ error: "audio_url is required" }, 400);
 
-      // Scan external audio URL binary payload
-      try {
-        const extRes = await fetch(audioUrl);
-        if (extRes.ok) {
-          audioBuffer = Buffer.from(await extRes.arrayBuffer());
-          malwareCheck = await scanFileMalware(audioBuffer);
-        } else {
-          malwareCheck = "SCAN_FAILED";
-        }
-      } catch {
-        malwareCheck = "SCAN_FAILED";
+      // Scan external audio URL binary payload with SSRF allowlist validation
+      const scanRes = await fetchAndScanExternalMedia(audioUrl);
+      if (scanRes.malwareStatus === "BLOCKED_URL") {
+        return createResponse(
+          { error: "Security Warning: Untrusted or disallowed external audio URL blocked." },
+          400,
+        );
       }
+      audioBuffer = scanRes.buffer;
+      malwareCheck = scanRes.malwareStatus;
 
       if (malwareCheck === "INFECTED") {
         return createResponse({ error: "Security Warning: External voice note rejected. Malware detected." }, 400);
@@ -2160,6 +2157,27 @@ async function scanFileMalware(fileBuffer: Buffer | null): Promise<"CLEAN" | "IN
     // Scanner unreachable or timed out -> SCAN_FAILED (blocking)
     return "SCAN_FAILED";
   }
+}
+
+/**
+ * Validates external storage URL against SSRF allowlist and scans downloaded payload for malware.
+ */
+async function fetchAndScanExternalMedia(
+  rawUrl: string,
+): Promise<{ buffer: Buffer | null; malwareStatus: "CLEAN" | "INFECTED" | "SCAN_FAILED" | "BLOCKED_URL" }> {
+  let buffer: Buffer;
+  try {
+    buffer = await fetchSafeExternalMedia(rawUrl);
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : "";
+    if (msg.startsWith("Blocked external URL")) {
+      return { buffer: null, malwareStatus: "BLOCKED_URL" };
+    }
+    return { buffer: null, malwareStatus: "SCAN_FAILED" };
+  }
+
+  const malwareStatus = await scanFileMalware(buffer);
+  return { buffer, malwareStatus };
 }
 
 /**
@@ -2308,28 +2326,25 @@ async function handleUploadsRoutes(
         return createResponse({ error: "file_name and file_url are required" }, 400);
       filePath = fileUrl;
 
-      // Scan external file_url binary payload
-      try {
-        const extRes = await fetch(fileUrl);
-        if (extRes.ok) {
-          fileBuffer = Buffer.from(await extRes.arrayBuffer());
-          malwareCheck = await scanFileMalware(fileBuffer);
-        } else {
-          malwareCheck = "SCAN_FAILED";
-        }
-      } catch {
-        malwareCheck = "SCAN_FAILED";
+      // Scan external file_url binary payload with SSRF allowlist validation
+      const scanRes = await fetchAndScanExternalMedia(fileUrl);
+      if (scanRes.malwareStatus === "BLOCKED_URL") {
+        return createResponse(
+          { error: "Security Warning: Untrusted or disallowed external file URL blocked." },
+          400,
+        );
       }
-
-      if (malwareCheck === "INFECTED") {
+      if (scanRes.malwareStatus === "INFECTED") {
         return createResponse({ error: "Security Warning: External file rejected. Malware detected." }, 400);
       }
-      if (malwareCheck === "SCAN_FAILED") {
+      if (scanRes.malwareStatus === "SCAN_FAILED" || !scanRes.buffer) {
         return createResponse(
           { error: "Security Warning: External file malware inspection unreachable. Upload blocked." },
           503
         );
       }
+      fileBuffer = scanRes.buffer;
+      malwareCheck = scanRes.malwareStatus;
     }
 
     // 2. Execute Real Gemini Multimodal OCR for Evidence Analysis
@@ -2913,10 +2928,7 @@ async function handleComplaintsRoutes(
   action: string,
   method: string,
 ): Promise<Response> {
-  const { userId, supabaseClient, isLocalSession, error: authError } = await authenticateRequest(
-    request,
-    { allowLocalUserHeader: true },
-  );
+  const { userId, supabaseClient, isLocalSession, error: authError } = await authenticateRequest(request);
   if (authError) return authError;
   const dbClient = supabaseClient || getServiceRoleClient();
   const isMissingTableOrRls = (err: any) =>
@@ -3080,10 +3092,7 @@ async function handleEvidenceRoutes(
   action: string,
   method: string,
 ): Promise<Response> {
-  const { userId, supabaseClient, isLocalSession, error: authError } = await authenticateRequest(
-    request,
-    { allowLocalUserHeader: true },
-  );
+  const { userId, supabaseClient, isLocalSession, error: authError } = await authenticateRequest(request);
   if (authError) return authError;
   const dbClient = supabaseClient || getServiceRoleClient();
   const isMissingTableOrRls = (err: any) =>
@@ -3175,10 +3184,7 @@ async function handleBookmarksRoutes(
   action: string,
   method: string,
 ): Promise<Response> {
-  const { userId, supabaseClient, isLocalSession, error: authError } = await authenticateRequest(
-    request,
-    { allowLocalUserHeader: true },
-  );
+  const { userId, supabaseClient, isLocalSession, error: authError } = await authenticateRequest(request);
   if (authError) return authError;
   const dbClient = supabaseClient || getServiceRoleClient();
   const isMissingTableOrRls = (err: any) =>
